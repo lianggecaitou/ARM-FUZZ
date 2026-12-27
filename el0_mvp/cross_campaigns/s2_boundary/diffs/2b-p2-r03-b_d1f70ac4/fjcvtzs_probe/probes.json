@@ -1,0 +1,119 @@
+[
+ {
+  "case": 0,
+  "probe": "V00 +非规格化 2^-1034，FZ=1 DN=1（出过分歧的原始输入）",
+  "d0_lo64": "0x0000000100000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IDC"
+ },
+ {
+  "case": 1,
+  "probe": "V01 +0.0，FZ=1 DN=1",
+  "d0_lo64": "0x0000000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 1,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "无"
+ },
+ {
+  "case": 2,
+  "probe": "V02 -0.0，FZ=1 DN=1",
+  "d0_lo64": "0x8000000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "无"
+ },
+ {
+  "case": 3,
+  "probe": "V03 +非规格化 2^-1034，FZ=0 DN=1",
+  "d0_lo64": "0x0000000100000000",
+  "fpcr": "0x02000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IXC"
+ },
+ {
+  "case": 4,
+  "probe": "V04 -非规格化 -2^-1034，FZ=1 DN=1",
+  "d0_lo64": "0x8000000100000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IDC"
+ },
+ {
+  "case": 5,
+  "probe": "V05 +非规格化 2^-1034，FZ=1 DN=0",
+  "d0_lo64": "0x0000000100000000",
+  "fpcr": "0x01000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IDC"
+ },
+ {
+  "case": 6,
+  "probe": "V06 最小正规格化数 2^-1022，FZ=1 DN=1",
+  "d0_lo64": "0x0010000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IXC"
+ },
+ {
+  "case": 7,
+  "probe": "V07 qNaN，FZ=1 DN=1",
+  "d0_lo64": "0x7FF8000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IOC"
+ },
+ {
+  "case": 8,
+  "probe": "V08 2^31（越界），FZ=1 DN=1",
+  "d0_lo64": "0x41E0000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x80000000",
+  "spec_fpsr": "IOC"
+ },
+ {
+  "case": 9,
+  "probe": "V09 +0.5，FZ=1 DN=1",
+  "d0_lo64": "0x3FE0000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IXC"
+ },
+ {
+  "case": 10,
+  "probe": "V10 -0.5，FZ=1 DN=1",
+  "d0_lo64": "0xBFE0000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 0,
+  "spec_result": "0x00000000",
+  "spec_fpsr": "IXC"
+ },
+ {
+  "case": 11,
+  "probe": "V11 +1.0，FZ=1 DN=1",
+  "d0_lo64": "0x3FF0000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 1,
+  "spec_result": "0x00000001",
+  "spec_fpsr": "无"
+ },
+ {
+  "case": 12,
+  "probe": "V12 -1.0，FZ=1 DN=1",
+  "d0_lo64": "0xBFF0000000000000",
+  "fpcr": "0x03000000",
+  "spec_z": 1,
+  "spec_result": "0xFFFFFFFF",
+  "spec_fpsr": "无"
+ }
+]

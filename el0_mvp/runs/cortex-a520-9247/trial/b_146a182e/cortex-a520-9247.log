@@ -1,0 +1,7 @@
+pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）
+affinity: 执行器进程允许运行的 CPU 是 1-4（进程号 1319367）
+已执行 9 / 9
+共执行 9 条用例：SIGILL 1，SIGTRAP 8
+结果文件 runs/cortex-a520-9247/trial/b_146a182e/cortex-a520-9247.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 9 条记录
+内存记录 runs/cortex-a520-9247/trial/b_146a182e/cortex-a520-9247_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

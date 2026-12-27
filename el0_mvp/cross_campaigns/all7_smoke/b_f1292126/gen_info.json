@@ -1,0 +1,40 @@
+{
+ "seed": 20261211,
+ "pool_templates": 17,
+ "skipped_templates": [],
+ "cases": 35,
+ "negative_cases": 1,
+ "pool_cases": 34,
+ "single_sample_templates": 0,
+ "samples_per_template": "只有 1 个合法编码的模板取 1 个样本，其余取 2 个",
+ "llvm": {
+  "cmd": "/usr/bin/llvm-mc --disassemble --triple=aarch64 --mattr=+all",
+  "version": "Ubuntu LLVM version 20.1.2"
+ },
+ "llvm_rejected": {
+  "undecodable": 0,
+  "shape_mismatch": 0,
+  "templates_hit_undecodable": 0,
+  "undecodable_by_template": []
+ },
+ "fallback": {
+  "shape_mismatch": [],
+  "undecodable": []
+ },
+ "init": {
+  "fpcr": "0x02000000",
+  "sp": "0x000000001000C000",
+  "mem_base": "0x0000000010008000",
+  "index_range": [
+   -256,
+   256
+  ]
+ },
+ "alignment": {
+  "rule": "独占 / 原子 / acquire-release 访存的偏移和变址取访问大小的整数倍",
+  "strict_templates": 0,
+  "with_offset_or_index": []
+ },
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a"
+}

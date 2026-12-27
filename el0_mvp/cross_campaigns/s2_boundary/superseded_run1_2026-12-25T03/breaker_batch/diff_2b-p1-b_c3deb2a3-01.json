@@ -1,0 +1,4443 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_c3deb2a3",
+ "cases": 50000,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9057",
+  "firefly-9067",
+  "firefly-9078",
+  "kunpeng920",
+  "pi-4b-4",
+  "zgc-9079"
+ ],
+ "bucket": "b_c3deb2a3",
+ "cases_fnv1a64": "0xB7913DD066F184C8",
+ "cases_sha256_16": "9a5bf83af4674c0d",
+ "result_sha256_16": {
+  "cortex-a520-9247": "e4e1e465519a8c32",
+  "cortex-a720-9247": "e4e1e465519a8c32",
+  "firefly-9057": "e4e1e465519a8c32",
+  "firefly-9067": "e4e1e465519a8c32",
+  "firefly-9078": "e4e1e465519a8c32",
+  "kunpeng920": "e4e1e465519a8c32",
+  "pi-4b-4": "f218f07eb517ccd5",
+  "zgc-9079": "e4e1e465519a8c32"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9057": "5.4.0-216-generic",
+  "firefly-9067": "7.0.0-31-generic",
+  "firefly-9078": "5.15.0-186-generic",
+  "kunpeng920": "5.15.0-191-generic",
+  "pi-4b-4": "6.12.47+rpt-rpi-v8",
+  "zgc-9079": "6.6.51+rpt-rpi-2712"
+ },
+ "compared": 50000,
+ "agree": 49976,
+ "diverge": 24,
+ "explained": 0,
+ "unexplained": 24,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 50000
+  },
+  "cortex-a720-9247": {
+   "ok": 50000
+  },
+  "firefly-9057": {
+   "ok": 50000
+  },
+  "firefly-9067": {
+   "ok": 50000
+  },
+  "firefly-9078": {
+   "ok": 50000
+  },
+  "kunpeng920": {
+   "ok": 50000
+  },
+  "pi-4b-4": {
+   "ill": 24,
+   "ok": 49976
+  },
+  "zgc-9079": {
+   "ok": 50000
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [
+  {
+   "case": 30340,
+   "asm": "fcvtzs h24, h6, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FCD8",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 0,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v24"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30341,
+   "asm": "fcvtzs h4, h19, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE64",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 1,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v4"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30342,
+   "asm": "fcvtzs h17, h4, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FC91",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 2,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f16",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v17"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30343,
+   "asm": "fcvtzs h30, h9, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FD3E",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 3,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "simd_int",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v30"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30344,
+   "asm": "fcvtzs h26, h28, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FF9A",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 4,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v26"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30345,
+   "asm": "fcvtzs h28, h20, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE9C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 5,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v28"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30346,
+   "asm": "fcvtzs h28, h23, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FEFC",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 6,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v28"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30347,
+   "asm": "fcvtzs h23, h20, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE97",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 7,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x03000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v23"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30348,
+   "asm": "fcvtzs h10, h18, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE4A",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 8,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v10"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30349,
+   "asm": "fcvtzs h10, h7, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FCEA",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 9,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v10"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30350,
+   "asm": "fcvtzs h2, h11, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FD62",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 10,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v2"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30351,
+   "asm": "fcvtzs h3, h29, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FFA3",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 11,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v3"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30400,
+   "asm": "fcvtzs h5, h1, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC25",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 0,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v5"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30401,
+   "asm": "fcvtzs h28, h11, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD7C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 1,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v28"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30402,
+   "asm": "fcvtzs h12, h9, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD2C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 2,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f16",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v12"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30403,
+   "asm": "fcvtzs h1, h8, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD01",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 3,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "simd_int",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v1"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30404,
+   "asm": "fcvtzs h12, h28, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FF8C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 4,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v12"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30405,
+   "asm": "fcvtzs h23, h0, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC17",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 5,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v23"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30406,
+   "asm": "fcvtzs h21, h31, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FFF5",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 6,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v21"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30407,
+   "asm": "fcvtzs h9, h1, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC29",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 7,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x03000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v9"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30408,
+   "asm": "fcvtzs h15, h11, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD6F",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 8,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v15"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30409,
+   "asm": "fcvtzs h28, h26, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FF5C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 9,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v28"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30410,
+   "asm": "fcvtzs h17, h20, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FE91",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 10,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "out_fpsr",
+    "v17"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 30411,
+   "asm": "fcvtzs h20, h30, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FFD4",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 11,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "kunpeng920",
+    "zgc-9079"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "zgc-9079"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "fields": [
+    "signo",
+    "pc_offset",
+    "fault_addr",
+    "v20"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  }
+ ],
+ "non_ok": [
+  {
+   "case": 30340,
+   "asm": "fcvtzs h24, h6, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FCD8",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 0,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30341,
+   "asm": "fcvtzs h4, h19, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE64",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 1,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30342,
+   "asm": "fcvtzs h17, h4, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FC91",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 2,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f16",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30343,
+   "asm": "fcvtzs h30, h9, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FD3E",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 3,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "simd_int",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30344,
+   "asm": "fcvtzs h26, h28, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FF9A",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 4,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30345,
+   "asm": "fcvtzs h28, h20, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE9C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 5,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30346,
+   "asm": "fcvtzs h28, h23, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FEFC",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 6,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30347,
+   "asm": "fcvtzs h23, h20, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE97",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 7,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x03000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30348,
+   "asm": "fcvtzs h10, h18, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FE4A",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 8,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30349,
+   "asm": "fcvtzs h10, h7, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FCEA",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 9,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30350,
+   "asm": "fcvtzs h2, h11, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FD62",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 10,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30351,
+   "asm": "fcvtzs h3, h29, #16",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F10FFA3",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F10FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 1,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 11,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30400,
+   "asm": "fcvtzs h5, h1, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC25",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 0,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30401,
+   "asm": "fcvtzs h28, h11, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD7C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 1,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f32",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30402,
+   "asm": "fcvtzs h12, h9, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD2C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 2,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f16",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30403,
+   "asm": "fcvtzs h1, h8, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD01",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fp_edge",
+    "env_idx": 3,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "simd_int",
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30404,
+   "asm": "fcvtzs h12, h28, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FF8C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 4,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30405,
+   "asm": "fcvtzs h23, h0, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC17",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 5,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30406,
+   "asm": "fcvtzs h21, h31, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FFF5",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 6,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x02C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30407,
+   "asm": "fcvtzs h9, h1, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FC29",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 7,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x03000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30408,
+   "asm": "fcvtzs h15, h11, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FD6F",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 8,
+    "env_g": 0,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30409,
+   "asm": "fcvtzs h28, h26, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FF5C",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 9,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02800000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30410,
+   "asm": "fcvtzs h17, h20, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FE91",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 10,
+    "env_g": 2,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x02000000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  },
+  {
+   "case": 30411,
+   "asm": "fcvtzs h20, h30, #8",
+   "mnemonic": "FCVTZS",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "encoding": "0x5F18FFD4",
+   "risk": {
+    "has_decode_undef": true,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p1-b_c3deb2a3-01",
+    "round_id": null,
+    "phase": "phase1",
+    "bucket_id": "b_c3deb2a3",
+    "skeleton_word": "0x5F18FC00",
+    "slot_type": "boundary",
+    "skeleton_cursor": 6,
+    "seed": 20261225,
+    "class": "C",
+    "recipe": "I",
+    "env_profile": "random",
+    "env_idx": 11,
+    "env_g": 3,
+    "data_kind": "fp_edge",
+    "subtype": null,
+    "fpcr": "0x03C00000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "outcomes": {
+    "cortex-a520-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "cortex-a720-9247": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9057": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9067": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "firefly-9078": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "kunpeng920": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    },
+    "pi-4b-4": {
+     "cat": "ill",
+     "signo": 4,
+     "si_code": 1,
+     "pc_offset": 0,
+     "fault_addr": "0x0000000020000008",
+     "mem_changed_bytes": 0
+    },
+    "zgc-9079": {
+     "cat": "ok",
+     "signo": 5,
+     "si_code": 1,
+     "pc_offset": 4,
+     "fault_addr": "0x000000002000000C",
+     "mem_changed_bytes": 0
+    }
+   },
+   "consistent": false
+  }
+ ],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

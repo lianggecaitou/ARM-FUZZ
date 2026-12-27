@@ -1,0 +1,31 @@
+[2.0s] 已载入：4429 条真实指令，校验结果 4429 条，映射 4682 条，XML 发行包 2321 个页面
+  注意：UDF_only_perm_undef 的 Decode 无条件 UNDEFINED
+[5.5s] 已写出 output/a64_templates_v1.jsonl（4429 行）
+
+== 语义标签分布 ==
+  min_el                     {'EL0': 4409, 'EL_CONDITIONAL': 8, 'EL1+': 6, 'UNKNOWN': 6}
+  uses_sve                   {'False': 2985, 'True': 1444}
+  uses_sme                   {'False': 3562, 'True': 867}
+  uses_fp_simd               {'False': 3178, 'True': 1251}
+  is_branch                  {'False': 4361, 'True': 68}
+  is_system                  {'False': 4330, 'True': 99}
+  is_memory                  {'False': 2948, 'True': 1481}
+  is_load                    {'False': 3291, 'True': 1138}
+  is_store                   {'False': 3505, 'True': 924}
+  is_atomic                  {'False': 3993, 'True': 436}
+  has_writeback              {'False': 4101, 'True': 328}
+  touches_flags              {'False': 4101, 'True': 328}
+  has_decode_undef           {'False': 3298, 'True': 1131}
+  has_constrained_unpredictable {'False': 3528, 'True': 901}
+  has_impdef                 {'False': 4279, 'True': 150}
+  memory_access_bytes        {'None': 3179, 'scalable': 469, '8': 222, '2': 161, '4': 155, '16': 140, '1': 103}
+  memory_bytes_reason: {'vl_dependent': 469, 'evaluated': 692, 'operand_dependent': 42, 'template_arrangement': 68, 'outside_value_set': 49, 'unknown_size': 12, 'tag_granule': 21, 'no_xml': 12, 'no_mem_call': 116}
+
+== 位域角色 ==
+  总数 16246，固定 0，变量 16246
+  kind（变量）: {'reg_gpr': 4009, 'reg_sve_z': 3920, 'reg_simd': 2518, 'imm': 2460, 'size_cfg': 1728, 'reg_sve_p': 1217, 'reg_sme_za': 229, 'shift_ext': 137, 'cond': 28}
+  access（变量）: {'R': 7806, 'NONE': 4353, 'W': 2077, 'RW': 1852, 'UNKNOWN': 158}
+  source（变量）: {'explanation': 15876, 'placeholder': 199, 'name': 171}
+  寄存器类变量位域 11893 个，读写作出判定 11735 个（98.7%）；needs_review 206 个（全部变量位域的 1.3%）
+  access_source（寄存器类）: {'both': 8712, 'pseudo': 2542, 'template': 396, 'None': 158, 'explanation': 85}
+[5.5s] 已写出 output/v1_report.md

@@ -1,0 +1,62 @@
+# 多机对拍报告：b03
+
+- 用例目录：`cross/b03`；用例 9 条；`cases.bin` 的 SHA-256 前 16 位 `6a68b9e309702657`，FNV-1a 64 `0x37838AD04A6CFB38`
+- 参与的机器（4 台）：firefly-9057、firefly-9067、qemu-aarch64、zgc-9079
+- 桶：b03（指令池样本，成员按定义全都支持；成员 zgc-9079、firefly-9057、firefly-9067）
+- 注意：特性档案里没有 qemu-aarch64，没法判断它们是否支持各条用例，一律当作支持参与比较
+- qemu-aarch64 的 CPU 型号：max（`cross/traits.json` 里登记的是 -cpu max）
+
+## 结论
+
+**有效对拍 9 条：一致 8 条，分歧 1 条（其中白名单解释 1 条，未解释 0 条）。**
+
+| 机器代号 | 记录部分的 SHA-256（前 16 位） | 文件头（内核） | 内存记录 | 属于少数派的条数 | 平票的条数 | 预期中的未定义指令 |
+|---|---|---|---|---|---|---|
+| firefly-9057 | 8d17cfc4d9dedfd6 | 5.4.0-216-generic | 有 | 0 | 0 | 0 |
+| firefly-9067 | 8d17cfc4d9dedfd6 | 7.0.0-31-generic | 有 | 0 | 0 | 0 |
+| qemu-aarch64 | 8964249c2eab020f | 6.14.0-37-generic | 有 | 1 | 0 | 0 |
+| zgc-9079 | 8d17cfc4d9dedfd6 | 6.6.51+rpt-rpi-2712 | 有 | 0 | 0 | 0 |
+
+## 行为特性
+
+白名单里按特性分两侧的条目（`sides.by`）按下表的取值分；取值记在 `cross/traits.json`，每一条都带依据。
+
+| 机器代号 | FEAT_LSE2 |
+|---|---|
+| firefly-9057 | 没有 |
+| firefly-9067 | 没有 |
+| qemu-aarch64 | 有 |
+| zgc-9079 | 没有 |
+
+| 机器代号 | 特性 | 依据 |
+|---|---|---|
+| firefly-9057 | FEAT_LSE2 | ID_AA64MMFR2_EL1 = 0x0000000000000000（AT = 0）：2026-12-24 实测。 |
+| firefly-9067 | FEAT_LSE2 | ID_AA64MMFR2_EL1 = 0x0000000000000000（AT = 0）：2026-12-24 实测。 |
+| qemu-aarch64 | FEAT_LSE2 | ID_AA64MMFR2_EL1 = 0x0000000100000000（AT = 1）：2026-12-24，qemu-aarch64-static 9.2.1，-cpu max。同一份程序换 -cpu cortex-a76、-cpu neoverse-n1 读到的都是 0。 |
+| zgc-9079 | FEAT_LSE2 | ID_AA64MMFR2_EL1 = 0x0000000000000000（AT = 0）：2026-12-24 实测。 |
+
+## 白名单
+
+白名单 `cross/whitelist.jsonl` 共 5 条；这次命中 1 条，解释掉分歧 1 条。
+
+| 条目 | 适用范围 | 两侧 | 各侧的预期结果 | 原因 | 依据 | 解释掉的分歧 |
+|---|---|---|---|---|---|---|
+| udf-si-code | 助记符 UDF | qemu-aarch64 / 其余机器 | qemu-aarch64：SIGILL，si_code = 2，PC 在指令上，寄存器全不变，沙箱改动 0 字节；其余机器：SIGILL，si_code = 1，PC 在指令上，寄存器全不变，沙箱改动 0 字节 | 未定义指令的 SIGILL 里 si_code 的编号不同，与指令语义无关：Linux 报 ILL_ILLOPC（1），QEMU 报 ILL_ILLOPN（2）。两边都是 PC 停在这条指令上，寄存器和沙箱都没动 | 真机实测 si_code = 1（2026-12-18、2026-12-21 六台；2026-12-24 cortex-a720-9247 相同）。Linux v6.6 arch/arm64/kernel/traps.c 的 do_undefinstr()：force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0)。QEMU v9.2.1 linux-user/aarch64/cpu_loop.c：case EXCP_UDEF: force_sig_fault(TARGET_SIGILL, TARGET_ILL_ILLOPN, env->pc) | 1 |
+| unaligned-atomic-by-lse2 | 助记符 LDADD、CAS、LDXR、STXR、LDAR、STLR；地址没按访问字节数对齐；整次访问在同一个 16 字节块内 | 有 FEAT_LSE2 / 没有 FEAT_LSE2 | 有 FEAT_LSE2：SIGTRAP，si_code = 1，PC 在结尾的 BRK 上；没有 FEAT_LSE2：SIGBUS，si_code = 1，PC 在指令上，寄存器全不变，沙箱改动 0 字节 | 访问在同一个 16 字节块内、但地址没按访问字节数对齐的独占、原子、acquire-release 访存：带 FEAT_LSE2 的 CPU 上按规范不报对齐故障，指令照常执行完；没有 LSE2 的 CPU 报对齐故障（SIGBUS / BUS_ADRALN），寄存器和沙箱都不动。有 LSE2 一侧执行完的结果这里不另写预期（各指令改的寄存器和内存不一样），由这一侧的机器之间结果逐字节相同来保证 | 规范 shared_pseudocode.xml 的 AArch64.UnalignedAccessFaults()：accdesc.exclusive \|\| accdesc.atomicop 时返回 !IsFeatureImplemented(FEAT_LSE2) \|\| !AllInSCAGranule(address, size)；acqsc、acqpc、relsc 时看 SCTLR_ELx().nAA 与 16 字节块。各机的特性取值见 cross/traits.json（2026-12-24 读 ID_AA64MMFR2_EL1：qemu-aarch64 的 -cpu max 与 cortex-a720-9247 的 AT = 1，其余六台为 0）。实测（2026-12-21、2026-12-24，故障用例 14、15、16、18、19）：-cpu max 的 QEMU 与 cortex-a720-9247 照常执行、两边结果逐字节相同，没有 LSE2 的真机报 SIGBUS；QEMU 换成 -cpu cortex-a76 或 neoverse-n1 后也报 SIGBUS | 0 |
+| qemu-stxr-unaligned | 助记符 STXR；地址没按访问字节数对齐 | qemu-aarch64 / 其余机器 | qemu-aarch64：SIGTRAP，si_code = 1，PC 在结尾的 BRK 上；其余机器：SIGBUS，si_code = 1，PC 在指令上，寄存器全不变，沙箱改动 0 字节，只适用于没有 FEAT_LSE2的机器 | 即使 CPU 型号与真机相同（没有 FEAT_LSE2），QEMU 对非对齐的 STXR 也不报对齐故障（对 LDXR 会报），是 QEMU 自身的不一致。QEMU 用 -cpu max 时这类用例已经由 unaligned-atomic-by-lse2 解释，这条只在 QEMU 换成没有 LSE2 的型号时用得上；“其余机器”一侧限定为没有 FEAT_LSE2 的机器，有 LSE2 的机器报对齐故障不能由这条解释 | 同上 AArch64.UnalignedAccessFaults()：没有 FEAT_LSE2 时独占访问只要不对齐就报对齐故障。实测（2026-12-21、2026-12-24，故障用例 16、17）：-cpu cortex-a76 下非对齐 LDXR 与真机一致，非对齐 STXR 仍然照常执行 | 0 |
+| qemu-strq-page-straddle-partial | 助记符 STR；访问跨过沙箱末尾；访问 16 字节 | qemu-aarch64 / 其余机器 | qemu-aarch64：SIGSEGV，si_code = 2，PC 在指令上，寄存器全不变，沙箱改动 8 字节；其余机器：SIGSEGV，si_code = 2，PC 在指令上，寄存器全不变，沙箱改动 0 字节 | 128 位 SIMD&FP 写跨过沙箱末尾、后半截落在护栏页时，两边都是 SIGSEGV（SEGV_ACCERR），寄存器也都不变，但 QEMU 把前半截 8 字节写了，七台真机一个字节都不动。规范把这种访问拆成先后两次 64 位访问，字面顺序与 QEMU 一致；真机的行为是否为规范所允许，XML 里没有找到明文，待查（README 第 12 节） | 规范 shared_pseudocode.xml 的 AArch64.Mem[]：accdesc.acctype == AccessType_ASIMD && bytes == 16 && IsAlignedSize(address, 8) 时，先 AArch64_MemSingle{64}(address) 再 AArch64_MemSingle{64}(highaddress)，注释为 128-bit SIMD&FP stores are treated as a pair of 64-bit single-copy atomic accesses。实测（2026-12-21，故障用例 8；2026-12-24 cortex-a720-9247 与其余六台相同）：str q0, [x20] 在 QEMU 里改了 8 字节、真机 0 字节 | 0 |
+| qemu-ld1-page-straddle-partial | 助记符 LD1；访问跨过沙箱末尾；访问 16 字节 | qemu-aarch64 / 其余机器 | qemu-aarch64：SIGSEGV，si_code = 2，PC 在指令上，只有 v0 可能变，沙箱改动 0 字节；其余机器：SIGSEGV，si_code = 2，PC 在指令上，寄存器全不变，沙箱改动 0 字节 | 128 位 SIMD&FP 读跨过沙箱末尾、后半截落在护栏页时，两边都是 SIGSEGV（SEGV_ACCERR），沙箱也都不变，但 QEMU 把前半截读了进来（v0 的低 64 位被改写），七台真机的 v0 不变。同上一条的待查项 | 同上 AArch64.Mem[] 把 128 位 SIMD&FP 访问拆成先后两次 64 位访问。实测（2026-12-21，故障用例 10；2026-12-24 cortex-a720-9247 与其余六台相同）：ld1 { v0.16b }, [x20] 在 QEMU 里 v0 的低 64 位被改写、真机不变 | 0 |
+
+被白名单解释的分歧 1 条：
+
+| case | 指令 | 各组的机器（所在一侧） | 用到的条目 | 两侧不同的字段 |
+|---|---|---|---|---|
+| 0 | udf #0 | firefly-9057、firefly-9067、zgc-9079（其余机器，3 台）；qemu-aarch64（qemu-aarch64，1 台） | udf-si-code | si_code |
+
+## 寄存器重叠检查
+
+操作数寄存器重叠（规范允许实现自选结果的组合）的用例：0 条；没有模板信息、无法检查的 1 条（负向用例，以及模板库里没有的指令）。
+
+## 无法对拍的用例
+
+0 条。

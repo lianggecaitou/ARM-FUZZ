@@ -1,0 +1,7 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 执行器进程允许运行的 CPU 是 0-63（进程号 807570）
+已执行 23 / 23
+共执行 23 条用例：SIGTRAP 4，SIGBUS 7，SIGSEGV 12
+结果文件 cross_campaigns/all7_smoke/faults/results/.part/firefly-9078.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 23 条记录
+内存记录 cross_campaigns/all7_smoke/faults/results/.part/firefly-9078_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

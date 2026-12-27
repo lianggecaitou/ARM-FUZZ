@@ -1,0 +1,121 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_d1f70ac4",
+ "cases": 450,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9078",
+  "kunpeng920"
+ ],
+ "bucket": "b_d1f70ac4",
+ "cases_fnv1a64": "0x490D969CC4F08147",
+ "cases_sha256_16": "1236de15353fe441",
+ "result_sha256_16": {
+  "cortex-a520-9247": "fa61ba4d05a7be75",
+  "cortex-a720-9247": "fa61ba4d05a7be75",
+  "firefly-9078": "475d9db96235afd9",
+  "kunpeng920": "475d9db96235afd9"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9078": "5.15.0-186-generic",
+  "kunpeng920": "5.15.0-191-generic"
+ },
+ "compared": 450,
+ "agree": 449,
+ "diverge": 1,
+ "explained": 0,
+ "unexplained": 1,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 450
+  },
+  "cortex-a720-9247": {
+   "ok": 450
+  },
+  "firefly-9078": {
+   "ok": 450
+  },
+  "kunpeng920": {
+   "ok": 450
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [
+  {
+   "case": 414,
+   "asm": "fjcvtzs w29, d20",
+   "mnemonic": "FJCVTZS",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "encoding": "0x1E7E029D",
+   "risk": {
+    "has_decode_undef": false,
+    "has_constrained_unpredictable": false,
+    "has_impdef": false
+   },
+   "env": {
+    "batch_id": "2b-p2-r04-b_d1f70ac4",
+    "round_id": 4,
+    "phase": "phase2",
+    "bucket_id": "b_d1f70ac4",
+    "skeleton_word": "0x1E7E0000",
+    "slot_type": "boundary",
+    "skeleton_cursor": 21,
+    "seed": 1918645076972490266,
+    "class": "C",
+    "recipe": "II",
+    "env_profile": "fpcr_sweep",
+    "env_idx": 4,
+    "env_g": 1,
+    "data_kind": "fp_edge",
+    "subtype": "f64",
+    "fpcr": "0x03400000",
+    "mem_base": {},
+    "target_ea": null,
+    "target_off": null,
+    "span": null,
+    "access_bytes": null,
+    "align": null,
+    "eff_offset": null,
+    "index_value": null,
+    "writeback": null,
+    "sp_base": false
+   },
+   "status": "unexplained",
+   "majority": [],
+   "tie": true,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  }
+ ],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

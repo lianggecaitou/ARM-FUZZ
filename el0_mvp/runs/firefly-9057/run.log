@@ -1,0 +1,4 @@
+共执行 2101 条用例：SIGILL 3，SIGTRAP 2098
+结果文件 runs/firefly-9057/results.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 2101 条记录
+内存记录 runs/firefly-9057/results_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

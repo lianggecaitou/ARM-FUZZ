@@ -1,0 +1,1081 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/diffs/_fjcvtzs_probe_cases",
+ "out_dir": "cross_campaigns/s2_boundary/diffs/2b-p2-r03-b_d1f70ac4/fjcvtzs_probe",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.033028033,
+   "wall_seconds": 0.689
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.036457408,
+   "wall_seconds": 0.671
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.049000987,
+   "wall_seconds": 2.788
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.087007529,
+   "wall_seconds": 10.031
+  },
+  "qemu-aarch64": {
+   "kind": "emulator",
+   "cpu": "max",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.097
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 2,
+  "NOT_REPRODUCED": 11
+ },
+ "cases": [
+  {
+   "case": 0,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 1,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c",
+      "15be710c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 2,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29",
+      "0f011b29"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 3,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd",
+      "dc74b1dd"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 4,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d",
+      "7f5b967d"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 5,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8",
+      "52f2cbf8"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279",
+      "36d4f279"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 6,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514",
+      "712de514"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 7,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5",
+      "de5f3bc5"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 8,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce",
+      "b8f12fce"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 9,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c",
+      "a84d496c"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 10,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0",
+      "102583a0"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 11,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6",
+      "758645a6"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 12,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4",
+      "fa4e31b4"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 10.374
+}

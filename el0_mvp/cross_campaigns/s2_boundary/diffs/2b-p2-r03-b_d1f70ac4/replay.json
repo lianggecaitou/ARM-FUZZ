@@ -1,0 +1,110 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_d1f70ac4",
+ "out_dir": "cross_campaigns/s2_boundary/diffs/2b-p2-r03-b_d1f70ac4",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.012167385,
+   "wall_seconds": 0.665
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.013618318,
+   "wall_seconds": 0.642
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.026225131,
+   "wall_seconds": 0.609
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.034500411,
+   "wall_seconds": 0.641
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 1
+ },
+ "cases": [
+  {
+   "case": 445,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18",
+      "d0e98e18"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 1.009
+}

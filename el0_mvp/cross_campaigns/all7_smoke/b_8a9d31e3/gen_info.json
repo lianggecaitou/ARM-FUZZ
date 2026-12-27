@@ -1,0 +1,224 @@
+{
+ "seed": 20261211,
+ "pool_templates": 708,
+ "skipped_templates": [],
+ "cases": 1417,
+ "negative_cases": 1,
+ "pool_cases": 1416,
+ "single_sample_templates": 0,
+ "samples_per_template": "只有 1 个合法编码的模板取 1 个样本，其余取 2 个",
+ "llvm": {
+  "cmd": "/usr/bin/llvm-mc --disassemble --triple=aarch64 --mattr=+all",
+  "version": "Ubuntu LLVM version 20.1.2"
+ },
+ "llvm_rejected": {
+  "undecodable": 63,
+  "shape_mismatch": 6081,
+  "templates_hit_undecodable": 8,
+  "undecodable_by_template": [
+   [
+    "A64/dpimm/log_imm/ORR_32_log_imm",
+    1
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IR_r",
+    22
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IV_v",
+    34
+   ],
+   [
+    "A64/simd_dp/asimdmisc/FNEG_asimdmisc_R",
+    1
+   ],
+   [
+    "A64/simd_dp/asimdmisc/NEG_asimdmisc_R",
+    1
+   ],
+   [
+    "A64/simd_dp/asimdmisc/SUQADD_asimdmisc_R",
+    1
+   ],
+   [
+    "A64/simd_dp/asimdperm/UZP1_asimdperm_only",
+    1
+   ],
+   [
+    "A64/simd_dp/asimdsame/SSHL_asimdsame_only",
+    2
+   ]
+  ]
+ },
+ "fallback": {
+  "shape_mismatch": [
+   [
+    "A64/dpimm/bitfield/SBFM_64M_bitfield",
+    "0x937F33B6",
+    "sbfiz\tx22, x29, #1, #13"
+   ],
+   [
+    "A64/dpimm/bitfield/SBFM_64M_bitfield",
+    "0x935FFABE",
+    "sbfx\tx30, x21, #31, #32"
+   ],
+   [
+    "A64/dpimm/bitfield/BFM_64M_bitfield",
+    "0xB37F7BDB",
+    "bfi\tx27, x30, #1, #31"
+   ],
+   [
+    "A64/dpimm/bitfield/BFM_64M_bitfield",
+    "0xB340338C",
+    "bfxil\tx12, x28, #0, #13"
+   ],
+   [
+    "A64/dpimm/bitfield/UBFM_64M_bitfield",
+    "0xD34280A2",
+    "ubfx\tx2, x5, #2, #31"
+   ],
+   [
+    "A64/dpimm/bitfield/UBFM_64M_bitfield",
+    "0xD360E63F",
+    "ubfx\txzr, x17, #32, #26"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSLV_32_dp_2src",
+    "0x1ACB22EC",
+    "lsl\tw12, w23, w11"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSLV_32_dp_2src",
+    "0x1AD7230C",
+    "lsl\tw12, w24, w23"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSRV_32_dp_2src",
+    "0x1AD2251D",
+    "lsr\tw29, w8, w18"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSRV_32_dp_2src",
+    "0x1ACD27A7",
+    "lsr\tw7, w29, w13"
+   ],
+   [
+    "A64/dpreg/dp_2src/ASRV_32_dp_2src",
+    "0x1ADF2BDF",
+    "asr\twzr, w30, wzr"
+   ],
+   [
+    "A64/dpreg/dp_2src/ASRV_32_dp_2src",
+    "0x1ACC2A77",
+    "asr\tw23, w19, w12"
+   ],
+   [
+    "A64/dpreg/dp_2src/RORV_32_dp_2src",
+    "0x1AD12FF6",
+    "ror\tw22, wzr, w17"
+   ],
+   [
+    "A64/dpreg/dp_2src/RORV_32_dp_2src",
+    "0x1ADD2F2D",
+    "ror\tw13, w25, w29"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSLV_64_dp_2src",
+    "0x9AC720C9",
+    "lsl\tx9, x6, x7"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSLV_64_dp_2src",
+    "0x9AC22070",
+    "lsl\tx16, x3, x2"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSRV_64_dp_2src",
+    "0x9AD324E9",
+    "lsr\tx9, x7, x19"
+   ],
+   [
+    "A64/dpreg/dp_2src/LSRV_64_dp_2src",
+    "0x9AD1279F",
+    "lsr\txzr, x28, x17"
+   ],
+   [
+    "A64/dpreg/dp_2src/ASRV_64_dp_2src",
+    "0x9AC52AE8",
+    "asr\tx8, x23, x5"
+   ],
+   [
+    "A64/dpreg/dp_2src/ASRV_64_dp_2src",
+    "0x9AD12B5B",
+    "asr\tx27, x26, x17"
+   ],
+   [
+    "A64/dpreg/dp_2src/RORV_64_dp_2src",
+    "0x9AD62D72",
+    "ror\tx18, x11, x22"
+   ],
+   [
+    "A64/dpreg/dp_2src/RORV_64_dp_2src",
+    "0x9ACF2F1F",
+    "ror\txzr, x24, x15"
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IR_r",
+    "0x4E1F1FEA",
+    "mov\tv10.b[15], wzr"
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IR_r",
+    "0x4E1C1E0F",
+    "mov\tv15.s[3], w16"
+   ],
+   [
+    "A64/simd_dp/asimdins/UMOV_asimdins_X_x",
+    "0x4E183DC5",
+    "mov\tx5, v14.d[1]"
+   ],
+   [
+    "A64/simd_dp/asimdins/UMOV_asimdins_X_x",
+    "0x4E183CB9",
+    "mov\tx25, v5.d[1]"
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IV_v",
+    "0x6E0715A2",
+    "mov\tv2.b[3], v13.b[2]"
+   ],
+   [
+    "A64/simd_dp/asimdins/INS_asimdins_IV_v",
+    "0x6E1865B4",
+    "mov\tv20.d[1], v13.d[1]"
+   ],
+   [
+    "A64/simd_dp/asimdmisc/NOT_asimdmisc_R",
+    "0x6E205905",
+    "mvn\tv5.16b, v8.16b"
+   ],
+   [
+    "A64/simd_dp/asimdmisc/NOT_asimdmisc_R",
+    "0x2E205A7E",
+    "mvn\tv30.8b, v19.8b"
+   ]
+  ],
+  "undecodable": []
+ },
+ "init": {
+  "fpcr": "0x02000000",
+  "sp": "0x000000001000C000",
+  "mem_base": "0x0000000010008000",
+  "index_range": [
+   -256,
+   256
+  ]
+ },
+ "alignment": {
+  "rule": "独占 / 原子 / acquire-release 访存的偏移和变址取访问大小的整数倍",
+  "strict_templates": 32,
+  "with_offset_or_index": []
+ },
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a"
+}

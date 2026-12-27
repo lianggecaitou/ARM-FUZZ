@@ -1,0 +1,7 @@
+pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）
+affinity: 执行器进程允许运行的 CPU 是 0,5-11（进程号 761905）
+已执行 35 / 35
+共执行 35 条用例：SIGILL 1，SIGTRAP 34
+结果文件 cross_campaigns/all7_smoke/b_f1292126/results/.part/cortex-a720-9247.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 35 条记录
+内存记录 cross_campaigns/all7_smoke/b_f1292126/results/.part/cortex-a720-9247_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

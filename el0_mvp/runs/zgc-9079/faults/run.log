@@ -1,0 +1,4 @@
+共执行 23 条用例：SIGTRAP 4，SIGBUS 7，SIGSEGV 12
+结果文件 runs/zgc-9079/faults/results.bin：文件头（机器 zgc-9079，内核 6.6.51+rpt-rpi-2712）+ 23 条记录
+内存记录 runs/zgc-9079/faults/results_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

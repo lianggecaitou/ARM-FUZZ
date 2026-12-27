@@ -1,0 +1,8 @@
+cpu: max
+qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)
+cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/runs/cortex-a520-9247/mte_probe/cases.bin --out /tmp/el0_t6_scratch/mte25/qemu-aarch64.bin --machine qemu-aarch64 --mem sparse
+已执行 51 / 51
+共执行 51 条用例：SIGILL 7，SIGTRAP 44
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/runs/cortex-a520-9247/mte_probe/qemu-aarch64.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 51 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/runs/cortex-a520-9247/mte_probe/qemu-aarch64_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

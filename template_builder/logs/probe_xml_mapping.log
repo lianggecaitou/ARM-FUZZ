@@ -1,0 +1,97 @@
+[1.7s] 已载入 XML 发行包
+
+===== XML 结构清单 =====
+XML 文件 2322 个：{'instruction': 2134, 'alias': 180, None: 7}
+instructionsection：{'instruction': 2134, 'alias': 180, None: 7}；iclass 3525 个；encoding 4682 个
+iclass 内 encoding 数分布：{1: 3026, 2: 252, 3: 82, 4: 91, 5: 10, 6: 29, 8: 25, 10: 1, 12: 9}
+伪代码节（iclass 级）：{'Decode': 3325}
+页级 Execute 段数分布：{1: 2134}
+regdiagram 的 <c> 文本种类：{'变量(空)': 13686, '1': 25175, '0': 35200, '软固定': 295, 'x': 233, '约束文本': 174}
+<desc> 下的结构化标记：{'predicated': 1288, 'uses_dit': 710, 'sm_policy': 535, 'takes_movprfx': 345, 'is_load': 167, 'takes_pred_movprfx': 158, 'is_store': 101, 'encodingnotes': 88, 'affected_by_sme': 64, 'takes_merge_movprfx': 33, 'is_gov_pred_pair': 26, 'syntaxnotes': 10, 'is_wide_zm': 7}
+  <box          >  46809  属性: hibit(46809), width(41443), settings(30230), name(25060), usename(22167), psbits(8314), constraint(174)
+  <encoding     >   4682  属性: name(4682), oneofinclass(4682), oneof(4682), label(4682), bitdiffs(1657)
+  <explanation  >  11792  属性: enclist(11792), symboldefcount(11792)
+  <account      >  10021  属性: encodedin(10021)
+  <definition   >   1771  属性: encodedin(1771)
+  <alias_list   >   2134  属性: howmany(2134)
+  <aliasref     >    180  属性: aliaspageid(180), aliasfile(180), hover(180), punct(180)
+  <aliasto      >    180  属性: refiform(180), iformid(180)
+  <equivalent_to>    313  属性: 
+  <aliascond    >    313  属性: 
+  <pstext       >   5544  属性: mayhavelinks(5544), section(5544), rep_section(5544)
+  <ps           >   5544  属性: name(5544), sections(5544), secttype(5544)
+  <ps_section   >   5544  属性: howmany(5544)
+  <regdiagram   >   3525  属性: form(3525), psname(3525), tworows(3411)
+  <iclass       >   3525  属性: name(3525), oneof(3525), id(3525), no_encodings(3525), isa(3525)
+共享伪代码函数 2703 个；指令页引用到的不同函数 299 个
+
+===== JSON → XML 映射（4743 条 JSON 记录）=====
+匹配级别：{('alias', 'operation_id+asm_template'): 3, ('alias', 'operation_id+encoding_name'): 110, ('alias', 'psname+asm_template'): 64, ('alias', 'psname+encoding_name'): 136, ('alias', 'unmapped'): 1, ('real', 'operation_id+encoding_name'): 1044, ('real', 'psname+encoding_name'): 3325, ('real', 'unmapped'): 60}
+映射成功：4682 / 4743（真实指令 4369/4429，别名 313/314）
+一致性核对不一致的记录数：无
+未匹配清单（61 条，原因：{'xml_release_lacks_page': 61}）：
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fmaxinm_z_p_zz_       mnemonic=FMAXINM   mask=0xFF3FE000 fixed=0x6400E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fmininm_z_p_zz_       mnemonic=FMININM   mask=0xFF3FE000 fixed=0x6401E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fmaxmginm_z_p_zz_     mnemonic=FMAXMGINM mask=0xFF3FE000 fixed=0x6408E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fminmginm_z_p_zz_     mnemonic=FMINMGINM mask=0xFF3FE000 fixed=0x6409E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fmaxmg_z_p_zz_        mnemonic=FMAXMG    mask=0xFF3FE000 fixed=0x640AE000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_pred_maxmin/sve_fp_maxmin/fminmg_z_p_zz_        mnemonic=FMINMG    mask=0xFF3FE000 fixed=0x640BE000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fmaxinmv_v_p_z_  mnemonic=FMAXINMV  mask=0xFF3FE000 fixed=0x6414C000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fmininmv_v_p_z_  mnemonic=FMININMV  mask=0xFF3FE000 fixed=0x6415C000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fmaxmginmv_v_p_z_ mnemonic=FMAXMGINMV mask=0xFF3FE000 fixed=0x6414E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fminmginmv_v_p_z_ mnemonic=FMINMGINMV mask=0xFF3FE000 fixed=0x6415E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fmaxmgv_v_p_z_   mnemonic=FMAXMGV   mask=0xFF3FE000 fixed=0x6416E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_fastreduce_1/sve_fp_fast_red_1/fminmgv_v_p_z_   mnemonic=FMINMGV   mask=0xFF3FE000 fixed=0x6417E000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_unpred/sve_fp_3op_u_zd/fcmtl_p_zz_              mnemonic=FCMTL     mask=0xFF20FC10 fixed=0x65001000 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sve/sve_fp_unpred/sve_fp_3op_u_zd/fcmtlmg_p_zz_            mnemonic=FCMTLMG   mask=0xFF20FC10 fixed=0x65001400 features=FEAT_FPv2,FEAT_SME2p3,FEAT_SVE2p3
+  A64/sme/mortlach2_misc_prod/mortlach_f16f8_prod/fmopab_za16_zz8z mnemonic=FMOPAB    mask=0xFFE0E03E fixed=0x80A00018 features=FEAT_SME_F16F8F16
+  A64/sme/mortlach2_misc_prod/mortlach_f16f8_prod/fmopat_za16_zz8z mnemonic=FMOPAT    mask=0xFFE0E03E fixed=0x80A08018 features=FEAT_SME_F16F8F16
+  A64/sme/mortlach_multivec_scaled_idx/fdot_za16_zz8i_2xi        mnemonic=FDOT      mask=0xFFF08020 fixed=0xC0600000 features=FEAT_SME_F16F8F16
+  A64/sme/mortlach_multivec_scaled_idx/fvdot_za16_zz8i_2xi       mnemonic=FVDOT     mask=0xFFF08020 fixed=0xC0E00000 features=FEAT_SME_F16F8F16
+  A64/control/exception/TENTER_te_exception                      mnemonic=TENTER    mask=0xFFFC001F fixed=0xD4E00000 features=FEAT_TEV
+  A64/control/systeminstrs/SYS_CR_systeminstrs/PLBI              mnemonic=PLBI      mask=0xFFF80000 fixed=0xD5080000 features=FEAT_S1POE2
+  A64/control/branch_reg/TEXIT_te_branch_reg                     mnemonic=TEXIT     mask=0xFFFFFBFF fixed=0xD6FF03E0 features=FEAT_TEV
+  A64/control/tchange_reg/TCHANGEB_tc_reg                        mnemonic=TCHANGEB  mask=0xFFFDFC00 fixed=0xD5840000 features=FEAT_S1POE2
+  A64/control/tchange_reg/TCHANGEF_tc_reg                        mnemonic=TCHANGEF  mask=0xFFFDFC00 fixed=0xD5800000 features=FEAT_S1POE2
+  A64/control/tchange_imm/TCHANGEB_tc_imm                        mnemonic=TCHANGEB  mask=0xFFFC0000 fixed=0xD5940000 features=FEAT_S1POE2
+  A64/control/tchange_imm/TCHANGEF_tc_imm                        mnemonic=TCHANGEF  mask=0xFFFC0000 fixed=0xD5900000 features=FEAT_S1POE2
+  A64/ldst/memset_go/SETGOP_memset_go                            mnemonic=SETGOP    mask=0x3FE0FC00 fixed=0x1DC00000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOPT_memset_go                           mnemonic=SETGOPT   mask=0x3FE0FC00 fixed=0x1DC01000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOPN_memset_go                           mnemonic=SETGOPN   mask=0x3FE0FC00 fixed=0x1DC02000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOPTN_memset_go                          mnemonic=SETGOPTN  mask=0x3FE0FC00 fixed=0x1DC03000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOM_memset_go                            mnemonic=SETGOM    mask=0x3FE0FC00 fixed=0x1DC04000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOMT_memset_go                           mnemonic=SETGOMT   mask=0x3FE0FC00 fixed=0x1DC05000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOMN_memset_go                           mnemonic=SETGOMN   mask=0x3FE0FC00 fixed=0x1DC06000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOMTN_memset_go                          mnemonic=SETGOMTN  mask=0x3FE0FC00 fixed=0x1DC07000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOE_memset_go                            mnemonic=SETGOE    mask=0x3FE0FC00 fixed=0x1DC08000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOET_memset_go                           mnemonic=SETGOET   mask=0x3FE0FC00 fixed=0x1DC09000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOEN_memset_go                           mnemonic=SETGOEN   mask=0x3FE0FC00 fixed=0x1DC0A000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/ldst/memset_go/SETGOETN_memset_go                          mnemonic=SETGOETN  mask=0x3FE0FC00 fixed=0x1DC0B000 features=FEAT_MOPS_GO,FEAT_MTE
+  A64/simd_dp/floatcmp/FCMTL_S_floatcmp                          mnemonic=FCMTL     mask=0xFFE0FC1F fixed=0x1E20A000 features=FEAT_FPv2
+  A64/simd_dp/floatcmp/FCMTLMG_S_floatcmp                        mnemonic=FCMTLMG   mask=0xFFE0FC1F fixed=0x1E20A008 features=FEAT_FPv2
+  A64/simd_dp/floatcmp/FCMTL_D_floatcmp                          mnemonic=FCMTL     mask=0xFFE0FC1F fixed=0x1E60A000 features=FEAT_FPv2
+  A64/simd_dp/floatcmp/FCMTLMG_D_floatcmp                        mnemonic=FCMTLMG   mask=0xFFE0FC1F fixed=0x1E60A008 features=FEAT_FPv2
+  A64/simd_dp/floatcmp/FCMTL_H_floatcmp                          mnemonic=FCMTL     mask=0xFFE0FC1F fixed=0x1EE0A000 features=FEAT_FPv2
+  A64/simd_dp/floatcmp/FCMTLMG_H_floatcmp                        mnemonic=FCMTLMG   mask=0xFFE0FC1F fixed=0x1EE0A008 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXINM_S_floatdp2                        mnemonic=FMAXINM   mask=0xFFE0FC00 fixed=0x1E20A800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMININM_S_floatdp2                        mnemonic=FMININM   mask=0xFFE0FC00 fixed=0x1E20B800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMG_S_floatdp2                         mnemonic=FMAXMG    mask=0xFFE0FC00 fixed=0x1E20C800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMG_S_floatdp2                         mnemonic=FMINMG    mask=0xFFE0FC00 fixed=0x1E20D800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMGINM_S_floatdp2                      mnemonic=FMAXMGINM mask=0xFFE0FC00 fixed=0x1E20E800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMGINM_S_floatdp2                      mnemonic=FMINMGINM mask=0xFFE0FC00 fixed=0x1E20F800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXINM_D_floatdp2                        mnemonic=FMAXINM   mask=0xFFE0FC00 fixed=0x1E60A800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMININM_D_floatdp2                        mnemonic=FMININM   mask=0xFFE0FC00 fixed=0x1E60B800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMG_D_floatdp2                         mnemonic=FMAXMG    mask=0xFFE0FC00 fixed=0x1E60C800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMG_D_floatdp2                         mnemonic=FMINMG    mask=0xFFE0FC00 fixed=0x1E60D800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMGINM_D_floatdp2                      mnemonic=FMAXMGINM mask=0xFFE0FC00 fixed=0x1E60E800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMGINM_D_floatdp2                      mnemonic=FMINMGINM mask=0xFFE0FC00 fixed=0x1E60F800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXINM_H_floatdp2                        mnemonic=FMAXINM   mask=0xFFE0FC00 fixed=0x1EE0A800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMININM_H_floatdp2                        mnemonic=FMININM   mask=0xFFE0FC00 fixed=0x1EE0B800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMG_H_floatdp2                         mnemonic=FMAXMG    mask=0xFFE0FC00 fixed=0x1EE0C800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMG_H_floatdp2                         mnemonic=FMINMG    mask=0xFFE0FC00 fixed=0x1EE0D800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMAXMGINM_H_floatdp2                      mnemonic=FMAXMGINM mask=0xFFE0FC00 fixed=0x1EE0E800 features=FEAT_FPv2
+  A64/simd_dp/floatdp2/FMINMGINM_H_floatdp2                      mnemonic=FMINMGINM mask=0xFFE0FC00 fixed=0x1EE0F800 features=FEAT_FPv2
+被多条 JSON 记录指向的同一 XML 编码：0 个
+没有被任何 JSON 记录对应的 XML 编码：0 个
+XML 编码总数 4682 = 指令页 4369 + 别名页 313；JSON 真实指令 4429，别名 314
+[2.7s] 已写出 output/xml_mapping.json

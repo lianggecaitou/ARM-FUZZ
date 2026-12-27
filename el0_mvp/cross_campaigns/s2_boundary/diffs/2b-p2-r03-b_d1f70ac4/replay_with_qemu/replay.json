@@ -1,0 +1,48 @@
+{
+ "cases_dir": "../../../../../tmp/el0_t6b_scratch/fjcvtzs_batch/b_d1f70ac4",
+ "out_dir": "cross_campaigns/s2_boundary/diffs/2b-p2-r03-b_d1f70ac4/replay_with_qemu",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "qemu-aarch64": {
+   "kind": "emulator",
+   "cpu": "max",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.064
+  }
+ },
+ "verdicts": {
+  "NOT_REPRODUCED": 1
+ },
+ "cases": [
+  {
+   "case": 445,
+   "asm": "fjcvtzs w21, d0",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+   "verdict": "NOT_REPRODUCED",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "qemu-aarch64": {
+     "sigs": [
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9",
+      "16584ce9"
+     ],
+     "stable": true,
+     "same_as_original": null,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 0.086
+}

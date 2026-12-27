@@ -1,0 +1,212 @@
+{
+ "created": "2026-12-24T17:48:01",
+ "naming": "hash",
+ "min_machines": 2,
+ "seed": 20261211,
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+ "profiles": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/machines/hardware_profiles.json",
+ "profiles_sha256": "1b82082c2c7339f76066e45ae356d3ccb8e6be73d3ca7a45531f16f6ca96b607",
+ "members": [
+  {
+   "id": "zgc-9079",
+   "profile": "zgc-9079",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 6.6.51+rpt-rpi-2712 aarch64",
+   "cpu": "Cortex-A76（Arm, part 0xd0b, r4p1）",
+   "feats": 11,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "kunpeng920",
+   "profile": "kunpeng920",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 5.15.0-191-generic aarch64",
+   "cpu": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+   "feats": 13,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "pi-4b-4",
+   "profile": "pi-4b-4",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 6.12.47+rpt-rpi-v8 aarch64",
+   "cpu": "Cortex-A72（Arm, part 0xd08, r0p3）",
+   "feats": 3,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "firefly-9057",
+   "profile": "firefly-9057",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 5.4.0-216-generic aarch64",
+   "cpu": "Neoverse-N1（Arm, part 0xd0c, r3p1）",
+   "feats": 11,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "firefly-9067",
+   "profile": "firefly-9067",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 7.0.0-31-generic aarch64",
+   "cpu": "未知型号（implementer 0x70, part 0x862, r0p0）",
+   "feats": 15,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "firefly-9078",
+   "profile": "firefly-9078",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": null,
+   "kernel": "Linux 5.15.0-186-generic aarch64",
+   "cpu": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+   "feats": 13,
+   "behavior_traits": {
+    "FEAT_LSE2": false
+   }
+  },
+  {
+   "id": "cortex-a720-9247",
+   "profile": "cortex-a720-9247",
+   "kind": "machine",
+   "cpu_model": null,
+   "tool": null,
+   "pin_cpu": "0,5-11",
+   "kernel": "Linux 6.1.44-cix-build-generic aarch64",
+   "cpu": "Cortex-A720（Arm, part 0xd81, r0p1） / Cortex-A520（Arm, part 0xd80, r0p1）",
+   "feats": 36,
+   "behavior_traits": {
+    "FEAT_LSE2": true
+   }
+  },
+  {
+   "id": "qemu-aarch64",
+   "profile": "qemu-aarch64@max",
+   "kind": "emulator",
+   "cpu_model": "max",
+   "tool": "qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+   "pin_cpu": null,
+   "kernel": "Linux 6.14.0-37-generic aarch64",
+   "cpu": "qemu-aarch64，-cpu max：ARMv8 Processor rev 0 (v8l)（implementer 0x00, part 0x51, r0p0）",
+   "feats": 45,
+   "behavior_traits": {
+    "FEAT_LSE2": true
+   }
+  }
+ ],
+ "buckets": [
+  {
+   "id": "b_8a9d31e3",
+   "machines": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 708,
+   "cases": 1417
+  },
+  {
+   "id": "b_90d19185",
+   "machines": [
+    "zgc-9079",
+    "kunpeng920",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 338,
+   "cases": 677
+  },
+  {
+   "id": "b_146a182e",
+   "machines": [
+    "zgc-9079",
+    "firefly-9057",
+    "firefly-9067",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 4,
+   "cases": 9
+  },
+  {
+   "id": "b_fd028415",
+   "machines": [
+    "kunpeng920",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 9,
+   "cases": 19
+  },
+  {
+   "id": "b_f1292126",
+   "machines": [
+    "firefly-9067",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 17,
+   "cases": 35
+  },
+  {
+   "id": "b_2d9ef37c",
+   "machines": [
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": 37,
+   "cases": 75
+  },
+  {
+   "id": "faults",
+   "machines": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "pool_templates": null,
+   "cases": 23
+  }
+ ]
+}

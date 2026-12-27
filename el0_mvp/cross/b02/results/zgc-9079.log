@@ -1,0 +1,5 @@
+已执行 256 / 677已执行 512 / 677已执行 677 / 677
+共执行 677 条用例：SIGILL 1，SIGTRAP 676
+结果文件 cross/b02/results/.part/zgc-9079.bin：文件头（机器 zgc-9079，内核 6.6.51+rpt-rpi-2712）+ 677 条记录
+内存记录 cross/b02/results/.part/zgc-9079_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

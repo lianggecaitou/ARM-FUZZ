@@ -1,0 +1,55 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_01a18228",
+ "cases": 850,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9067"
+ ],
+ "bucket": "b_01a18228",
+ "cases_fnv1a64": "0xB314203D36DC322E",
+ "cases_sha256_16": "59c40a6ec9740b4e",
+ "result_sha256_16": {
+  "cortex-a520-9247": "3658ff35af90d1f4",
+  "cortex-a720-9247": "3658ff35af90d1f4",
+  "firefly-9067": "3658ff35af90d1f4"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9067": "7.0.0-31-generic"
+ },
+ "compared": 850,
+ "agree": 850,
+ "diverge": 0,
+ "explained": 0,
+ "unexplained": 0,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 850
+  },
+  "cortex-a720-9247": {
+   "ok": 850
+  },
+  "firefly-9067": {
+   "ok": 850
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

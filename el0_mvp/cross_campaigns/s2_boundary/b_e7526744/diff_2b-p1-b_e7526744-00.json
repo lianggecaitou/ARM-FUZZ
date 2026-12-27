@@ -1,0 +1,49 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_e7526744",
+ "cases": 4968,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247"
+ ],
+ "bucket": "b_e7526744",
+ "cases_fnv1a64": "0x6BF324D2B1EBF36B",
+ "cases_sha256_16": "ac77ab1098fc8138",
+ "result_sha256_16": {
+  "cortex-a520-9247": "d898e40c72cf0c1e",
+  "cortex-a720-9247": "d898e40c72cf0c1e"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic"
+ },
+ "compared": 4968,
+ "agree": 4968,
+ "diverge": 0,
+ "explained": 0,
+ "unexplained": 0,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 4968
+  },
+  "cortex-a720-9247": {
+   "ok": 4968
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

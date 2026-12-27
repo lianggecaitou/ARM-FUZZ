@@ -1,0 +1,6519 @@
+{
+ "_schema": 2,
+ "_note": "真机以 machine_id 为键，QEMU 以 machine_id@CPU 型号 为键；下划线开头的是说明性字段。由 gen/gen_single.py profile 维护，请勿手改。",
+ "zgc-9079": {
+  "machine_id": "zgc-9079",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:48:47+0800",
+  "kernel": "Linux 6.6.51+rpt-rpi-2712 aarch64",
+  "board": "Raspberry Pi 5 Model B Rev 1.0",
+  "cpu": {
+   "ncpu": 4,
+   "name": "Cortex-A76（Arm, part 0xd0b, r4p1）",
+   "variants": [
+    {
+     "count": 4,
+     "implementer": "0x41",
+     "part": "0xd0b",
+     "variant": "0x4",
+     "revision": "1",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-3",
+   "affinity_at_probe": "0-3",
+   "groups": [
+    {
+     "cpus": "0-3",
+     "midr_el1": "0x00000000414fd0b1",
+     "name": "Cortex-A76（Arm, part 0xd0b, r4p1）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000000119fff",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_ASIMDDP"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000414fd0b1",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000011120",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000010",
+   "MVFR0_EL1": "0x0000000000000200",
+   "MVFR1_EL1": "0x0000000013211100",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000010",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000000",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0000100010211120",
+   "ID_AA64ISAR1_EL1": "0x0000000000100001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_LRCPC",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LOR",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1050,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2880,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 324
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_FHM",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_FCMA",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_JSCVT",
+     1
+    ]
+   ]
+  }
+ },
+ "kunpeng920": {
+  "machine_id": "kunpeng920",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:48:50+0800",
+  "kernel": "Linux 5.15.0-191-generic aarch64",
+  "board": "KunTai R522",
+  "cpu": {
+   "ncpu": 64,
+   "name": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+   "variants": [
+    {
+     "count": 64,
+     "implementer": "0x48",
+     "part": "0xd01",
+     "variant": "0x1",
+     "revision": "0",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-63",
+   "affinity_at_probe": "0,5-63",
+   "groups": [
+    {
+     "cpus": "0-63",
+     "midr_el1": "0x00000000481fd010",
+     "name": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma dcpop asimddp asimdfhm",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000000917fff",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_JSCVT",
+   "HWCAP_FCMA",
+   "HWCAP_DCPOP",
+   "HWCAP_ASIMDDP",
+   "HWCAP_ASIMDFHM"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000481fd010",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000000000",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000000",
+   "MVFR1_EL1": "0x0000000000000000",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000000",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0001100010211120",
+   "ID_AA64ISAR1_EL1": "0x0000000000011001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_JSCVT",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_LOR",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1055,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2872,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 327
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LRCPC",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ]
+   ]
+  }
+ },
+ "pi-4b-4": {
+  "machine_id": "pi-4b-4",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:48:53+0800",
+  "kernel": "Linux 6.12.47+rpt-rpi-v8 aarch64",
+  "board": "Raspberry Pi 4 Model B Rev 1.5",
+  "cpu": {
+   "ncpu": 4,
+   "name": "Cortex-A72（Arm, part 0xd08, r0p3）",
+   "variants": [
+    {
+     "count": 4,
+     "implementer": "0x41",
+     "part": "0xd08",
+     "variant": "0x0",
+     "revision": "3",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-3",
+   "affinity_at_probe": "0-3",
+   "groups": [
+    {
+     "cpus": "0-3",
+     "midr_el1": "0x00000000410fd083",
+     "name": "Cortex-A72（Arm, part 0xd08, r0p3）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm crc32 cpuid",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000000000887",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_CRC32",
+   "HWCAP_CPUID"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000410fd083",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000010000",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000200",
+   "MVFR1_EL1": "0x0000000012111100",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000000011",
+   "ID_AA64PFR1_EL1": "0x0000000000000000",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0000000000010000",
+   "ID_AA64ISAR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_FP"
+  ],
+  "feats_absent": [
+   "FEAT_AES",
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_DotProd",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP16",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LOR",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RDM",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA1",
+   "FEAT_SHA256",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 708,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 3246,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 300
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_LSE",
+     168
+    ],
+    [
+     "FEAT_FP16",
+     168
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_RDM",
+     8
+    ],
+    [
+     "FEAT_FHM",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SHA1",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LRCPC",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_AES",
+     4
+    ],
+    [
+     "FEAT_SHA256",
+     4
+    ],
+    [
+     "FEAT_DotProd",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_FCMA",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_JSCVT",
+     1
+    ]
+   ]
+  }
+ },
+ "firefly-9057": {
+  "machine_id": "firefly-9057",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T03:48:56-0500",
+  "kernel": "Linux 5.4.0-216-generic aarch64",
+  "board": "R152-P30-00",
+  "cpu": {
+   "ncpu": 128,
+   "name": "Neoverse-N1（Arm, part 0xd0c, r3p1）",
+   "variants": [
+    {
+     "count": 128,
+     "implementer": "0x41",
+     "part": "0xd0c",
+     "variant": "0x3",
+     "revision": "1",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-127",
+   "affinity_at_probe": "0-6,9-127",
+   "groups": [
+    {
+     "cpus": "0-127",
+     "midr_el1": "0x00000000413fd0c1",
+     "name": "Neoverse-N1（Arm, part 0xd0c, r3p1）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000000119fff",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_ASIMDDP"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000413fd0c1",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000011120",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000200",
+   "MVFR1_EL1": "0x0000000010011100",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000000",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0000100010211120",
+   "ID_AA64ISAR1_EL1": "0x0000000000100001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000000ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_LRCPC",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LOR",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1050,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2880,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 324
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_FHM",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_FCMA",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_JSCVT",
+     1
+    ]
+   ]
+  }
+ },
+ "firefly-9067": {
+  "machine_id": "firefly-9067",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:49:00+0800",
+  "kernel": "Linux 7.0.0-31-generic aarch64",
+  "board": "CS5280F3",
+  "cpu": {
+   "ncpu": 96,
+   "name": "未知型号（implementer 0x70, part 0x862, r0p0）",
+   "variants": [
+    {
+     "count": 96,
+     "implementer": "0x70",
+     "part": "0x862",
+     "variant": "0x0",
+     "revision": "0",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-95",
+   "affinity_at_probe": "0-95",
+   "groups": [
+    {
+     "cpus": "0-95",
+     "midr_el1": "0x00000000700f8620",
+     "name": "未知型号（implementer 0x70, part 0x862, r0p0）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512",
+  "hwcap": {
+   "AT_HWCAP": "0x00000000003f9fff",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": "0x0000000000000000",
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_SHA3",
+   "HWCAP_SM3",
+   "HWCAP_SM4",
+   "HWCAP_ASIMDDP",
+   "HWCAP_SHA512"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000700f8620",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000011120",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000010",
+   "MVFR0_EL1": "0x0000000000000200",
+   "MVFR1_EL1": "0x0000000013211100",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000010",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000010",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0000111110212120",
+   "ID_AA64ISAR1_EL1": "0x0000000000100001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_LRCPC",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LOR",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1067,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2863,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 324
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_FHM",
+     8
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_FCMA",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_JSCVT",
+     1
+    ]
+   ]
+  }
+ },
+ "firefly-9078": {
+  "machine_id": "firefly-9078",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:49:04+0800",
+  "kernel": "Linux 5.15.0-186-generic aarch64",
+  "board": "CS5280K2",
+  "cpu": {
+   "ncpu": 64,
+   "name": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+   "variants": [
+    {
+     "count": 64,
+     "implementer": "0x48",
+     "part": "0xd01",
+     "variant": "0x1",
+     "revision": "0",
+     "model_name": ""
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-63",
+   "affinity_at_probe": "0-63",
+   "groups": [
+    {
+     "cpus": "0-63",
+     "midr_el1": "0x00000000481fd010",
+     "name": "TaiShan v110（鲲鹏 920）（HiSilicon, part 0xd01, r1p0）",
+     "model_name": null
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma dcpop asimddp asimdfhm ssbs",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000010917fff",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_JSCVT",
+   "HWCAP_FCMA",
+   "HWCAP_DCPOP",
+   "HWCAP_ASIMDDP",
+   "HWCAP_ASIMDFHM",
+   "HWCAP_SSBS"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000481fd010",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000000000",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000000",
+   "MVFR1_EL1": "0x0000000000000000",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000020",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0001100010211120",
+   "ID_AA64ISAR1_EL1": "0x0000000000011001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_JSCVT",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_LOR",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1055,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2872,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 327
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LRCPC",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ]
+   ]
+  }
+ },
+ "cortex-a720-9247": {
+  "machine_id": "cortex-a720-9247",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T16:49:24+0800",
+  "kernel": "Linux 6.1.44-cix-build-generic aarch64",
+  "board": "Radxa Orion O6",
+  "cpu": {
+   "ncpu": 12,
+   "name": "Cortex-A720（Arm, part 0xd81, r0p1） / Cortex-A520（Arm, part 0xd80, r0p1）",
+   "variants": [
+    {
+     "count": 8,
+     "implementer": "0x41",
+     "part": "0xd81",
+     "variant": "0x0",
+     "revision": "1",
+     "model_name": "CIX P1 CD8180"
+    },
+    {
+     "count": 4,
+     "implementer": "0x41",
+     "part": "0xd80",
+     "variant": "0x0",
+     "revision": "1",
+     "model_name": "CIX P1 CD8180"
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-11",
+   "affinity_at_probe": "0,5-11",
+   "groups": [
+    {
+     "cpus": "0,5-11",
+     "midr_el1": "0x00000000410fd811",
+     "name": "Cortex-A720（Arm, part 0xd81, r0p1）",
+     "model_name": "CIX P1 CD8180"
+    },
+    {
+     "cpus": "1-4",
+     "midr_el1": "0x00000000410fd801",
+     "name": "Cortex-A520（Arm, part 0xd80, r0p1）",
+     "model_name": "CIX P1 CD8180"
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt",
+  "hwcap": {
+   "AT_HWCAP": "0x00000000ffffffff",
+   "AT_HWCAP2": "0x00000000801af3ff",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_JSCVT",
+   "HWCAP_FCMA",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_SHA3",
+   "HWCAP_SM3",
+   "HWCAP_SM4",
+   "HWCAP_ASIMDDP",
+   "HWCAP_SHA512",
+   "HWCAP_SVE",
+   "HWCAP_ASIMDFHM",
+   "HWCAP_DIT",
+   "HWCAP_USCAT",
+   "HWCAP_ILRCPC",
+   "HWCAP_FLAGM",
+   "HWCAP_SSBS",
+   "HWCAP_SB",
+   "HWCAP_PACA",
+   "HWCAP_PACG",
+   "HWCAP2_DCPODP",
+   "HWCAP2_SVE2",
+   "HWCAP2_SVEAES",
+   "HWCAP2_SVEPMULL",
+   "HWCAP2_SVEBITPERM",
+   "HWCAP2_SVESHA3",
+   "HWCAP2_SVESM4",
+   "HWCAP2_FLAGM2",
+   "HWCAP2_FRINT",
+   "HWCAP2_SVEI8MM",
+   "HWCAP2_SVEBF16",
+   "HWCAP2_I8MM",
+   "HWCAP2_BF16",
+   "HWCAP2_DGH",
+   "HWCAP2_BTI",
+   "HWCAP2_ECV",
+   "HWCAP2_AFP",
+   "HWCAP2_WFXT"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000410fd811",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000000000",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000000",
+   "MVFR1_EL1": "0x0000000000000000",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0001000100110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000021",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000110100110021",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0021111110212120",
+   "ID_AA64ISAR1_EL1": "0x0011101100211002",
+   "ID_AA64ISAR2_EL1": "0x0000000000005102",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x20000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000100000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000100000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CRC32",
+   "FEAT_DGH",
+   "FEAT_DotProd",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LSE",
+   "FEAT_PAuth",
+   "FEAT_RDM",
+   "FEAT_SB",
+   "FEAT_SHA1",
+   "FEAT_SHA256",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_WFxT"
+  ],
+  "feats_absent": [
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_LOR",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [
+   "FEAT_PAuth"
+  ],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": true,
+    "how": "both",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 有（ID_AA64MMFR2_EL1.AT = 1 >= 1）；HWCAP 有（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1113,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 23
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 1767,
+    "分支/系统/SVE/SME 指令": 1073,
+    "llvm_status 不是 pass_all": 331
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME2",
+     565
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     92
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_SME",
+     46
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ]
+   ]
+  }
+ },
+ "qemu-aarch64@max": {
+  "machine_id": "qemu-aarch64",
+  "kind": "emulator",
+  "emulator": {
+   "cpu_model": "max",
+   "tool": "qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)"
+  },
+  "probed_at": "2026-12-24T17:48:03+0800",
+  "kernel": "Linux 6.14.0-37-generic aarch64",
+  "board": "System Product Name",
+  "cpu": {
+   "ncpu": 16,
+   "name": "qemu-aarch64，-cpu max：ARMv8 Processor rev 0 (v8l)（implementer 0x00, part 0x51, r0p0）",
+   "variants": [
+    {
+     "count": 16,
+     "implementer": "0x00",
+     "part": "0x051",
+     "variant": "0x0",
+     "revision": "0",
+     "model_name": "ARMv8 Processor rev 0 (v8l)"
+    }
+   ]
+  },
+  "topology": {
+   "source": "cpuinfo",
+   "present_cpus": "0-15",
+   "affinity_at_probe": "0-15",
+   "groups": [
+    {
+     "cpus": "0-15",
+     "midr_el1": "0x00000000000f0510",
+     "name": "ARMv8 Processor rev 0 (v8l)（implementer 0x00, part 0x51, r0p0）",
+     "model_name": "ARMv8 Processor rev 0 (v8l)"
+    }
+   ]
+  },
+  "features_line": "fp asimd aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svef32mm svef64mm svebf16 i8mm bf16 rng bti mte mte3 sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 smefa64 mops hbc",
+  "hwcap": {
+   "AT_HWCAP": "0x00000000effffffb",
+   "AT_HWCAP2": "0x000018007fc77fff",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_JSCVT",
+   "HWCAP_FCMA",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_SHA3",
+   "HWCAP_SM3",
+   "HWCAP_SM4",
+   "HWCAP_ASIMDDP",
+   "HWCAP_SHA512",
+   "HWCAP_SVE",
+   "HWCAP_ASIMDFHM",
+   "HWCAP_DIT",
+   "HWCAP_USCAT",
+   "HWCAP_ILRCPC",
+   "HWCAP_FLAGM",
+   "HWCAP_SB",
+   "HWCAP_PACA",
+   "HWCAP_PACG",
+   "HWCAP2_DCPODP",
+   "HWCAP2_SVE2",
+   "HWCAP2_SVEAES",
+   "HWCAP2_SVEPMULL",
+   "HWCAP2_SVEBITPERM",
+   "HWCAP2_SVESHA3",
+   "HWCAP2_SVESM4",
+   "HWCAP2_FLAGM2",
+   "HWCAP2_FRINT",
+   "HWCAP2_SVEI8MM",
+   "HWCAP2_SVEF32MM",
+   "HWCAP2_SVEF64MM",
+   "HWCAP2_SVEBF16",
+   "HWCAP2_I8MM",
+   "HWCAP2_BF16",
+   "HWCAP2_RNG",
+   "HWCAP2_BTI",
+   "HWCAP2_MTE",
+   "HWCAP2_MTE3",
+   "HWCAP2_SME",
+   "HWCAP2_SME_I16I64",
+   "HWCAP2_SME_F64F64",
+   "HWCAP2_SME_I8I32",
+   "HWCAP2_SME_F16F32",
+   "HWCAP2_SME_B16F32",
+   "HWCAP2_SME_F32F32",
+   "HWCAP2_SME_FA64",
+   "HWCAP2_MOPS",
+   "HWCAP2_HBC"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000000f0510",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "sigill",
+   "ID_ISAR1_EL1": "sigill",
+   "ID_ISAR2_EL1": "sigill",
+   "ID_ISAR3_EL1": "sigill",
+   "ID_ISAR4_EL1": "sigill",
+   "ID_ISAR5_EL1": "sigill",
+   "ID_MMFR4_EL1": "sigill",
+   "ID_ISAR6_EL1": "sigill",
+   "MVFR0_EL1": "sigill",
+   "MVFR1_EL1": "sigill",
+   "MVFR2_EL1": "sigill",
+   "ID_PFR2_EL1": "sigill",
+   "ID_DFR1_EL1": "sigill",
+   "ID_MMFR5_EL1": "sigill",
+   "ID_AA64PFR0_EL1": "0x0001000100110011",
+   "ID_AA64PFR1_EL1": "0x0000000001000321",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0110110100210021",
+   "ID_AA64SMFR0_EL1": "0x80f100fd00000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x1021111110212120",
+   "ID_AA64ISAR1_EL1": "0x0011201101211052",
+   "ID_AA64ISAR2_EL1": "0x0000000000110002",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x20000000ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000100000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 35,
+   "sigill": 29,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CRC32",
+   "FEAT_DGH",
+   "FEAT_DotProd",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_HBC",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LSE",
+   "FEAT_MOPS",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_RDM",
+   "FEAT_SB",
+   "FEAT_SHA1",
+   "FEAT_SHA256",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_I16I64",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_WFxT"
+  ],
+  "feats_absent": [
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_GCS",
+   "FEAT_HINTE",
+   "FEAT_LOR",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS_GO",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [
+   "FEAT_DGH",
+   "FEAT_WFxT"
+  ],
+  "feats_hwcap_only": [
+   "FEAT_PAuth"
+  ],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": true,
+    "how": "both",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 有（ID_AA64MMFR2_EL1.AT = 1 >= 1）；HWCAP 有（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1113,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 23
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 25
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 1572,
+    "分支/系统/SVE/SME 指令": 1148,
+    "llvm_status 不是 pass_all": 451
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME2",
+     565
+    ],
+    [
+     "FEAT_SVE2p1",
+     152
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME2p2",
+     92
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ]
+   ]
+  }
+ },
+ "qemu-aarch64@cortex-a76": {
+  "machine_id": "qemu-aarch64",
+  "kind": "emulator",
+  "emulator": {
+   "cpu_model": "cortex-a76",
+   "tool": "qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)"
+  },
+  "probed_at": "2026-12-24T17:48:03+0800",
+  "kernel": "Linux 6.14.0-37-generic aarch64",
+  "board": "System Product Name",
+  "cpu": {
+   "ncpu": 16,
+   "name": "qemu-aarch64，-cpu cortex-a76：Cortex-A76（Arm, part 0xd0b, r4p1）",
+   "variants": [
+    {
+     "count": 16,
+     "implementer": "0x41",
+     "part": "0xd0b",
+     "variant": "0x4",
+     "revision": "1",
+     "model_name": "ARMv8 Processor rev 1 (v8l)"
+    }
+   ]
+  },
+  "topology": {
+   "source": "cpuinfo",
+   "present_cpus": "0-15",
+   "affinity_at_probe": "0-15",
+   "groups": [
+    {
+     "cpus": "0-15",
+     "midr_el1": "0x00000000414fd0b1",
+     "name": "Cortex-A76（Arm, part 0xd0b, r4p1）",
+     "model_name": "ARMv8 Processor rev 1 (v8l)"
+    }
+   ]
+  },
+  "features_line": "fp asimd aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp",
+  "hwcap": {
+   "AT_HWCAP": "0x0000000000119ffb",
+   "AT_HWCAP2": "0x0000000000000000",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_ASIMDDP"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000414fd0b1",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "sigill",
+   "ID_ISAR1_EL1": "sigill",
+   "ID_ISAR2_EL1": "sigill",
+   "ID_ISAR3_EL1": "sigill",
+   "ID_ISAR4_EL1": "sigill",
+   "ID_ISAR5_EL1": "sigill",
+   "ID_MMFR4_EL1": "sigill",
+   "ID_ISAR6_EL1": "sigill",
+   "MVFR0_EL1": "sigill",
+   "MVFR1_EL1": "sigill",
+   "MVFR2_EL1": "sigill",
+   "ID_PFR2_EL1": "sigill",
+   "ID_DFR1_EL1": "sigill",
+   "ID_MMFR5_EL1": "sigill",
+   "ID_AA64PFR0_EL1": "0x0000000000110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000010",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000000000000000",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0000100010211120",
+   "ID_AA64ISAR1_EL1": "0x0000000000100001",
+   "ID_AA64ISAR2_EL1": "0x0000000000000000",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x00000000ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000000000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000000000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 35,
+   "sigill": 29,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_CRC32",
+   "FEAT_DotProd",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_LRCPC",
+   "FEAT_LSE",
+   "FEAT_RDM",
+   "FEAT_SHA1",
+   "FEAT_SHA256"
+  ],
+  "feats_absent": [
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_DGH",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LOR",
+   "FEAT_LRCPC2",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SB",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_WFxT",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": false,
+    "how": "no",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 无（ID_AA64MMFR2_EL1.AT = 0 >= 1）；HWCAP 无（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1050,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 0
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 2880,
+    "分支/系统/SVE/SME 指令": 30,
+    "llvm_status 不是 pass_all": 324
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME",
+     862
+    ],
+    [
+     "FEAT_SVE",
+     752
+    ],
+    [
+     "FEAT_SME2",
+     584
+    ],
+    [
+     "FEAT_SVE2",
+     314
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     93
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_BF16",
+     16
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_LRCPC2",
+     13
+    ],
+    [
+     "FEAT_I8MM",
+     12
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_FRINTTS",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_FHM",
+     8
+    ],
+    [
+     "FEAT_SM3",
+     7
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_SVE_AES",
+     4
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_FlagM",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SHA512",
+     4
+    ],
+    [
+     "FEAT_SHA3",
+     4
+    ],
+    [
+     "FEAT_SVE_BitPerm",
+     3
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_FCMA",
+     3
+    ],
+    [
+     "FEAT_SVE_PMULL128",
+     2
+    ],
+    [
+     "FEAT_SVE_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_WFxT",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_FlagM2",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SM4",
+     2
+    ],
+    [
+     "FEAT_SSVE_FEXPA",
+     1
+    ],
+    [
+     "FEAT_SVE_SHA3",
+     1
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_DGH",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_BTI",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_SB",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_JSCVT",
+     1
+    ]
+   ]
+  }
+ },
+ "cortex-a520-9247": {
+  "machine_id": "cortex-a520-9247",
+  "kind": "machine",
+  "emulator": null,
+  "probed_at": "2026-12-24T23:08:19+0800",
+  "kernel": "Linux 6.1.44-cix-build-generic aarch64",
+  "board": "Radxa Orion O6",
+  "cpu": {
+   "ncpu": 12,
+   "name": "Cortex-A720（Arm, part 0xd81, r0p1） / Cortex-A520（Arm, part 0xd80, r0p1）",
+   "variants": [
+    {
+     "count": 8,
+     "implementer": "0x41",
+     "part": "0xd81",
+     "variant": "0x0",
+     "revision": "1",
+     "model_name": "CIX P1 CD8180"
+    },
+    {
+     "count": 4,
+     "implementer": "0x41",
+     "part": "0xd80",
+     "variant": "0x0",
+     "revision": "1",
+     "model_name": "CIX P1 CD8180"
+    }
+   ]
+  },
+  "topology": {
+   "source": "sysfs",
+   "present_cpus": "0-11",
+   "affinity_at_probe": "1-4",
+   "groups": [
+    {
+     "cpus": "0,5-11",
+     "midr_el1": "0x00000000410fd811",
+     "name": "Cortex-A720（Arm, part 0xd81, r0p1）",
+     "model_name": "CIX P1 CD8180"
+    },
+    {
+     "cpus": "1-4",
+     "midr_el1": "0x00000000410fd801",
+     "name": "Cortex-A520（Arm, part 0xd80, r0p1）",
+     "model_name": "CIX P1 CD8180"
+    }
+   ]
+  },
+  "features_line": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt",
+  "hwcap": {
+   "AT_HWCAP": "0x00000000ffffffff",
+   "AT_HWCAP2": "0x00000000801af3ff",
+   "AT_HWCAP3": null,
+   "AT_HWCAP4": null
+  },
+  "hwcap_bits": [
+   "HWCAP_FP",
+   "HWCAP_ASIMD",
+   "HWCAP_EVTSTRM",
+   "HWCAP_AES",
+   "HWCAP_PMULL",
+   "HWCAP_SHA1",
+   "HWCAP_SHA2",
+   "HWCAP_CRC32",
+   "HWCAP_ATOMICS",
+   "HWCAP_FPHP",
+   "HWCAP_ASIMDHP",
+   "HWCAP_CPUID",
+   "HWCAP_ASIMDRDM",
+   "HWCAP_JSCVT",
+   "HWCAP_FCMA",
+   "HWCAP_LRCPC",
+   "HWCAP_DCPOP",
+   "HWCAP_SHA3",
+   "HWCAP_SM3",
+   "HWCAP_SM4",
+   "HWCAP_ASIMDDP",
+   "HWCAP_SHA512",
+   "HWCAP_SVE",
+   "HWCAP_ASIMDFHM",
+   "HWCAP_DIT",
+   "HWCAP_USCAT",
+   "HWCAP_ILRCPC",
+   "HWCAP_FLAGM",
+   "HWCAP_SSBS",
+   "HWCAP_SB",
+   "HWCAP_PACA",
+   "HWCAP_PACG",
+   "HWCAP2_DCPODP",
+   "HWCAP2_SVE2",
+   "HWCAP2_SVEAES",
+   "HWCAP2_SVEPMULL",
+   "HWCAP2_SVEBITPERM",
+   "HWCAP2_SVESHA3",
+   "HWCAP2_SVESM4",
+   "HWCAP2_FLAGM2",
+   "HWCAP2_FRINT",
+   "HWCAP2_SVEI8MM",
+   "HWCAP2_SVEBF16",
+   "HWCAP2_I8MM",
+   "HWCAP2_BF16",
+   "HWCAP2_DGH",
+   "HWCAP2_BTI",
+   "HWCAP2_ECV",
+   "HWCAP2_AFP",
+   "HWCAP2_WFXT"
+  ],
+  "id_registers": {
+   "MIDR_EL1": "0x00000000410fd801",
+   "MPIDR_EL1": "0x0000000080000000",
+   "REVIDR_EL1": "0x0000000000000000",
+   "ID_PFR0_EL1": "sigill",
+   "ID_PFR1_EL1": "sigill",
+   "ID_DFR0_EL1": "sigill",
+   "ID_AFR0_EL1": "sigill",
+   "ID_MMFR0_EL1": "sigill",
+   "ID_MMFR1_EL1": "sigill",
+   "ID_MMFR2_EL1": "sigill",
+   "ID_MMFR3_EL1": "sigill",
+   "ID_ISAR0_EL1": "0x0000000000000000",
+   "ID_ISAR1_EL1": "0x0000000000000000",
+   "ID_ISAR2_EL1": "0x0000000000000000",
+   "ID_ISAR3_EL1": "0x0000000000000000",
+   "ID_ISAR4_EL1": "0x0000000000000000",
+   "ID_ISAR5_EL1": "0x0000000000000000",
+   "ID_MMFR4_EL1": "0x0000000000000000",
+   "ID_ISAR6_EL1": "0x0000000000000000",
+   "MVFR0_EL1": "0x0000000000000000",
+   "MVFR1_EL1": "0x0000000000000000",
+   "MVFR2_EL1": "0x0000000000000000",
+   "ID_PFR2_EL1": "0x0000000000000000",
+   "ID_DFR1_EL1": "0x0000000000000000",
+   "ID_MMFR5_EL1": "0x0000000000000000",
+   "ID_AA64PFR0_EL1": "0x0001000100110011",
+   "ID_AA64PFR1_EL1": "0x0000000000000021",
+   "ID_AA64PFR2_EL1": "0x0000000000000000",
+   "ID_AA64ZFR0_EL1": "0x0000110100110021",
+   "ID_AA64SMFR0_EL1": "0x0000000000000000",
+   "ID_AA64FPFR0_EL1": "0x0000000000000000",
+   "ID_AA64DFR0_EL1": "0x0000000000000006",
+   "ID_AA64DFR1_EL1": "0x0000000000000000",
+   "ID_AA64DFR2_EL1": "0x0000000000000000",
+   "ID_AA64AFR0_EL1": "0x0000000000000000",
+   "ID_AA64AFR1_EL1": "0x0000000000000000",
+   "ID_AA64ISAR0_EL1": "0x0021111110212120",
+   "ID_AA64ISAR1_EL1": "0x0011101100211002",
+   "ID_AA64ISAR2_EL1": "0x0000000000005102",
+   "ID_AA64ISAR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR0_EL1": "0x20000111ff000000",
+   "ID_AA64MMFR1_EL1": "0x0000100000000000",
+   "ID_AA64MMFR2_EL1": "0x0000000100000000",
+   "ID_AA64MMFR3_EL1": "0x0000000000000000",
+   "ID_AA64MMFR4_EL1": "0x0000000000000000"
+  },
+  "id_slot_summary": {
+   "slots": 64,
+   "readable": 51,
+   "sigill": 13,
+   "no_cpuid": 0
+  },
+  "rule_sources": {
+   "spec": "2026-09_rel build 868",
+   "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+   "table": "probe/feat_rules.json"
+  },
+  "feats": [
+   "FEAT_AES",
+   "FEAT_AdvSIMD",
+   "FEAT_BF16",
+   "FEAT_BTI",
+   "FEAT_CRC32",
+   "FEAT_DGH",
+   "FEAT_DotProd",
+   "FEAT_FCMA",
+   "FEAT_FHM",
+   "FEAT_FP",
+   "FEAT_FP16",
+   "FEAT_FRINTTS",
+   "FEAT_FlagM",
+   "FEAT_FlagM2",
+   "FEAT_I8MM",
+   "FEAT_JSCVT",
+   "FEAT_LRCPC",
+   "FEAT_LRCPC2",
+   "FEAT_LSE",
+   "FEAT_PAuth",
+   "FEAT_RDM",
+   "FEAT_SB",
+   "FEAT_SHA1",
+   "FEAT_SHA256",
+   "FEAT_SHA3",
+   "FEAT_SHA512",
+   "FEAT_SM3",
+   "FEAT_SM4",
+   "FEAT_SVE",
+   "FEAT_SVE2",
+   "FEAT_SVE_AES",
+   "FEAT_SVE_BitPerm",
+   "FEAT_SVE_PMULL128",
+   "FEAT_SVE_SHA3",
+   "FEAT_SVE_SM4",
+   "FEAT_WFxT"
+  ],
+  "feats_absent": [
+   "FEAT_CFLT",
+   "FEAT_CLRBHB",
+   "FEAT_CMH",
+   "FEAT_CMPBR",
+   "FEAT_CPA",
+   "FEAT_CSSC",
+   "FEAT_F16F32DOT",
+   "FEAT_F16F32MM",
+   "FEAT_F16MM",
+   "FEAT_F32MM",
+   "FEAT_F64MM",
+   "FEAT_F8F16MM",
+   "FEAT_F8F32MM",
+   "FEAT_FAMINMAX",
+   "FEAT_FP8",
+   "FEAT_FP8DOT2",
+   "FEAT_FP8DOT4",
+   "FEAT_FP8FMA",
+   "FEAT_FPRCVT",
+   "FEAT_FPv2",
+   "FEAT_GCS",
+   "FEAT_HBC",
+   "FEAT_HINTE",
+   "FEAT_LOR",
+   "FEAT_LRCPC3",
+   "FEAT_LS64",
+   "FEAT_LS64_ACCDATA",
+   "FEAT_LS64_V",
+   "FEAT_LSC64B",
+   "FEAT_LSCP",
+   "FEAT_LSE128",
+   "FEAT_LSFE",
+   "FEAT_LSUI",
+   "FEAT_LUT",
+   "FEAT_MOPS",
+   "FEAT_MOPS_GO",
+   "FEAT_MTE",
+   "FEAT_MTE2",
+   "FEAT_PAuth_LR",
+   "FEAT_PCDPHINT",
+   "FEAT_RAS",
+   "FEAT_RLCS",
+   "FEAT_RPRFM",
+   "FEAT_S1POE2",
+   "FEAT_SME",
+   "FEAT_SME2",
+   "FEAT_SME2p1",
+   "FEAT_SME2p2",
+   "FEAT_SME2p3",
+   "FEAT_SME_B16B16",
+   "FEAT_SME_F16F16",
+   "FEAT_SME_F16F8F16",
+   "FEAT_SME_F64F64",
+   "FEAT_SME_F8F16",
+   "FEAT_SME_F8F32",
+   "FEAT_SME_I16I64",
+   "FEAT_SME_LUTv2",
+   "FEAT_SME_MOP4",
+   "FEAT_SME_TMOP",
+   "FEAT_SPE",
+   "FEAT_SSVE_FEXPA",
+   "FEAT_SSVE_FP8DOT2",
+   "FEAT_SSVE_FP8DOT4",
+   "FEAT_SSVE_FP8FMA",
+   "FEAT_SVE2p1",
+   "FEAT_SVE2p2",
+   "FEAT_SVE2p3",
+   "FEAT_SVE_AES2",
+   "FEAT_SVE_B16B16",
+   "FEAT_SVE_B16MM",
+   "FEAT_SVE_BFSCALE",
+   "FEAT_SVE_F16F32MM",
+   "FEAT_SVE_LRCPC",
+   "FEAT_SVE_PERM256",
+   "FEAT_SYSINSTR128",
+   "FEAT_SYSREG128",
+   "FEAT_TEV",
+   "FEAT_THE",
+   "FEAT_TRF",
+   "FEAT_XS"
+  ],
+  "feats_unknown": [
+   "FEAT_CHK",
+   "FEAT_D128"
+  ],
+  "feats_id_only": [],
+  "feats_hwcap_only": [
+   "FEAT_PAuth"
+  ],
+  "feats_mismatch": [],
+  "feats_not_in_probe_rules": [],
+  "behavior_traits": {
+   "FEAT_LSE2": {
+    "value": true,
+    "how": "both",
+    "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+    "evidence": "ID 有（ID_AA64MMFR2_EL1.AT = 1 >= 1）；HWCAP 有（HWCAP_USCAT）"
+   }
+  },
+  "mvp": {
+   "pool_templates": 1113,
+   "suspended": {
+    "pauth": {
+     "family": "有状态 / 配对指令",
+     "templates": 48,
+     "runnable_here": 23
+    },
+    "mte": {
+     "family": "有状态 / 配对指令",
+     "templates": 25,
+     "runnable_here": 0
+    }
+   },
+   "excluded": {
+    "min_el 不是 EL0": 18,
+    "没有 XML 页面": 54,
+    "本机特性不满足": 1767,
+    "分支/系统/SVE/SME 指令": 1073,
+    "llvm_status 不是 pass_all": 331
+   },
+   "blocked_by_missing_feature": [
+    [
+     "FEAT_SME2",
+     565
+    ],
+    [
+     "FEAT_SVE2p1",
+     156
+    ],
+    [
+     "FEAT_SME_MOP4",
+     136
+    ],
+    [
+     "FEAT_MOPS",
+     120
+    ],
+    [
+     "FEAT_LSFE",
+     120
+    ],
+    [
+     "FEAT_SME_I16I64",
+     100
+    ],
+    [
+     "FEAT_SME2p2",
+     92
+    ],
+    [
+     "FEAT_SVE2p2",
+     89
+    ],
+    [
+     "FEAT_SME2p1",
+     69
+    ],
+    [
+     "FEAT_THE",
+     64
+    ],
+    [
+     "FEAT_LSUI",
+     64
+    ],
+    [
+     "FEAT_FPRCVT",
+     48
+    ],
+    [
+     "FEAT_SME",
+     46
+    ],
+    [
+     "FEAT_FP8",
+     36
+    ],
+    [
+     "FEAT_CMPBR",
+     36
+    ],
+    [
+     "FEAT_SVE_B16B16",
+     34
+    ],
+    [
+     "FEAT_D128",
+     32
+    ],
+    [
+     "FEAT_SME_F16F16",
+     29
+    ],
+    [
+     "FEAT_SME2p3",
+     27
+    ],
+    [
+     "FEAT_SME_B16B16",
+     27
+    ],
+    [
+     "FEAT_CFLT",
+     27
+    ],
+    [
+     "FEAT_SME_F64F64",
+     26
+    ],
+    [
+     "FEAT_SME_F8F16",
+     25
+    ],
+    [
+     "FEAT_FP8FMA",
+     24
+    ],
+    [
+     "FEAT_LRCPC3",
+     24
+    ],
+    [
+     "FEAT_SVE2p3",
+     23
+    ],
+    [
+     "FEAT_SME_F8F32",
+     22
+    ],
+    [
+     "FEAT_CSSC",
+     22
+    ],
+    [
+     "FEAT_PAuth_LR",
+     17
+    ],
+    [
+     "FEAT_F64MM",
+     15
+    ],
+    [
+     "FEAT_SME_TMOP",
+     13
+    ],
+    [
+     "FEAT_SSVE_FP8FMA",
+     12
+    ],
+    [
+     "FEAT_LSE128",
+     12
+    ],
+    [
+     "FEAT_MTE",
+     12
+    ],
+    [
+     "FEAT_CPA",
+     10
+    ],
+    [
+     "FEAT_SVE_AES2",
+     10
+    ],
+    [
+     "FEAT_FAMINMAX",
+     10
+    ],
+    [
+     "FEAT_LUT",
+     9
+    ],
+    [
+     "FEAT_SVE_BFSCALE",
+     9
+    ],
+    [
+     "FEAT_LOR",
+     8
+    ],
+    [
+     "FEAT_SVE_PERM256",
+     6
+    ],
+    [
+     "FEAT_FP8DOT2",
+     4
+    ],
+    [
+     "FEAT_FP8DOT4",
+     4
+    ],
+    [
+     "FEAT_LS64",
+     4
+    ],
+    [
+     "FEAT_LSC64B",
+     4
+    ],
+    [
+     "FEAT_SME_LUTv2",
+     3
+    ],
+    [
+     "FEAT_GCS",
+     3
+    ],
+    [
+     "FEAT_LSCP",
+     3
+    ],
+    [
+     "FEAT_SSVE_FP8DOT2",
+     2
+    ],
+    [
+     "FEAT_SSVE_FP8DOT4",
+     2
+    ],
+    [
+     "FEAT_F8F32MM",
+     2
+    ],
+    [
+     "FEAT_F8F16MM",
+     2
+    ],
+    [
+     "FEAT_F16MM",
+     2
+    ],
+    [
+     "FEAT_SVE_LRCPC",
+     2
+    ],
+    [
+     "FEAT_CMH",
+     2
+    ],
+    [
+     "FEAT_RLCS",
+     2
+    ],
+    [
+     "FEAT_LS64_ACCDATA",
+     2
+    ],
+    [
+     "FEAT_LS64_V",
+     2
+    ],
+    [
+     "FEAT_F16F32DOT",
+     2
+    ],
+    [
+     "FEAT_SVE_B16MM",
+     1
+    ],
+    [
+     "FEAT_SVE_F16F32MM",
+     1
+    ],
+    [
+     "FEAT_F32MM",
+     1
+    ],
+    [
+     "FEAT_HBC",
+     1
+    ],
+    [
+     "FEAT_RAS",
+     1
+    ],
+    [
+     "FEAT_SPE",
+     1
+    ],
+    [
+     "FEAT_TRF",
+     1
+    ],
+    [
+     "FEAT_CLRBHB",
+     1
+    ],
+    [
+     "FEAT_CHK",
+     1
+    ],
+    [
+     "FEAT_PCDPHINT",
+     1
+    ],
+    [
+     "FEAT_XS",
+     1
+    ],
+    [
+     "FEAT_HINTE",
+     1
+    ],
+    [
+     "FEAT_RPRFM",
+     1
+    ],
+    [
+     "FEAT_F16F32MM",
+     1
+    ]
+   ]
+  }
+ }
+}

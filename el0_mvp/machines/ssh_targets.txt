@@ -1,0 +1,12 @@
+# 多机对拍用的连接表：机器代号、登录名@主机、端口、[可选项…]、说明。供 gen/run_buckets.py 使用，不含任何密钥。
+# 以 # 开头的行是注释或暂不参与的机器；登录方式与 README 第 5 节的一键流程相同（密钥认证）。
+# 可选项写成 key=value，放在端口之后，可以不写：pin_cpu=<CPU 列表> 表示这台机器上的东西一律用 taskset -c <CPU 列表> 绑核再跑
+# （大小核异构的机器必须绑，例如 cortex-a720-9247 绑在 8 个 A720 大核上）。剩下的文字只是说明。
+zgc-9079          cyl@cpufuzz.ddns.net      9079   树莓派 5，Cortex-A76
+kunpeng920        cyl@166.111.237.203       9022   清华鲲鹏 920
+pi-4b-4           cyl@cpufuzz.ddns.net      9206   树莓派 4B，Cortex-A72
+firefly-9057      cyl@fireflycpu.ddns.net   9057   Neoverse-N1
+firefly-9067      cyl@fireflycpu.ddns.net   9067   FTC862
+firefly-9078      cyl@fireflycpu.ddns.net   9078   鲲鹏 920
+cortex-a720-9247  cyl@cpufuzz.ddns.net     9247   pin_cpu=0,5-11   Cortex-A720（另 4 个 A520 小核是 cpu1-4，不绑）；2026-12-24 入网摸底（README 7.4）
+cortex-a520-9247  cyl@cpufuzz.ddns.net     9247   pin_cpu=1-4   Cortex-A520（与 cortex-a720-9247 是同一块板子，绑在 4 个 A520 小核 cpu1-4 上）；2026-12-24 入档（README 7.5）

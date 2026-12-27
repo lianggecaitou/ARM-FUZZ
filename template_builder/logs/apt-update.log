@@ -1,0 +1,8 @@
+命中:1 https://mirrors.tuna.tsinghua.edu.cn/ubuntu//ubuntu plucky InRelease
+命中:2 https://mirrors.tuna.tsinghua.edu.cn/ubuntu//ubuntu plucky-updates InRelease
+命中:3 https://mirrors.tuna.tsinghua.edu.cn/ubuntu//ubuntu plucky-backports InRelease
+命中:4 https://mirrors.tuna.tsinghua.edu.cn/ubuntu//ubuntu plucky-security InRelease
+命中:5 https://packages.microsoft.com/repos/edge-stable stable InRelease
+获取:6 https://pkgs.tailscale.com/stable/ubuntu plucky InRelease
+已下载 6,650 B，耗时 1秒 (7,333 B/s)
+正在读取软件包列表...

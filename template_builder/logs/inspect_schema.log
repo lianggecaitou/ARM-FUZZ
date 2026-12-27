@@ -1,0 +1,223 @@
+
+== Instructions.json 顶层结构 ==
+  _meta                dict       2 个键
+  _type                str = "Instruction.Instructions"
+  assembly_rules       dict    3215 个键
+  instructions         list       3 项
+  operations           dict    2920 个键
+
+== 指令集列表 (instructions[]) ==
+  _type=Instruction.InstructionSet name='A32' read_width=32 encoding.width=32 直接子节点=7 最大深度=6
+  _type=Instruction.InstructionSet name='T32' read_width=16 encoding.width=32 直接子节点=3 最大深度=7
+  _type=Instruction.InstructionSet name='A64' read_width=32 encoding.width=32 直接子节点=8 最大深度=5
+
+######################################################################
+# 以下为指令集 'A64' 的深入探查
+######################################################################
+
+== A64 树内全部对象：_type 出现次数 ==
+  Values.Value                                                   133373
+  Range                                                           66334
+  Instruction.Symbols.RuleReference                               39116
+  Instruction.Encodeset.Field                                     38199
+  Instruction.Encodeset.Bits                                      28135
+  AST.Identifier                                                  27100
+  Instruction.Symbols.Literal                                     22406
+  AST.Function                                                     6803
+  Instruction.Encodeset.Encodeset                                  5219
+  Description                                                      4743
+  Instruction.Assembly                                             4743
+  Instruction.Instruction                                          4429
+  AST.BinaryOp                                                     3251
+  AST.Bool                                                          863
+  Instruction.InstructionGroup                                      789
+  Instruction.InstructionAlias                                      314
+  AST.UnaryOp                                                        23
+  AST.Set                                                            22
+  AST.Integer                                                        10
+  AST.SquareOp                                                        4
+  Instruction.InstructionSet                                          1
+
+== 各 _type 的键集合（出现次数最多的前 4 种） ==
+  AST.BinaryOp                         x3251   ['left', 'op', 'right']
+  AST.Bool                             x863    ['value']
+  AST.Function                         x6803   ['arguments', 'name', 'parameters']
+  AST.Identifier                       x27100  ['value']
+  AST.Integer                          x10     ['value']
+  AST.Set                              x22     ['values']
+  AST.SquareOp                         x4      ['arguments', 'var']
+  AST.UnaryOp                          x23     ['expr', 'op']
+  Description                          x4743   ['after', 'before']
+  Instruction.Assembly                 x4743   ['description', 'symbols']
+  Instruction.Encodeset.Bits           x28135  ['range', 'should_be_mask', 'value']
+  Instruction.Encodeset.Encodeset      x5219   ['values', 'width']
+  Instruction.Encodeset.Field          x38199  ['name', 'range', 'should_be_mask', 'value']
+  Instruction.Instruction              x4379   ['_meta', 'assemble', 'assembly', 'assertions', 'children', 'condition', 'decode', 'disassemble', 'encoding', 'name', 'operation_id', 'operational_note', 'preferred', 'properties', 'title']
+  Instruction.Instruction              x50     ['assemble', 'assembly', 'assertions', 'children', 'condition', 'decode', 'disassemble', 'encoding', 'name', 'operation_id', 'operational_note', 'preferred', 'properties', 'title']
+  Instruction.InstructionAlias         x309    ['_meta', 'assembly', 'condition', 'name', 'operation_id', 'preferred']
+  Instruction.InstructionAlias         x5      ['assembly', 'condition', 'name', 'operation_id', 'preferred']
+  Instruction.InstructionGroup         x789    ['children', 'condition', 'encoding', 'name', 'operation_id', 'title']
+  Instruction.InstructionSet           x1      ['children', 'condition', 'encoding', 'name', 'operation_id', 'read_width']
+  Instruction.Symbols.Literal          x22406  ['value']
+  Instruction.Symbols.RuleReference    x39116  ['rule_id']
+  Range                                x66334  ['start', 'width']
+  Values.Value                         x133373 ['meaning', 'value']
+
+== A64 树形状 ==
+  最大深度: 5
+  Instruction.Instruction              共  4429，深度范围 3..4，子节点类型: {'Instruction.InstructionAlias': 314}
+      键频率: {'_type': 4429, 'assemble': 4429, 'assembly': 4429, 'assertions': 4429, 'children': 4429, 'condition': 4429, 'decode': 4429, 'disassemble': 4429, 'encoding': 4429, 'name': 4429, 'operation_id': 4429, 'operational_note': 4429, 'preferred': 4429, 'properties': 4429, 'title': 4429, '_meta': 4379}
+  Instruction.InstructionAlias         共   314，深度范围 4..5，子节点类型: {}
+      键频率: {'_type': 314, 'assembly': 314, 'condition': 314, 'name': 314, 'operation_id': 314, 'preferred': 314, '_meta': 309}
+  Instruction.InstructionGroup         共   789，深度范围 1..3，子节点类型: {'Instruction.InstructionGroup': 781, 'Instruction.Instruction': 4429}
+      键频率: {'_type': 789, 'children': 789, 'condition': 789, 'encoding': 789, 'name': 789, 'operation_id': 789, 'title': 789}
+  Instruction.InstructionSet           共     1，深度范围 0..0，子节点类型: {'Instruction.InstructionGroup': 8}
+      键频率: {'_type': 1, 'children': 1, 'condition': 1, 'encoding': 1, 'name': 1, 'operation_id': 1, 'read_width': 1}
+
+== Instruction / InstructionAlias 附属字段形态 ==
+  ('Instruction', '_meta')                      {'dict(非空)': 4379}
+  ('Instruction', 'assemble')                   {'NoneType(空)': 4429}
+  ('Instruction', 'assertions')                 {'NoneType(空)': 4429}
+  ('Instruction', 'children')                   {'list(空)': 4167, 'list(非空)': 262}
+  ('Instruction', 'decode')                     {'NoneType(空)': 4429}
+  ('Instruction', 'disassemble')                {'NoneType(空)': 4429}
+  ('Instruction', 'operational_note')           {'NoneType(空)': 4429}
+  ('Instruction', 'properties')                 {'dict(空)': 4429}
+  ('Instruction', 'title')                      {'NoneType(空)': 4429}
+  ('InstructionAlias', '_meta')                 {'dict(非空)': 309}
+  properties 的键频次: {}
+  _meta.encoded_in 样例: {"<Pg>": [{"_type": "AST.Identifier", "value": "Pg"}], "<T>": [{"_type": "AST.Identifier", "value": "size"}], "<Zdn>": [{"_type": "AST.Identifier", "value": "Zdn"}], "<Zm>": [{"_type": "AST.Identifier", "value": "Zm"}]}
+
+== Encodeset ==
+  encoding.width 分布: {32: 5219}
+  encoding 的额外键: {}
+  values[] 条目 _type 分布: {'Instruction.Encodeset.Field': 38199, 'Instruction.Encodeset.Bits': 28135}
+  range 的键集合分布: {('_type', 'start', 'width'): 66334}
+  (条目类型, value._type) 分布:
+      ('Field', 'Values.Value')     38199
+      ('Bits', 'Values.Value')      28135
+  Values.Value.value 的书写格式分布: {"二进制单引号含x '01x1'": 20162, "二进制单引号 '0101'": 46172}
+  should_be_mask 书写格式分布: {"二进制单引号 '0101'": 66334}
+  位串长度 != range.width 的条目数: 0 []
+  Field 的值形态分布:
+      全x                                                              20002
+      全固定                                                             17933
+      混合                                                                160
+      全固定 + should_be_mask含1                                            104
+      样例 全x: [('<root>', 'op0', '31:31', 'x', '0'), ('<root>', 'op1', '28:25', 'xxxx', '0000'), ('sve', 'op0', '31:29', 'xxx', '000')]
+      样例 全固定: [('sve/sve_int_pred_bin/sve_int_bin_pred_arit_0/add_z_p_zz_', 'opc', '18:16', '000', '000'), ('sve/sve_int_pred_bin/sve_int_bin_pred_arit_0/sub_z_p_zz_', 'opc', '18:16', '001', '000'), ('sve/sve_int_pred_bin/sve_int_bin_pred_arit_0/subr_z_p_zz_', 'opc', '18:16', '011', '000')]
+      样例 全固定 + should_be_mask含1: [('dpimm/addsub_immtags/ADDG_64_addsub_immtags', 'op3', '15:14', '00', '11'), ('dpimm/addsub_immtags/SUBG_64_addsub_immtags', 'op3', '15:14', '00', '11'), ('control/barriers/SB_only_barriers', 'CRm', '11:8', '0000', '1111')]
+      样例 混合: [('sve/sve_int_pred_bin', 'op2', '15:10', '000xxx', '000000'), ('sve/sve_int_pred_red', 'op2', '15:10', '001xxx', '000000'), ('sve/sve_int_pred_shift', 'op2', '15:10', '100xxx', '000000')]
+  含软固定位(should_be_mask 含 '1') 的条目数: 105，按条目类型: {'Field': 104, 'Bits': 1}
+  软固定位条目中 Bits 类型: [(('control', 'exception', 'TENTER_te_exception'), 'Bits', None, 12, 5, '00000', '11111')]
+  软固定位条样例: [(('dpimm', 'addsub_immtags', 'ADDG_64_addsub_immtags'), 'Field', 'op3', 14, 2, '00', '11'), (('dpimm', 'addsub_immtags', 'SUBG_64_addsub_immtags'), 'Field', 'op3', 14, 2, '00', '11'), (('control', 'barriers', 'SB_only_barriers'), 'Field', 'CRm', 8, 4, '0000', '1111'), (('control', 'pstate', 'CFINV_M_pstate'), 'Field', 'CRm', 8, 4, '0000', '1111')]
+
+== 同一 encodeset 内部条目位重叠 ==
+  重叠位次数: 0
+  每个节点自身 encodeset 覆盖的位数分布: {0: 314, 5: 1, 9: 1, 12: 2, 13: 1, 14: 6, 15: 15, 16: 10, 17: 16, 18: 18, 19: 4, 20: 6, 21: 34, 22: 9, 23: 2, 24: 5, 25: 3, 26: 4, 27: 2, 28: 2, 30: 19, 31: 1, 32: 5058}
+
+== 父->子按位合并事件（每个节点相对其祖先的已合并状态） ==
+  冗余重述 0                                                          35982
+  冗余重述 1                                                          24842
+  细化 未定->0                                                        14656
+  细化 未定->1                                                        12128
+  细化 未定->s1                                                         450
+  细化 未定->s0                                                          65
+  子节点x落在父节点已定位(保留父值)                                                  0
+  冲突样例: []
+
+== Instruction 叶子的显式覆盖位数（沿路径被任何条目触及的位） ==
+  覆盖位数分布: {32: 4429}
+  覆盖 32 位的叶子: 4429 / 4429
+
+== 条件字段 (condition / preferred) ==
+  (字段, 节点类型, 取值形态) -> 数量:
+      ('condition', 'Instruction', 'AST')                              4429
+      ('preferred', 'Instruction', 'null')                             4429
+      ('condition', 'InstructionGroup', 'AST')                          789
+      ('condition', 'InstructionAlias', 'AST')                          314
+      ('preferred', 'InstructionAlias', 'AST')                          314
+      ('condition', 'InstructionSet', 'AST')                              1
+  条件子树内 AST._type 分布:
+      AST.Identifier                                                   7576
+      AST.Function                                                     6803
+      AST.BinaryOp                                                     3251
+      AST.Bool                                                          863
+      Values.Value                                                      705
+      AST.UnaryOp                                                        23
+      AST.Set                                                            22
+      AST.Integer                                                        10
+      AST.SquareOp                                                        4
+  AST.Function 名字分布: {'IsFeatureImplemented': 6753, 'SVEMoveMaskPreferred': 1, 'BitCount': 4, 'MoveWidePreferred': 2, 'IsZero': 4, 'IsOnes': 1, 'UInt': 24, 'BFXPreferred': 4, 'SysOp': 8, 'SysLOp': 1, 'SysOp128': 1}
+  运算符分布: {'BinaryOp ||': 1473, 'BinaryOp &&': 1041, 'BinaryOp ==': 418, 'BinaryOp !=': 282, 'BinaryOp ::': 2, 'BinaryOp >': 1, 'UnaryOp !': 23, 'BinaryOp <': 8, 'BinaryOp >=': 2, 'BinaryOp +': 2, 'BinaryOp IN': 22}
+  出现过的 FEAT_* 标识符个数: 125
+  condition 的语义分类 (节点类型, 类别) -> 数量:
+      ('Instruction', '仅特性')                                           3860
+      ('InstructionGroup', '仅特性')                                       492
+      ('Instruction', '常量True')                                         295
+      ('InstructionGroup', '常量True')                                    285
+      ('Instruction', '特性+位域约束(==/!=/IN)')                              274
+      ('InstructionAlias', '特性+位域约束(==/!=/IN)')                         183
+      ('InstructionAlias', '仅特性')                                       106
+      ('InstructionAlias', '常量True')                                     25
+      ('InstructionGroup', '特性+位域约束(==/!=/IN)')                          12
+      ('InstructionSet', '常量True')                                        1
+  样例 [特性+位域约束(==/!=/IN)]
+      sve/sve_maskimm/sve_int_log_imm
+        ((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && (opc != '11'))
+      sve/sve_wideimm_pred/sve_int_dup_imm_pred/cpy_z_p_i_/fmov_z_p_0_
+        ((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && ((imm8 == '00000000') && (sh == '0')))
+      sve/sve_perm_unpred_d/sve_int_perm_dup_r/dup_z_r_bhs_
+        ((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && (size != '11'))
+      sve/sve_perm_unpred_d/sve_int_perm_dup_r/dup_z_r_bhs_/mov_z_r_bhs_
+        ((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && (size != '11'))
+
+== 汇编层 ==
+  (节点类型, 首符号类型) -> 数量: {('Instruction', 'Literal'): 4429, ('InstructionAlias', 'Literal'): 314}
+  assembly.description 非空的节点数: 0 / 4743
+  assembly.symbols[] 的 _type 分布: {'Instruction.Symbols.Literal': 22406, 'Instruction.Symbols.RuleReference': 39116}
+  assembly_rules: 3215 条; _type 分布 {'Instruction.Rules.Rule': 2488, 'Instruction.Rules.Token': 7, 'Instruction.Rules.Choice': 720}
+  assembly_rules 的 (类型, display 类型) 分布: {('Rule', 'NoneType'): 1570, ('Rule', 'str'): 918, ('Token', 'NoneType'): 7, ('Choice', 'NoneType'): 227, ('Choice', 'str'): 493}
+  assembly_rules 的 (类型, condition) 分布: {('Rule', 'true'): 2174, ('Token', '无'): 7, ('Choice', '无'): 720, ('Rule', '其他表达式'): 314}
+  被引用的 rule_id 个数: 903; 在 assembly_rules 中找不到的: 0
+  规则样例: SPACE={"_type": "Instruction.Rules.Token", "default": "  ", "pattern": "\\s+"} COMMA={"_type": "Instruction.Rules.Token", "default": ", ", "pattern": "\\s*,\\s*"}
+
+== 操作层 (operations) ==
+  operations: 2920 条; _type 分布 {'Instruction.Operation': 2695, 'Instruction.OperationAlias': 225}
+  operations 键集合: {('_type', 'brief', 'decode', 'description', 'operation', 'title'): 2695, ('_type', 'brief', 'description', 'operation_id', 'title'): 225}
+  operation 文本(前40字符)分布: {'// Not specified': 2695, 'None': 225}
+  operation_id 指向不存在 operation 的节点数: 0
+
+== Features.json 顶层结构 ==
+  _meta                dict       2 个键
+  _type                str = "Features"
+  constraints          list       1 项
+  parameters           list     430 项
+
+== Features.json parameters ==
+  _type 分布: {'Parameters.Boolean': 430}
+  首条键: ['_type', 'configured_by', 'constraints', 'description', 'name', 'title', 'values']
+  A64 条件引用的 FEAT_* 个数: 125; 不在 parameters 中的: []
+
+== 样例（截断） ==
+
+[Instruction.InstructionGroup] 路径=sve 深度=1
+  {"_type": "Instruction.InstructionGroup", "children": [{"_type": "Instruction.InstructionGroup", "children": [{"_type": "Instruction.InstructionGroup", "children": [{"_meta": {"encoded_in": {"<Pg>": [{"_type": "AST.Identifier", "value": "Pg"}], "<T>": [{"_type": "AST.Identifier", "value": "size"}], "<Zdn>": [{"_type": "AST.Identifier", "value": "Zdn"}], "<Zm>": [{"_type": "AST.Identifier", "value": "Zm"}]}}, "_type": "Instruction.Instruction", "assemble": null, "assembly": {"_type": "Instruction.Assembly", "description": {"_type": "Description", "after": null, "before": null}, "symbols": [{"_type": "Instruction.Symbols.Literal", "value": "ADD"}, {"_type": "Instruction.Symbols.RuleReference", ...<截断,共 7873292 字符>
+
+[Instruction.Instruction] 路径=sve/sve_int_pred_bin/sve_int_bin_pred_arit_0/add_z_p_zz_ 深度=4
+  {"_meta": {"encoded_in": {"<Pg>": [{"_type": "AST.Identifier", "value": "Pg"}], "<T>": [{"_type": "AST.Identifier", "value": "size"}], "<Zdn>": [{"_type": "AST.Identifier", "value": "Zdn"}], "<Zm>": [{"_type": "AST.Identifier", "value": "Zm"}]}}, "_type": "Instruction.Instruction", "assemble": null, "assembly": {"_type": "Instruction.Assembly", "description": {"_type": "Description", "after": null, "before": null}, "symbols": [{"_type": "Instruction.Symbols.Literal", "value": "ADD"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "SPACE"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "Zdn"}, {"_type": "Instruction.Symbols.Literal", "value": "."}, {"_type": "Instructio ...<截断,共 4871 字符>
+
+[Instruction.InstructionAlias] 路径=sve/sve_int_unpred_logical/sve_int_bin_cons_log/orr_z_zz_/mov_z_z_ 深度=5
+  {"_meta": {"encoded_in": {"<Zd>": [{"_type": "AST.Identifier", "value": "Zd"}], "<Zn>": [{"_type": "AST.Identifier", "value": "Zn"}]}}, "_type": "Instruction.InstructionAlias", "assembly": {"_type": "Instruction.Assembly", "description": {"_type": "Description", "after": null, "before": null}, "symbols": [{"_type": "Instruction.Symbols.Literal", "value": "MOV"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "SPACE"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "Zd"}, {"_type": "Instruction.Symbols.Literal", "value": ".D"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "COMMA"}, {"_type": "Instruction.Symbols.RuleReference", "rule_id": "Zn"}, {"_type": "I ...<截断,共 1308 字符>
+
+[condition 含位域约束] 路径=sve/sve_maskimm/sve_int_log_imm InstructionGroup
+  condition=((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && (opc != '11'))
+
+[condition 含位域约束] 路径=sve/sve_wideimm_pred/sve_int_dup_imm_pred/cpy_z_p_i_/fmov_z_p_0_ InstructionAlias
+  condition=((IsFeatureImplemented(FEAT_SVE) || IsFeatureImplemented(FEAT_SME)) && ((imm8 == '00000000') && (sh == '0')))
+
+[含软固定位 should_be_mask] 路径=dpimm/addsub_immtags/ADDG_64_addsub_immtags
+  条目={"_type": "Instruction.Encodeset.Field", "name": "op3", "range": {"_type": "Range", "start": 14, "width": 2}, "should_be_mask": {"_type": "Values.Value", "meaning": null, "value": "'11'"}, "value": {"_type": "Values.Value", "meaning": null, "value": "'00'"}}
+
+[含软固定位 should_be_mask] 路径=dpimm/addsub_immtags/SUBG_64_addsub_immtags
+  条目={"_type": "Instruction.Encodeset.Field", "name": "op3", "range": {"_type": "Range", "start": 14, "width": 2}, "should_be_mask": {"_type": "Values.Value", "meaning": null, "value": "'11'"}, "value": {"_type": "Values.Value", "meaning": null, "value": "'00'"}}

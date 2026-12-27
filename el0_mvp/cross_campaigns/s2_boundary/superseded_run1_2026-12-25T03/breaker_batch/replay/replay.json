@@ -1,0 +1,2950 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_c3deb2a3",
+ "out_dir": "cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "zgc-9079": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.044708091,
+   "wall_seconds": 0.499
+  },
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.048290044,
+   "wall_seconds": 0.728
+  },
+  "pi-4b-4": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.072976537,
+   "wall_seconds": 0.662
+  },
+  "firefly-9057": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.075291919,
+   "wall_seconds": 0.709
+  },
+  "firefly-9067": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.119432465,
+   "wall_seconds": 1.522
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.059738962,
+   "wall_seconds": 0.704
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.06342009,
+   "wall_seconds": 1.5
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.113176039,
+   "wall_seconds": 1.929
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 24
+ },
+ "cases": [
+  {
+   "case": 30340,
+   "asm": "fcvtzs h24, h6, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "ffe9584d",
+      "ffe9584d",
+      "ffe9584d",
+      "ffe9584d",
+      "ffe9584d"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f",
+      "39d21d3f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30341,
+   "asm": "fcvtzs h4, h19, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "e1019890",
+      "e1019890",
+      "e1019890",
+      "e1019890",
+      "e1019890"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948",
+      "e2b70948"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30342,
+   "asm": "fcvtzs h17, h4, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "bc96a732",
+      "bc96a732",
+      "bc96a732",
+      "bc96a732",
+      "bc96a732"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac",
+      "3c269dac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30343,
+   "asm": "fcvtzs h30, h9, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "c3f5ad62",
+      "c3f5ad62",
+      "c3f5ad62",
+      "c3f5ad62",
+      "c3f5ad62"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210",
+      "211b5210"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30344,
+   "asm": "fcvtzs h26, h28, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "17551fac",
+      "17551fac",
+      "17551fac",
+      "17551fac",
+      "17551fac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22",
+      "53157a22"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30345,
+   "asm": "fcvtzs h28, h20, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "ec588051",
+      "ec588051",
+      "ec588051",
+      "ec588051",
+      "ec588051"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9",
+      "3fe07ad9"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30346,
+   "asm": "fcvtzs h28, h23, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "a72de842",
+      "a72de842",
+      "a72de842",
+      "a72de842",
+      "a72de842"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f",
+      "c144552f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30347,
+   "asm": "fcvtzs h23, h20, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "7ee34d13",
+      "7ee34d13",
+      "7ee34d13",
+      "7ee34d13",
+      "7ee34d13"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6",
+      "81cf5eb6"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30348,
+   "asm": "fcvtzs h10, h18, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "d96cb026",
+      "d96cb026",
+      "d96cb026",
+      "d96cb026",
+      "d96cb026"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64",
+      "2a18be64"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30349,
+   "asm": "fcvtzs h10, h7, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "ae6e7c33",
+      "ae6e7c33",
+      "ae6e7c33",
+      "ae6e7c33",
+      "ae6e7c33"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133",
+      "0d9ca133"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30350,
+   "asm": "fcvtzs h2, h11, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "03e8abd5",
+      "03e8abd5",
+      "03e8abd5",
+      "03e8abd5",
+      "03e8abd5"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb",
+      "9b21c2eb"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30351,
+   "asm": "fcvtzs h3, h29, #16",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "b6940c4c",
+      "b6940c4c",
+      "b6940c4c",
+      "b6940c4c",
+      "b6940c4c"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b",
+      "5faec76b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30400,
+   "asm": "fcvtzs h5, h1, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "4ab13e79",
+      "4ab13e79",
+      "4ab13e79",
+      "4ab13e79",
+      "4ab13e79"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807",
+      "d9b78807"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30401,
+   "asm": "fcvtzs h28, h11, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "5c9d8b52",
+      "5c9d8b52",
+      "5c9d8b52",
+      "5c9d8b52",
+      "5c9d8b52"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279",
+      "85540279"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30402,
+   "asm": "fcvtzs h12, h9, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "bc70bd9f",
+      "bc70bd9f",
+      "bc70bd9f",
+      "bc70bd9f",
+      "bc70bd9f"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e",
+      "d18ba48e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30403,
+   "asm": "fcvtzs h1, h8, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "1905835a",
+      "1905835a",
+      "1905835a",
+      "1905835a",
+      "1905835a"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1",
+      "7c37c8d1"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30404,
+   "asm": "fcvtzs h12, h28, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "4e968516",
+      "4e968516",
+      "4e968516",
+      "4e968516",
+      "4e968516"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0",
+      "7b11a5d0"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30405,
+   "asm": "fcvtzs h23, h0, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "ccdfd45b",
+      "ccdfd45b",
+      "ccdfd45b",
+      "ccdfd45b",
+      "ccdfd45b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3",
+      "1c9e73f3"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30406,
+   "asm": "fcvtzs h21, h31, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "e29bd68a",
+      "e29bd68a",
+      "e29bd68a",
+      "e29bd68a",
+      "e29bd68a"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17",
+      "1a0d4e17"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30407,
+   "asm": "fcvtzs h9, h1, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "30772f6d",
+      "30772f6d",
+      "30772f6d",
+      "30772f6d",
+      "30772f6d"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21",
+      "fbd9ed21"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30408,
+   "asm": "fcvtzs h15, h11, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "15cbe95a",
+      "15cbe95a",
+      "15cbe95a",
+      "15cbe95a",
+      "15cbe95a"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e",
+      "9d275a5e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30409,
+   "asm": "fcvtzs h28, h26, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "9c627e0e",
+      "9c627e0e",
+      "9c627e0e",
+      "9c627e0e",
+      "9c627e0e"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431",
+      "98ba8431"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30410,
+   "asm": "fcvtzs h17, h20, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "1a746c2b",
+      "1a746c2b",
+      "1a746c2b",
+      "1a746c2b",
+      "1a746c2b"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2",
+      "b60d06e2"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  },
+  {
+   "case": 30411,
+   "asm": "fcvtzs h20, h30, #8",
+   "uid": "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247"
+    ],
+    [
+     "pi-4b-4"
+    ]
+   ],
+   "per_machine": {
+    "zgc-9079": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "kunpeng920": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "pi-4b-4": {
+     "sigs": [
+      "8495b1df",
+      "8495b1df",
+      "8495b1df",
+      "8495b1df",
+      "8495b1df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ill"
+    },
+    "firefly-9057": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9067": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df",
+      "9c38d6df"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 4.573
+}

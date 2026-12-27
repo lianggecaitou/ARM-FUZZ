@@ -1,0 +1,11 @@
+[0.2s] 已载入 output/a64_templates_raw.jsonl：4743 条记录，其中真实指令 4429 条
+命名变体模板：Q 变体 59 条；助记符带可变后缀 2 条 ['BFMLAL<bt>']
+[0.3s] 首轮采样：43792 个编码
+[0.6s] 首轮判定完成；不足 10 个样本的指令 58 条（合法组合不足则穷举）
+[0.7s] 对 150 条首轮全部无效的指令追加采样：28228 个编码
+[1.7s] 已写出 output/llvm_validation.json
+llvm_status: {'fail_all_new_feat': 131, 'pass_all': 3547, 'pass_partial': 751}
+归因: {'fail_all_new_feat/llvm_lacks_feature': 131, 'pass_all/all_samples_ok': 3547, 'pass_partial/implicit_constraint_suspected': 751}
+样本判定: {'fail_mismatch': 200, 'fail_undecoded': 31617, 'pass': 39239, 'pass_alias_name': 735, 'pass_q_variant': 209, 'pass_suffix_variant': 20}
+操作数个数一致性: {'consistent': 4225, 'differs': 0, 'not_checked': 204}
+特性：已证明受支持 96 个；无有效证据 16 个；证据不足 1 个 ['FEAT_SVE2p2']

@@ -1,0 +1,681 @@
+{
+ "kind": "s2_boundary",
+ "runs": {
+  "2a@2026-12-25T03:55:36": {
+   "stage": "2a",
+   "created": "2026-12-25T03:55:36",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "03198c6a7e5aae019b8a074a66bcbb7985dcf09ac47932e56b2ae1a95b0f6961",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false,
+     "templates_usable": 708
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true,
+     "templates_usable": 338
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true,
+     "templates_usable": 37
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true,
+     "templates_usable": 4
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true,
+     "templates_usable": 9
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true,
+     "templates_usable": 17
+    }
+   },
+   "decode_gates": {
+    "rule": "骨架必须在这个桶每个成员的特性集下都不是规范解码段条件下的未定义编码（sidecar 的 decode_undef，gen/decode_gates.py）；模板库 reserved/ 组的未定义对照（UDF）不过滤",
+    "buckets": {
+     "b_c3deb2a3": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 1,
+      "skeletons_dropped": 16,
+      "detail": {
+       "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C": {
+        "feats": [
+         "FEAT_AdvSIMD",
+         "FEAT_FP16"
+        ],
+        "members": [
+         "pi-4b-4"
+        ],
+        "dropped": {
+         "boundary": 2,
+         "random": 14
+        },
+        "left": {
+         "boundary": 7,
+         "random": 89
+        }
+       }
+      }
+     },
+     "b_ea0a20ce": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7526744": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7d9a61e": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_d1f70ac4": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_01a18228": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     }
+    }
+   }
+  },
+  "2b@2026-12-25T03:57:04": {
+   "stage": "2b",
+   "created": "2026-12-25T03:57:04",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "03198c6a7e5aae019b8a074a66bcbb7985dcf09ac47932e56b2ae1a95b0f6961",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false,
+     "templates_usable": 708
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true,
+     "templates_usable": 338
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true,
+     "templates_usable": 37
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true,
+     "templates_usable": 4
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true,
+     "templates_usable": 9
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true,
+     "templates_usable": 17
+    }
+   },
+   "decode_gates": {
+    "rule": "骨架必须在这个桶每个成员的特性集下都不是规范解码段条件下的未定义编码（sidecar 的 decode_undef，gen/decode_gates.py）；模板库 reserved/ 组的未定义对照（UDF）不过滤",
+    "buckets": {
+     "b_c3deb2a3": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 1,
+      "skeletons_dropped": 16,
+      "detail": {
+       "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C": {
+        "feats": [
+         "FEAT_AdvSIMD",
+         "FEAT_FP16"
+        ],
+        "members": [
+         "pi-4b-4"
+        ],
+        "dropped": {
+         "boundary": 2,
+         "random": 14
+        },
+        "left": {
+         "boundary": 7,
+         "random": 89
+        }
+       }
+      }
+     },
+     "b_ea0a20ce": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7526744": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7d9a61e": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_d1f70ac4": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_01a18228": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     }
+    }
+   }
+  },
+  "2a@2026-12-25T04:44:10": {
+   "stage": "2a",
+   "created": "2026-12-25T04:44:10",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "03198c6a7e5aae019b8a074a66bcbb7985dcf09ac47932e56b2ae1a95b0f6961",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false,
+     "templates_usable": 708
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true,
+     "templates_usable": 338
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true,
+     "templates_usable": 37
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true,
+     "templates_usable": 4
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true,
+     "templates_usable": 9
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true,
+     "templates_usable": 17
+    }
+   },
+   "decode_gates": {
+    "rule": "骨架必须在这个桶每个成员的特性集下都不是规范解码段条件下的未定义编码（sidecar 的 decode_undef，gen/decode_gates.py）；模板库 reserved/ 组的未定义对照（UDF）不过滤",
+    "buckets": {
+     "b_c3deb2a3": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 1,
+      "skeletons_dropped": 16,
+      "detail": {
+       "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C": {
+        "feats": [
+         "FEAT_AdvSIMD",
+         "FEAT_FP16"
+        ],
+        "members": [
+         "pi-4b-4"
+        ],
+        "dropped": {
+         "boundary": 2,
+         "random": 14
+        },
+        "left": {
+         "boundary": 7,
+         "random": 89
+        }
+       }
+      }
+     },
+     "b_ea0a20ce": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7526744": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7d9a61e": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_d1f70ac4": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_01a18228": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     }
+    }
+   }
+  },
+  "qemu-subset@2026-12-25T04:48:23": {
+   "stage": "qemu-subset",
+   "created": "2026-12-25T04:48:23",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "03198c6a7e5aae019b8a074a66bcbb7985dcf09ac47932e56b2ae1a95b0f6961",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false,
+     "templates_usable": 708
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true,
+     "templates_usable": 338
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true,
+     "templates_usable": 37
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true,
+     "templates_usable": 4
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true,
+     "templates_usable": 9
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true,
+     "templates_usable": 17
+    }
+   },
+   "decode_gates": {
+    "rule": "骨架必须在这个桶每个成员的特性集下都不是规范解码段条件下的未定义编码（sidecar 的 decode_undef，gen/decode_gates.py）；模板库 reserved/ 组的未定义对照（UDF）不过滤",
+    "buckets": {
+     "b_c3deb2a3": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 1,
+      "skeletons_dropped": 16,
+      "detail": {
+       "A64/simd_dp/asisdshf/FCVTZS_asisdshf_C": {
+        "feats": [
+         "FEAT_AdvSIMD",
+         "FEAT_FP16"
+        ],
+        "members": [
+         "pi-4b-4"
+        ],
+        "dropped": {
+         "boundary": 2,
+         "random": 14
+        },
+        "left": {
+         "boundary": 7,
+         "random": 89
+        }
+       }
+      }
+     },
+     "b_ea0a20ce": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7526744": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_e7d9a61e": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_d1f70ac4": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     },
+     "b_01a18228": {
+      "templates_with_no_usable_skeleton": [],
+      "templates_filtered": 0,
+      "skeletons_dropped": 0,
+      "detail": {}
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_ea0a20ce",
+ "cases": 9828,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9057",
+  "firefly-9067",
+  "firefly-9078",
+  "kunpeng920",
+  "zgc-9079"
+ ],
+ "bucket": "b_ea0a20ce",
+ "cases_fnv1a64": "0xEBCB203E5A97D9E5",
+ "cases_sha256_16": "8d168c83bae60d79",
+ "result_sha256_16": {
+  "cortex-a520-9247": "70080823a8b7a85f",
+  "cortex-a720-9247": "70080823a8b7a85f",
+  "firefly-9057": "70080823a8b7a85f",
+  "firefly-9067": "70080823a8b7a85f",
+  "firefly-9078": "70080823a8b7a85f",
+  "kunpeng920": "70080823a8b7a85f",
+  "zgc-9079": "70080823a8b7a85f"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9057": "5.4.0-216-generic",
+  "firefly-9067": "7.0.0-31-generic",
+  "firefly-9078": "5.15.0-186-generic",
+  "kunpeng920": "5.15.0-191-generic",
+  "zgc-9079": "6.6.51+rpt-rpi-2712"
+ },
+ "compared": 9828,
+ "agree": 9828,
+ "diverge": 0,
+ "explained": 0,
+ "unexplained": 0,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 9828
+  },
+  "cortex-a720-9247": {
+   "ok": 9828
+  },
+  "firefly-9057": {
+   "ok": 9828
+  },
+  "firefly-9067": {
+   "ok": 9828
+  },
+  "firefly-9078": {
+   "ok": 9828
+  },
+  "kunpeng920": {
+   "ok": 9828
+  },
+  "zgc-9079": {
+   "ok": 9828
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

@@ -1,0 +1,51 @@
+{
+ "kind": "pool",
+ "id": "b_146a182e",
+ "created": "2026-12-24T17:18:57",
+ "hash_key": "cortex-a720-9247,firefly-9057,firefly-9067,qemu-aarch64@max,zgc-9079",
+ "machines": [
+  "zgc-9079",
+  "firefly-9057",
+  "firefly-9067",
+  "cortex-a720-9247",
+  "qemu-aarch64"
+ ],
+ "not_members": [
+  "kunpeng920",
+  "pi-4b-4",
+  "firefly-9078"
+ ],
+ "emulators": {
+  "qemu-aarch64": {
+   "profile": "qemu-aarch64@max",
+   "cpu_model": "max"
+  }
+ },
+ "features": [
+  "FEAT_AES",
+  "FEAT_AdvSIMD",
+  "FEAT_CRC32",
+  "FEAT_DotProd",
+  "FEAT_FP",
+  "FEAT_FP16",
+  "FEAT_LRCPC",
+  "FEAT_LSE",
+  "FEAT_RDM",
+  "FEAT_SHA1",
+  "FEAT_SHA256"
+ ],
+ "seed": 20261211,
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+ "pool_templates": 4,
+ "cases": 9,
+ "by_feature": {
+  "FEAT_LRCPC": 4
+ },
+ "templates_uids": [
+  "A64/ldst/memop/LDAPRB_32L_memop",
+  "A64/ldst/memop/LDAPRH_32L_memop",
+  "A64/ldst/memop/LDAPR_32L_memop",
+  "A64/ldst/memop/LDAPR_64L_memop"
+ ]
+}

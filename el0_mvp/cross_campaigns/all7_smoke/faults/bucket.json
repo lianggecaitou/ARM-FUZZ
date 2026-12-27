@@ -1,0 +1,50 @@
+{
+ "kind": "faults",
+ "id": "faults",
+ "created": "2026-12-24T17:19:03",
+ "machines": [
+  "zgc-9079",
+  "kunpeng920",
+  "pi-4b-4",
+  "firefly-9057",
+  "firefly-9067",
+  "firefly-9078",
+  "cortex-a720-9247",
+  "qemu-aarch64"
+ ],
+ "not_members": [],
+ "emulators": {
+  "qemu-aarch64": {
+   "profile": "qemu-aarch64@max",
+   "cpu_model": "max"
+  }
+ },
+ "source": "gen/fault_cases.py",
+ "cases": 23,
+ "required_features_by_case": {
+  "7": [
+   "FEAT_FP"
+  ],
+  "8": [
+   "FEAT_FP"
+  ],
+  "10": [
+   "FEAT_AdvSIMD"
+  ],
+  "13": [
+   "FEAT_FP"
+  ],
+  "14": [
+   "FEAT_LSE"
+  ],
+  "15": [
+   "FEAT_LSE"
+  ],
+  "20": [
+   "FEAT_LSE"
+  ],
+  "22": [
+   "FEAT_LSE"
+  ]
+ }
+}

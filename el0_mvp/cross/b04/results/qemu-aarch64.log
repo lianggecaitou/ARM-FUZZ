@@ -1,0 +1,7 @@
+cpu: max
+qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)
+已执行 19 / 19
+共执行 19 条用例：SIGILL 1，SIGTRAP 18
+结果文件 cross/b04/results/.part/qemu-aarch64.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 19 条记录
+内存记录 cross/b04/results/.part/qemu-aarch64_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

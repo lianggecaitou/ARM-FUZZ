@@ -1,0 +1,8 @@
+cpu: max
+qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)
+cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/all7_smoke/b_8a9d31e3/cases.bin --out cross_campaigns/all7_smoke/b_8a9d31e3/results/.part/qemu-aarch64.bin --machine qemu-aarch64 --mem sparse
+已执行 256 / 1417已执行 512 / 1417已执行 768 / 1417已执行 1024 / 1417已执行 1280 / 1417已执行 1417 / 1417
+共执行 1417 条用例：SIGILL 3，SIGTRAP 1414
+结果文件 cross_campaigns/all7_smoke/b_8a9d31e3/results/.part/qemu-aarch64.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1417 条记录
+内存记录 cross_campaigns/all7_smoke/b_8a9d31e3/results/.part/qemu-aarch64_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

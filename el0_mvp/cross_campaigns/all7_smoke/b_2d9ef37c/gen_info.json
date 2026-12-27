@@ -1,0 +1,75 @@
+{
+ "seed": 20261211,
+ "pool_templates": 37,
+ "skipped_templates": [],
+ "cases": 75,
+ "negative_cases": 1,
+ "pool_cases": 74,
+ "single_sample_templates": 0,
+ "samples_per_template": "只有 1 个合法编码的模板取 1 个样本，其余取 2 个",
+ "llvm": {
+  "cmd": "/usr/bin/llvm-mc --disassemble --triple=aarch64 --mattr=+all",
+  "version": "Ubuntu LLVM version 20.1.2"
+ },
+ "llvm_rejected": {
+  "undecodable": 0,
+  "shape_mismatch": 803,
+  "templates_hit_undecodable": 0,
+  "undecodable_by_template": []
+ },
+ "fallback": {
+  "shape_mismatch": [
+   [
+    "A64/simd_dp/asimdsame2/BFMLAL_asimdsame2_F_",
+    "0x2ED2FDF5",
+    "bfmlalb\tv21.4s, v15.8h, v18.8h"
+   ],
+   [
+    "A64/simd_dp/asimdsame2/BFMLAL_asimdsame2_F_",
+    "0x2ED5FC7D",
+    "bfmlalb\tv29.4s, v3.8h, v21.8h"
+   ],
+   [
+    "A64/simd_dp/asimdelem/BFMLAL_asimdelem_F",
+    "0x4FE5F0EE",
+    "bfmlalt\tv14.4s, v7.8h, v5.h[2]"
+   ],
+   [
+    "A64/simd_dp/asimdelem/BFMLAL_asimdelem_F",
+    "0x4FE8F9C2",
+    "bfmlalt\tv2.4s, v14.8h, v8.h[6]"
+   ]
+  ],
+  "undecodable": []
+ },
+ "init": {
+  "fpcr": "0x02000000",
+  "sp": "0x000000001000C000",
+  "mem_base": "0x0000000010008000",
+  "index_range": [
+   -256,
+   256
+  ]
+ },
+ "alignment": {
+  "rule": "独占 / 原子 / acquire-release 访存的偏移和变址取访问大小的整数倍",
+  "strict_templates": 13,
+  "with_offset_or_index": [
+   "A64/ldst/ldapstl_unscaled/LDAPURB_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURH_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURSB_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURSB_64_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURSH_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURSH_64_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPURSW_64_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPUR_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/LDAPUR_64_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/STLURB_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/STLURH_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/STLUR_32_ldapstl_unscaled",
+   "A64/ldst/ldapstl_unscaled/STLUR_64_ldapstl_unscaled"
+  ]
+ },
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a"
+}

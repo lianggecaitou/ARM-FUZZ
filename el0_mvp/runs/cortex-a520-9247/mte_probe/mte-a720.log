@@ -1,0 +1,7 @@
+pin_cpu: 0（手动用 taskset -c 0，见 README 7.5）
+affinity: 执行器进程允许运行的 CPU 是 0
+已执行 51 / 51
+共执行 51 条用例：SIGILL 7，SIGTRAP 44
+结果文件 /tmp/el0_mte_probe_t6/mte-a720.bin：文件头（机器 mte-a720，内核 6.1.44-cix-build-generic）+ 51 条记录
+内存记录 /tmp/el0_mte_probe_t6/mte-a720_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条

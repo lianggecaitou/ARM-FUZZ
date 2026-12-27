@@ -1,0 +1,213 @@
+{
+ "kind": "s2_boundary",
+ "runs": {
+  "2a@2026-12-25T02:56:35": {
+   "stage": "2a",
+   "created": "2026-12-25T02:56:35",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "224f6a650f8303005ffd5b2211ce4632f43441c37916454b9860bec58da55a95",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true
+    }
+   }
+  },
+  "2b@2026-12-25T03:01:19": {
+   "stage": "2b",
+   "created": "2026-12-25T03:01:19",
+   "seed": 20261225,
+   "qemu_only": false,
+   "machines_arg": null,
+   "limit": null,
+   "batch_max": 50000,
+   "mem": "none",
+   "breaker": 20,
+   "reps_replay": 5,
+   "minutes": 45.0,
+   "max_cases": 4000000,
+   "pool": "s2_boundary/skeleton_pool",
+   "pool_skeletons": 53856,
+   "templates": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/../template_builder/output/a64_templates_v1.jsonl",
+   "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+   "semantics_sha256": "224f6a650f8303005ffd5b2211ce4632f43441c37916454b9860bec58da55a95",
+   "profiles": "machines/hardware_profiles.json",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64@max"
+   ],
+   "buckets": {
+    "b_c3deb2a3": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "pi-4b-4",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 708,
+     "fp16_all": false
+    },
+    "b_ea0a20ce": {
+     "members": [
+      "zgc-9079",
+      "kunpeng920",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 338,
+     "fp16_all": true
+    },
+    "b_e7526744": {
+     "members": [
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 37,
+     "fp16_all": true
+    },
+    "b_e7d9a61e": {
+     "members": [
+      "zgc-9079",
+      "firefly-9057",
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 4,
+     "fp16_all": true
+    },
+    "b_d1f70ac4": {
+     "members": [
+      "kunpeng920",
+      "firefly-9078",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 9,
+     "fp16_all": true
+    },
+    "b_01a18228": {
+     "members": [
+      "firefly-9067",
+      "cortex-a720-9247",
+      "cortex-a520-9247",
+      "qemu-aarch64@max"
+     ],
+     "templates": 17,
+     "fp16_all": true
+    }
+   }
+  }
+ }
+}

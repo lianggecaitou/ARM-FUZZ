@@ -1,0 +1,59 @@
+{
+ "kind": "pool",
+ "id": "b_fd028415",
+ "created": "2026-12-24T17:18:57",
+ "hash_key": "cortex-a720-9247,firefly-9078,kunpeng920,qemu-aarch64@max",
+ "machines": [
+  "kunpeng920",
+  "firefly-9078",
+  "cortex-a720-9247",
+  "qemu-aarch64"
+ ],
+ "not_members": [
+  "zgc-9079",
+  "pi-4b-4",
+  "firefly-9057",
+  "firefly-9067"
+ ],
+ "emulators": {
+  "qemu-aarch64": {
+   "profile": "qemu-aarch64@max",
+   "cpu_model": "max"
+  }
+ },
+ "features": [
+  "FEAT_AES",
+  "FEAT_AdvSIMD",
+  "FEAT_CRC32",
+  "FEAT_DotProd",
+  "FEAT_FCMA",
+  "FEAT_FHM",
+  "FEAT_FP",
+  "FEAT_FP16",
+  "FEAT_JSCVT",
+  "FEAT_LSE",
+  "FEAT_RDM",
+  "FEAT_SHA1",
+  "FEAT_SHA256"
+ ],
+ "seed": 20261211,
+ "templates": "/home/asus/桌面/毕设——ARM模糊测试/template_builder/output/a64_templates_v1.jsonl",
+ "templates_sha256": "f60ef39c3c57e76c89d30f0dff3e1c17c20804902e9b78eabe238664d85e954a",
+ "pool_templates": 9,
+ "cases": 19,
+ "by_feature": {
+  "FEAT_FHM": 8,
+  "FEAT_JSCVT": 1
+ },
+ "templates_uids": [
+  "A64/simd_dp/asimdsame/FMLAL_asimdsame_F",
+  "A64/simd_dp/asimdsame/FMLSL_asimdsame_F",
+  "A64/simd_dp/asimdsame/FMLAL2_asimdsame_F",
+  "A64/simd_dp/asimdsame/FMLSL2_asimdsame_F",
+  "A64/simd_dp/asimdelem/FMLAL_asimdelem_LH",
+  "A64/simd_dp/asimdelem/FMLSL_asimdelem_LH",
+  "A64/simd_dp/asimdelem/FMLAL2_asimdelem_LH",
+  "A64/simd_dp/asimdelem/FMLSL2_asimdelem_LH",
+  "A64/simd_dp/float2int/FJCVTZS_32D_float2int"
+ ]
+}

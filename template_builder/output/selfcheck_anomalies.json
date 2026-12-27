@@ -1,0 +1,571 @@
+{
+ "generated": "2026-12-04 01:34:20",
+ "counts": {
+  "complex_field_constraint": 16,
+  "duplicate_bitfield_name": 2,
+  "mixed_feature_field_atom": 52,
+  "mnemonic_2_with_variable_Q": 61
+ },
+ "items": {
+  "complex_field_constraint": [
+   {
+    "uid": "A64/control/pstate/MSR_SI_pstate",
+    "expr": "!((op1 == '000') && (op2 IN {'00x', '010'}))"
+   },
+   {
+    "uid": "A64/control/pstate/MSR_SI_pstate/SMSTART",
+    "expr": "!((op1 == '000') && (op2 IN {'00x', '010'}))"
+   },
+   {
+    "uid": "A64/control/pstate/MSR_SI_pstate/SMSTOP",
+    "expr": "!((op1 == '000') && (op2 IN {'00x', '010'}))"
+   },
+   {
+    "uid": "A64/control/extendedhints",
+    "expr": "!(((L == '0') && (imm3 == '011')) && (Rt == '11111'))"
+   },
+   {
+    "uid": "A64/control/extendedhints/HINTE_extendedhint",
+    "expr": "!(((L == '0') && (imm3 == '011')) && (Rt == '11111'))"
+   },
+   {
+    "uid": "A64/ldst/ldst_regoff/PRFM_P_ldst_regoff",
+    "expr": "!(Rt IN {'11xxx'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINC_32_condsel/CSET",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINC_32_condsel/CINC",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINV_32_condsel/CSETM",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINV_32_condsel/CINV",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSNEG_32_condsel/CNEG",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINC_64_condsel/CSET",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINC_64_condsel/CINC",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINV_64_condsel/CSETM",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSINV_64_condsel/CINV",
+    "expr": "!(cond IN {'111x'})"
+   },
+   {
+    "uid": "A64/dpreg/condsel/CSNEG_64_condsel/CNEG",
+    "expr": "!(cond IN {'111x'})"
+   }
+  ],
+  "duplicate_bitfield_name": [
+   {
+    "uid": "A64/ldst/ldst_regoff/PRFM_P_ldst_regoff",
+    "names": {
+     "option": 2
+    },
+    "ranges": [
+     [
+      "option",
+      13,
+      1
+     ],
+     [
+      "option",
+      15,
+      1
+     ]
+    ]
+   },
+   {
+    "uid": "A64/ldst/ldst_regoff/RPRFM_R_ldst_regoff",
+    "names": {
+     "option": 2
+    },
+    "ranges": [
+     [
+      "option",
+      13,
+      1
+     ],
+     [
+      "option",
+      15,
+      1
+     ]
+    ]
+   }
+  ],
+  "mixed_feature_field_atom": [
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_mla_long_long_sm/smlall_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_mla_long_long_sm/smlsll_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_mla_long_long_sm/umlall_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_mla_long_long_sm/umlsll_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi1_zz_za_mla_long_long_sm/smlall_za_zzv_1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi1_zz_za_mla_long_long_sm/smlsll_za_zzv_1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi1_zz_za_mla_long_long_sm/umlall_za_zzv_1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi1_zz_za_mla_long_long_sm/umlsll_za_zzv_1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_z_za_4way_dot_sm/sdot_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_z_za_4way_dot_sm/udot_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_float_sm/fmla_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_float_sm/fmls_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_int_sm/add_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1a/mortlach_multi2_zz_za_int_sm/sub_za_zzv_2x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_mla_long_long_sm/smlall_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_mla_long_long_sm/smlsll_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_mla_long_long_sm/umlall_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_mla_long_long_sm/umlsll_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_z_za_4way_dot_sm/sdot_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_z_za_4way_dot_sm/udot_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_float_sm/fmla_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_float_sm/fmls_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_int_sm/add_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_1b/mortlach_multi4_zz_za_int_sm/sub_za_zzv_4x1",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_mla_long_long_mm/smlall_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_mla_long_long_mm/smlsll_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_mla_long_long_mm/umlall_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_mla_long_long_mm/umlsll_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_4way_dot_mm/sdot_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_4way_dot_mm/udot_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_float_mm/fmla_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_float_mm/fmls_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_int_mm/add_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_zz_za_int_mm/sub_za_zzw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_float_mm/fadd_za_zw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_float_mm/fsub_za_zw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_int_mm/add_za_zw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2a/mortlach_multi2_z_za_int_mm/sub_za_zw_2x2",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_mla_long_long_mm/smlall_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_mla_long_long_mm/smlsll_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_mla_long_long_mm/umlall_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_mla_long_long_mm/umlsll_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_4way_dot_mm/sdot_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_4way_dot_mm/udot_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_float_mm/fmla_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_float_mm/fmls_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_int_mm/add_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_zz_za_int_mm/sub_za_zzw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_float_mm/fadd_za_zw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_float_mm/fsub_za_zw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_F64F64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_int_mm/add_za_zw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   },
+   {
+    "uid": "A64/sme/mortlach_multi_array_2b/mortlach_multi4_z_za_int_mm/sub_za_zw_4x4",
+    "expr": "((sz == '0') || IsFeatureImplemented(FEAT_SME_I16I64))"
+   }
+  ],
+  "mnemonic_2_with_variable_Q": [
+   {
+    "uid": "A64/simd_dp/asimdsame2/FCVTN_asimdsame2_H",
+    "mnemonic": "FCVTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/XTN_asimdmisc_N",
+    "mnemonic": "XTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/SQXTN_asimdmisc_N",
+    "mnemonic": "SQXTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/FCVTN_asimdmisc_N",
+    "mnemonic": "FCVTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/FCVTL_asimdmisc_L",
+    "mnemonic": "FCVTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/BFCVTN_asimdmisc_4S",
+    "mnemonic": "BFCVTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/SQXTUN_asimdmisc_N",
+    "mnemonic": "SQXTUN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/SHLL_asimdmisc_S",
+    "mnemonic": "SHLL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/UQXTN_asimdmisc_N",
+    "mnemonic": "UQXTN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/FCVTXN_asimdmisc_N",
+    "mnemonic": "FCVTXN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/F1CVTL_asimdmisc_V",
+    "mnemonic": "F1CVTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/F2CVTL_asimdmisc_V",
+    "mnemonic": "F2CVTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/BF1CVTL_asimdmisc_V",
+    "mnemonic": "BF1CVTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdmisc/BF2CVTL_asimdmisc_V",
+    "mnemonic": "BF2CVTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SADDL_asimddiff_L",
+    "mnemonic": "SADDL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SADDW_asimddiff_W",
+    "mnemonic": "SADDW2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SSUBL_asimddiff_L",
+    "mnemonic": "SSUBL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SSUBW_asimddiff_W",
+    "mnemonic": "SSUBW2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/ADDHN_asimddiff_N",
+    "mnemonic": "ADDHN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SABAL_asimddiff_L",
+    "mnemonic": "SABAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SUBHN_asimddiff_N",
+    "mnemonic": "SUBHN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SABDL_asimddiff_L",
+    "mnemonic": "SABDL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SMLAL_asimddiff_L",
+    "mnemonic": "SMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SQDMLAL_asimddiff_L",
+    "mnemonic": "SQDMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SMLSL_asimddiff_L",
+    "mnemonic": "SMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SQDMLSL_asimddiff_L",
+    "mnemonic": "SQDMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SMULL_asimddiff_L",
+    "mnemonic": "SMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/SQDMULL_asimddiff_L",
+    "mnemonic": "SQDMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/PMULL_asimddiff_L",
+    "mnemonic": "PMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UADDL_asimddiff_L",
+    "mnemonic": "UADDL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UADDW_asimddiff_W",
+    "mnemonic": "UADDW2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/USUBL_asimddiff_L",
+    "mnemonic": "USUBL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/USUBW_asimddiff_W",
+    "mnemonic": "USUBW2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/RADDHN_asimddiff_N",
+    "mnemonic": "RADDHN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UABAL_asimddiff_L",
+    "mnemonic": "UABAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/RSUBHN_asimddiff_N",
+    "mnemonic": "RSUBHN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UABDL_asimddiff_L",
+    "mnemonic": "UABDL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UMLAL_asimddiff_L",
+    "mnemonic": "UMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UMLSL_asimddiff_L",
+    "mnemonic": "UMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimddiff/UMULL_asimddiff_L",
+    "mnemonic": "UMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SHRN_asimdshf_N",
+    "mnemonic": "SHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/RSHRN_asimdshf_N",
+    "mnemonic": "RSHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SQSHRN_asimdshf_N",
+    "mnemonic": "SQSHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SQRSHRN_asimdshf_N",
+    "mnemonic": "SQRSHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SSHLL_asimdshf_L",
+    "mnemonic": "SSHLL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SSHLL_asimdshf_L/SXTL",
+    "mnemonic": "SXTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SQSHRUN_asimdshf_N",
+    "mnemonic": "SQSHRUN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/SQRSHRUN_asimdshf_N",
+    "mnemonic": "SQRSHRUN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/UQSHRN_asimdshf_N",
+    "mnemonic": "UQSHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/UQRSHRN_asimdshf_N",
+    "mnemonic": "UQRSHRN2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/USHLL_asimdshf_L",
+    "mnemonic": "USHLL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdshf/USHLL_asimdshf_L/UXTL",
+    "mnemonic": "UXTL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SMLAL_asimdelem_L",
+    "mnemonic": "SMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SQDMLAL_asimdelem_L",
+    "mnemonic": "SQDMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SMLSL_asimdelem_L",
+    "mnemonic": "SMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SQDMLSL_asimdelem_L",
+    "mnemonic": "SQDMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SMULL_asimdelem_L",
+    "mnemonic": "SMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/SQDMULL_asimdelem_L",
+    "mnemonic": "SQDMULL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/UMLAL_asimdelem_L",
+    "mnemonic": "UMLAL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/UMLSL_asimdelem_L",
+    "mnemonic": "UMLSL2"
+   },
+   {
+    "uid": "A64/simd_dp/asimdelem/UMULL_asimdelem_L",
+    "mnemonic": "UMULL2"
+   }
+  ]
+ }
+}

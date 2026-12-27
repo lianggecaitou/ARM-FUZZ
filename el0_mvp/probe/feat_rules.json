@@ -1,0 +1,5196 @@
+{
+ "_schema": 1,
+ "_about": "由 gen_feat_rules.py 生成，请勿手改；重新生成的命令见 el0_mvp/README.md。isa_features 是模板库引用到、决定指令在不在的 FEAT_*；behavior_traits 是不决定指令在不在、但改变已有指令行为的特性，每条带 Arm 依据（ref）；hwcap_bits 是 Linux 的 HWCAP 位与 ID 寄存器条件的对照。cond 统一写成“字段值 >= value”（signed 为真时字段按有符号解释）。",
+ "_sources": {
+  "spec": "2026-09_rel build 868",
+  "linux_commit": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
+  "templates": 118
+ },
+ "_notes": [
+  "没有 ID 规则的 3 个：FEAT_CHK（规范里没有可用的定义式）、FEAT_D128（规范里没有可用的定义式）、FEAT_PAuth（人工指定 HWCAP_PACA）",
+  "只有 ID 规则、HWCAP 里没有对应位的 23 个：FEAT_CFLT、FEAT_CLRBHB、FEAT_CMH、FEAT_CPA、FEAT_HINTE、FEAT_LOR、FEAT_LSC64B、FEAT_LSCP、FEAT_LSUI、FEAT_PAuth_LR、FEAT_PCDPHINT、FEAT_RAS、FEAT_RLCS、FEAT_SME_B16B16、FEAT_SME_F16F16、FEAT_SME_F16F8F16、FEAT_SPE、FEAT_SYSINSTR128、FEAT_SYSREG128、FEAT_TEV、FEAT_THE、FEAT_TRF、FEAT_XS",
+  "定义式带其他特性作前提的 21 个（推导时直接按定义式判定；前提特性不存在时相应字段读出为 0）：FEAT_F16MM、FEAT_F32MM、FEAT_F64MM、FEAT_SME2p1、FEAT_SME2p2、FEAT_SME2p3、FEAT_SVE2、FEAT_SVE2p1、FEAT_SVE2p2、FEAT_SVE2p3、FEAT_SVE_AES、FEAT_SVE_AES2、FEAT_SVE_B16B16、FEAT_SVE_B16MM、FEAT_SVE_BFSCALE、FEAT_SVE_BitPerm、FEAT_SVE_F16F32MM、FEAT_SVE_LRCPC、FEAT_SVE_PMULL128、FEAT_SVE_SHA3、FEAT_SVE_SM4",
+  "未能收进 HWCAP 位表的位（相应特性改由 ID 规则判定）：HWCAP HWCAP2_FPMR 的条件 ID_AA64PFR2_EL1.FMR 在规范包里定位不到字段，未收进 HWCAP 位表"
+ ],
+ "registers": {
+  "ID_AA64DFR0_EL1": {
+   "encoding": "s3_0_c0_c5_0"
+  },
+  "ID_AA64FPFR0_EL1": {
+   "encoding": "s3_0_c0_c4_7"
+  },
+  "ID_AA64ISAR0_EL1": {
+   "encoding": "s3_0_c0_c6_0"
+  },
+  "ID_AA64ISAR1_EL1": {
+   "encoding": "s3_0_c0_c6_1"
+  },
+  "ID_AA64ISAR2_EL1": {
+   "encoding": "s3_0_c0_c6_2"
+  },
+  "ID_AA64ISAR3_EL1": {
+   "encoding": "s3_0_c0_c6_3"
+  },
+  "ID_AA64MMFR0_EL1": {
+   "encoding": "s3_0_c0_c7_0"
+  },
+  "ID_AA64MMFR1_EL1": {
+   "encoding": "s3_0_c0_c7_1"
+  },
+  "ID_AA64MMFR2_EL1": {
+   "encoding": "s3_0_c0_c7_2"
+  },
+  "ID_AA64MMFR3_EL1": {
+   "encoding": "s3_0_c0_c7_3"
+  },
+  "ID_AA64MMFR4_EL1": {
+   "encoding": "s3_0_c0_c7_4"
+  },
+  "ID_AA64PFR0_EL1": {
+   "encoding": "s3_0_c0_c4_0"
+  },
+  "ID_AA64PFR1_EL1": {
+   "encoding": "s3_0_c0_c4_1"
+  },
+  "ID_AA64PFR2_EL1": {
+   "encoding": "s3_0_c0_c4_2"
+  },
+  "ID_AA64SMFR0_EL1": {
+   "encoding": "s3_0_c0_c4_5"
+  },
+  "ID_AA64ZFR0_EL1": {
+   "encoding": "s3_0_c0_c4_4"
+  }
+ },
+ "isa_features": [
+  {
+   "name": "FEAT_AES",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "AES",
+     "shift": 4,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_AES",
+    "HWCAP_PMULL"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.AES) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_AdvSIMD",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "AdvSIMD",
+     "shift": 20,
+     "width": 4,
+     "signed": true,
+     "value": 0
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMD",
+    "HWCAP_ASIMDHP"
+   ],
+   "notes": [
+    "(SInt(ID_AA64PFR0_EL1.AdvSIMD) >= 0)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_BF16",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "BF16",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_BF16",
+    "HWCAP2_EBF16"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.BF16) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_BTI",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "BT",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_BTI"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.BT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CFLT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "CFLT",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.CFLT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CHK",
+   "conds": [],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CLRBHB",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "CLRBHB",
+     "shift": 28,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.CLRBHB) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CMH",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "LSCSHINT",
+     "shift": 40,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.LSCSHINT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CMPBR",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "CSSC",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_CMPBR",
+    "HWCAP2_CSSC"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.CSSC) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CPA",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "CPA",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.CPA) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CRC32",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "CRC32",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_CRC32"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.CRC32) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_CSSC",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "CSSC",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_CMPBR",
+    "HWCAP2_CSSC"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.CSSC) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_D128",
+   "conds": [],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_DGH",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "DGH",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_DGH"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.DGH) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_DotProd",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "DP",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMDDP"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.DP) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F16F32DOT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "FHM",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMDFHM",
+    "HWCAP3_F16F32DOT",
+    "HWCAP3_F16F32MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.FHM) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F16F32MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "FHM",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMDFHM",
+    "HWCAP3_F16F32DOT",
+    "HWCAP3_F16F32MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.FHM) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F16MM",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F16MM2",
+     "shift": 15,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_FP8"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP3_F16MM"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F16MM2 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F32MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "F32MM",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SVEF32MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.F32MM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F64MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "F64MM",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SVEF64MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.F64MM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F8F16MM",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8MM4",
+     "shift": 26,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_F8MM4"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8MM4 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_F8F32MM",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8MM8",
+     "shift": 27,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_F8MM8"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8MM8 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FAMINMAX",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "FAMINMAX",
+     "shift": 4,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_FAMINMAX"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.FAMINMAX) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FCMA",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "FCMA",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FCMA"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.FCMA) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FHM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "FHM",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMDFHM",
+    "HWCAP3_F16F32DOT",
+    "HWCAP3_F16F32MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.FHM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "FP",
+     "shift": 16,
+     "width": 4,
+     "signed": true,
+     "value": 0
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FP",
+    "HWCAP_FPHP"
+   ],
+   "notes": [
+    "(SInt(ID_AA64PFR0_EL1.FP) >= 0)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP16",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "FP",
+     "shift": 16,
+     "width": 4,
+     "signed": true,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "AdvSIMD",
+     "shift": 20,
+     "width": 4,
+     "signed": true,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FP",
+    "HWCAP_ASIMD",
+    "HWCAP_FPHP",
+    "HWCAP_ASIMDHP"
+   ],
+   "notes": [
+    "(SInt(ID_AA64PFR0_EL1.FP) >= 1)",
+    "(SInt(ID_AA64PFR0_EL1.AdvSIMD) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP8",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8CVT",
+     "shift": 31,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_F8CVT"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8CVT == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP8DOT2",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8DP2",
+     "shift": 28,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_F8DP2"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8DP2 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP8DOT4",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8DP4",
+     "shift": 29,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_F8DP4"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8DP4 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FP8FMA",
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "field": "F8FMA",
+     "shift": 30,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_F8FMA"
+   ],
+   "notes": [
+    "(ID_AA64FPFR0_EL1.F8FMA == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FPRCVT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "FPRCVT",
+     "shift": 28,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FPRCVT"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.FPRCVT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FPv2",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "FP",
+     "shift": 16,
+     "width": 4,
+     "signed": true,
+     "value": 2
+    },
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "AdvSIMD",
+     "shift": 20,
+     "width": 4,
+     "signed": true,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FP",
+    "HWCAP_ASIMD",
+    "HWCAP_FPHP",
+    "HWCAP_ASIMDHP"
+   ],
+   "notes": [
+    "(SInt(ID_AA64PFR0_EL1.FP) >= 2)",
+    "(SInt(ID_AA64PFR0_EL1.AdvSIMD) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FRINTTS",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "FRINTTS",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_FRINT"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.FRINTTS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FlagM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "TS",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FLAGM",
+    "HWCAP2_FLAGM2"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.TS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_FlagM2",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "TS",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_FLAGM",
+    "HWCAP2_FLAGM2"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.TS) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_GCS",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "GCS",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_GCS"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.GCS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_HBC",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "BC",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_HBC"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.BC) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_HINTE",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "HINTE",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.HINTE) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_I8MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "I8MM",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_I8MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.I8MM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_JSCVT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "JSCVT",
+     "shift": 12,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_JSCVT"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.JSCVT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LOR",
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR1_EL1",
+     "field": "LO",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64MMFR1_EL1.LO) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LRCPC",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LRCPC",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_LRCPC",
+    "HWCAP_ILRCPC",
+    "HWCAP2_LRCPC3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LRCPC) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LRCPC2",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LRCPC",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_LRCPC",
+    "HWCAP_ILRCPC",
+    "HWCAP2_LRCPC3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LRCPC) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LRCPC3",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LRCPC",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_LRCPC",
+    "HWCAP_ILRCPC",
+    "HWCAP2_LRCPC3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LRCPC) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LS64",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LS64",
+     "shift": 60,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP3_LS64"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LS64) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LS64_ACCDATA",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LS64",
+     "shift": 60,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP3_LS64"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LS64) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LS64_V",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LS64",
+     "shift": 60,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP3_LS64"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LS64) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSC64B",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "LSCP",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.LSCP) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSCP",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "LSCP",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.LSCP) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSE",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "Atomic",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ATOMICS",
+    "HWCAP2_LSE128"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.Atomic) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSE128",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "Atomic",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ATOMICS",
+    "HWCAP2_LSE128"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.Atomic) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSFE",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "LSFE",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP3_LSFE"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.LSFE) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LSUI",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "LSUI",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.LSUI) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_LUT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "LUT",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_LUT",
+    "HWCAP3_SVE_LUT6"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.LUT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_MOPS",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "MOPS",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_MOPS"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.MOPS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_MOPS_GO",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "MOPS",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_MOPS"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.MOPS) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_MTE",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "MTE",
+     "shift": 8,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_MTE",
+    "HWCAP2_MTE3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.MTE) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_MTE2",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "MTE",
+     "shift": 8,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_MTE",
+    "HWCAP2_MTE3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.MTE) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_PAuth",
+   "conds": [],
+   "premise": [],
+   "manual_hwcap": [
+    "HWCAP_PACA",
+    "规范里的定义都是合取形态；HWCAP_PACA = APA >= 1 或 API >= 1"
+   ],
+   "hwcap_related": [],
+   "notes": [],
+   "skipped": [
+    "((FEAT_PAuth && FEAT_PACQARMA5) <=> (UInt(ID_AA64ISAR1_EL1.APA) >= 1))",
+    "((FEAT_PAuth && FEAT_PACIMP) <=> (UInt(ID_AA64ISAR1_EL1.API) >= 1))",
+    "((FEAT_PAuth && FEAT_PACQARMA3) <=> (UInt(ID_AA64ISAR2_EL1.APA3) >= 1))"
+   ]
+  },
+  {
+   "name": "FEAT_PAuth_LR",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "PACM",
+     "shift": 12,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.PACM) > 0)"
+   ],
+   "skipped": [
+    "((FEAT_PAuth_LR && FEAT_PACQARMA5) <=> (UInt(ID_AA64ISAR1_EL1.APA) >= 6))",
+    "((FEAT_PAuth_LR && FEAT_PACIMP) <=> (UInt(ID_AA64ISAR1_EL1.API) >= 6))",
+    "((FEAT_PAuth_LR && FEAT_PACQARMA3) <=> (UInt(ID_AA64ISAR2_EL1.APA3) >= 6))"
+   ]
+  },
+  {
+   "name": "FEAT_PCDPHINT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "PCDPHINT",
+     "shift": 44,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.PCDPHINT) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_RAS",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "RAS",
+     "shift": 28,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64PFR0_EL1.RAS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_RDM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "RDM",
+     "shift": 28,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_ASIMDRDM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.RDM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_RLCS",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "field": "RLCS",
+     "shift": 60,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR3_EL1.RLCS) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_RPRFM",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "RPRFM",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_RPRFM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.RPRFM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_S1POE2",
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR3_EL1",
+     "field": "S1POE",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_POE"
+   ],
+   "notes": [
+    "(UInt(ID_AA64MMFR3_EL1.S1POE) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SB",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "SB",
+     "shift": 36,
+     "width": 4,
+     "signed": true,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SB"
+   ],
+   "notes": [
+    "(SInt(ID_AA64ISAR1_EL1.SB) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SHA1",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SHA1",
+     "shift": 8,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SHA1"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SHA1) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SHA256",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SHA2",
+     "shift": 12,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SHA2",
+    "HWCAP_SHA512"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SHA2) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SHA3",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SHA3",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SHA3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SHA3) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SHA512",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SHA2",
+     "shift": 12,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SHA2",
+    "HWCAP_SHA512"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SHA2) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SM3",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SM3",
+     "shift": 36,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SM3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SM3) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SM4",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "field": "SM4",
+     "shift": 40,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SM4"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR0_EL1.SM4) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "SME",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.SME) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME2",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "SME",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.SME) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME2p1",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SMEver",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [
+    "FEAT_SME"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME2P2",
+    "HWCAP2_SME2",
+    "HWCAP2_SME2P1",
+    "HWCAP3_SME2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64SMFR0_EL1.SMEver) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME2p2",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SMEver",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [
+    "FEAT_SME"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME2P2",
+    "HWCAP2_SME2",
+    "HWCAP2_SME2P1",
+    "HWCAP3_SME2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64SMFR0_EL1.SMEver) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME2p3",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SMEver",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 4
+    }
+   ],
+   "premise": [
+    "FEAT_SME"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME2P2",
+    "HWCAP2_SME2",
+    "HWCAP2_SME2P1",
+    "HWCAP3_SME2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64SMFR0_EL1.SMEver) >= 4)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_B16B16",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "B16B16",
+     "shift": 43,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.B16B16 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_F16F16",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "F16F16",
+     "shift": 42,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.F16F16 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_F16F8F16",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "F16F8F16",
+     "shift": 10,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.F16F8F16 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_F64F64",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "F64F64",
+     "shift": 48,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_F64F64"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.F64F64 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_F8F16",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "F8F16",
+     "shift": 41,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_F8F16"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.F8F16 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_F8F32",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "F8F32",
+     "shift": 40,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_F8F32"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.F8F32 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_I16I64",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "I16I64",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 15
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_I16I64"
+   ],
+   "notes": [
+    "(UInt(ID_AA64SMFR0_EL1.I16I64) == 15)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_LUTv2",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "LUTv2",
+     "shift": 60,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_LUTV2"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.LUTv2 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_MOP4",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SMOP4",
+     "shift": 0,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME_SMOP4"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.SMOP4 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SME_TMOP",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "STMOP",
+     "shift": 16,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME_STMOP"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.STMOP == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SPE",
+   "conds": [
+    {
+     "reg": "ID_AA64DFR0_EL1",
+     "field": "PMSVer",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64DFR0_EL1.PMSVer) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SSVE_FEXPA",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SFEXPA",
+     "shift": 23,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SME_SFEXPA"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.SFEXPA == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SSVE_FP8DOT2",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SF8DP2",
+     "shift": 28,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_SF8DP2"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.SF8DP2 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SSVE_FP8DOT4",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SF8DP4",
+     "shift": 29,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_SF8DP4"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.SF8DP4 == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SSVE_FP8FMA",
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "field": "SF8FMA",
+     "shift": 30,
+     "width": 1,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SME_SF8FMA"
+   ],
+   "notes": [
+    "(ID_AA64SMFR0_EL1.SF8FMA == '1')"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "field": "SVE",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE",
+    "HWCAP_SVE_F16MM",
+    "HWCAP_SVE_ELTPERM",
+    "HWCAP_SVE_AES2",
+    "HWCAP_SVE_BFSCALE",
+    "HWCAP_SVE2P2",
+    "HWCAP2_SVE2",
+    "HWCAP2_SVEAES",
+    "HWCAP2_SVEPMULL",
+    "HWCAP2_SVEBITPERM",
+    "HWCAP2_SVESHA3",
+    "HWCAP2_SVESM4",
+    "HWCAP2_SVEI8MM",
+    "HWCAP2_SVEF32MM",
+    "HWCAP2_SVEF64MM",
+    "HWCAP2_SVEBF16",
+    "HWCAP2_SVE_EBF16",
+    "HWCAP2_SVE2P1",
+    "HWCAP2_SVE_B16B16",
+    "HWCAP3_SVE_B16MM",
+    "HWCAP3_SVE2P3",
+    "HWCAP3_SVE_LUT6"
+   ],
+   "notes": [
+    "(UInt(ID_AA64PFR0_EL1.SVE) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE2",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SVEver",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE2P2",
+    "HWCAP2_SVE2",
+    "HWCAP2_SVE2P1",
+    "HWCAP3_SVE2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SVEver) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE2p1",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SVEver",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE2P2",
+    "HWCAP2_SVE2",
+    "HWCAP2_SVE2P1",
+    "HWCAP3_SVE2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SVEver) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE2p2",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SVEver",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE2P2",
+    "HWCAP2_SVE2",
+    "HWCAP2_SVE2P1",
+    "HWCAP3_SVE2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SVEver) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE2p3",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SVEver",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 4
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE2P2",
+    "HWCAP2_SVE2",
+    "HWCAP2_SVE2P1",
+    "HWCAP3_SVE2P3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SVEver) >= 4)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_AES",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "AES",
+     "shift": 4,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_AES2",
+    "HWCAP2_SVEAES",
+    "HWCAP2_SVEPMULL"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.AES) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_AES2",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "AES",
+     "shift": 4,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_AES2",
+    "HWCAP2_SVEAES",
+    "HWCAP2_SVEPMULL"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.AES) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_B16B16",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "B16B16",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_BFSCALE",
+    "HWCAP2_SVE_B16B16",
+    "HWCAP3_SVE_B16MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.B16B16) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_B16MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "B16B16",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 3
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_BFSCALE",
+    "HWCAP2_SVE_B16B16",
+    "HWCAP3_SVE_B16MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.B16B16) >= 3)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_BFSCALE",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "B16B16",
+     "shift": 24,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_BFSCALE",
+    "HWCAP2_SVE_B16B16",
+    "HWCAP3_SVE_B16MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.B16B16) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_BitPerm",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "BitPerm",
+     "shift": 16,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SVEBITPERM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.BitPerm) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_F16F32MM",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "F16MM",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_F16MM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.F16MM) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_LRCPC",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "LRCPC",
+     "shift": 20,
+     "width": 4,
+     "signed": false,
+     "value": 4
+    }
+   ],
+   "premise": [
+    "FEAT_SVE2p3"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_LRCPC",
+    "HWCAP_ILRCPC",
+    "HWCAP2_LRCPC3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.LRCPC) >= 4)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_PERM256",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "EltPerm",
+     "shift": 12,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_ELTPERM"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.EltPerm) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_PMULL128",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "AES",
+     "shift": 4,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_SVE_AES2",
+    "HWCAP2_SVEAES",
+    "HWCAP2_SVEPMULL"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.AES) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_SHA3",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SHA3",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SVESHA3"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SHA3) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SVE_SM4",
+   "conds": [
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "field": "SM4",
+     "shift": 40,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [
+    "FEAT_SME",
+    "FEAT_SVE"
+   ],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_SVESM4"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ZFR0_EL1.SM4) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SYSINSTR128",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "SYSINSTR_128",
+     "shift": 36,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.SYSINSTR_128) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_SYSREG128",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "SYSREG_128",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.SYSREG_128) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_TEV",
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR4_EL1",
+     "field": "TEV",
+     "shift": 52,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64MMFR4_EL1.TEV) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_THE",
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "field": "THE",
+     "shift": 48,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64PFR1_EL1.THE) >= 1)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_TRF",
+   "conds": [
+    {
+     "reg": "ID_AA64DFR0_EL1",
+     "field": "TraceFilt",
+     "shift": 40,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64DFR0_EL1.TraceFilt) >= 1)"
+   ],
+   "skipped": [
+    "((FEAT_TRF && FEAT_TRC_EXT) <=> (UInt(EDDFR.TraceFilt) >= 1))"
+   ]
+  },
+  {
+   "name": "FEAT_WFxT",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "field": "WFxT",
+     "shift": 0,
+     "width": 4,
+     "signed": false,
+     "value": 2
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP2_WFXT"
+   ],
+   "notes": [
+    "(UInt(ID_AA64ISAR2_EL1.WFxT) >= 2)"
+   ],
+   "skipped": []
+  },
+  {
+   "name": "FEAT_XS",
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "field": "XS",
+     "shift": 56,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [],
+   "notes": [
+    "(UInt(ID_AA64ISAR1_EL1.XS) >= 1)"
+   ],
+   "skipped": []
+  }
+ ],
+ "behavior_traits": [
+  {
+   "name": "FEAT_LSE2",
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR2_EL1",
+     "field": "AT",
+     "shift": 32,
+     "width": 4,
+     "signed": false,
+     "value": 1
+    }
+   ],
+   "premise": [],
+   "manual_hwcap": null,
+   "hwcap_related": [
+    "HWCAP_USCAT"
+   ],
+   "notes": [
+    "(UInt(ID_AA64MMFR2_EL1.AT) >= 1)"
+   ],
+   "skipped": [],
+   "affects": "独占、原子、acquire-release 访存的对齐检查：落在这个特性规定的单副本原子粒度内时不报对齐故障",
+   "ref": "ISA_A64_xml_A_profile-2026-09 的 shared_pseudocode.xml：AArch64.UnalignedAccessFaults() 里 accdesc.exclusive || accdesc.atomicop 时返回 !IsFeatureImplemented(FEAT_LSE2) || !AllInSCAGranule(address, size)；AArch64.Mem[] 里整次访问落在同一粒度内时按一次 MemSingle{size} 完成，不拆成多次"
+  }
+ ],
+ "hwcap_bits": [
+  {
+   "name": "HWCAP_FP",
+   "word": 0,
+   "bit": 0,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ASIMD",
+   "word": 0,
+   "bit": 1,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_AES",
+   "word": 0,
+   "bit": 3,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_PMULL",
+   "word": 0,
+   "bit": 4,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SHA1",
+   "word": 0,
+   "bit": 5,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 8,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SHA2",
+   "word": 0,
+   "bit": 6,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 12,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_CRC32",
+   "word": 0,
+   "bit": 7,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ATOMICS",
+   "word": 0,
+   "bit": 8,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_FPHP",
+   "word": 0,
+   "bit": 9,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ASIMDHP",
+   "word": 0,
+   "bit": 10,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ASIMDRDM",
+   "word": 0,
+   "bit": 12,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 28,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_JSCVT",
+   "word": 0,
+   "bit": 13,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 12,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_FCMA",
+   "word": 0,
+   "bit": 14,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_LRCPC",
+   "word": 0,
+   "bit": 15,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_DCPOP",
+   "word": 0,
+   "bit": 16,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SHA3",
+   "word": 0,
+   "bit": 17,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SM3",
+   "word": 0,
+   "bit": 18,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 36,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SM4",
+   "word": 0,
+   "bit": 19,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 40,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ASIMDDP",
+   "word": 0,
+   "bit": 20,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SHA512",
+   "word": 0,
+   "bit": 21,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 12,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE",
+   "word": 0,
+   "bit": 22,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ASIMDFHM",
+   "word": 0,
+   "bit": 23,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_DIT",
+   "word": 0,
+   "bit": 24,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_USCAT",
+   "word": 0,
+   "bit": 25,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR2_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_ILRCPC",
+   "word": 0,
+   "bit": 26,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_FLAGM",
+   "word": 0,
+   "bit": 27,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SSBS",
+   "word": 0,
+   "bit": 28,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SB",
+   "word": 0,
+   "bit": 29,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 36,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_PACA",
+   "word": 0,
+   "bit": 30,
+   "is_or": true,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 8,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_PACG",
+   "word": 0,
+   "bit": 31,
+   "is_or": true,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 24,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 28,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_GCS",
+   "word": 0,
+   "bit": 32,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_CMPBR",
+   "word": 0,
+   "bit": 33,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_FPRCVT",
+   "word": 0,
+   "bit": 34,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "shift": 28,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_F8MM8",
+   "word": 0,
+   "bit": 35,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 27,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_F8MM4",
+   "word": 0,
+   "bit": 36,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 26,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE_F16MM",
+   "word": 0,
+   "bit": 37,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE_ELTPERM",
+   "word": 0,
+   "bit": 38,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 12,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE_AES2",
+   "word": 0,
+   "bit": 39,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE_BFSCALE",
+   "word": 0,
+   "bit": 40,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 24,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SVE2P2",
+   "word": 0,
+   "bit": 41,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME2P2",
+   "word": 0,
+   "bit": 42,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME_SBITPERM",
+   "word": 0,
+   "bit": 43,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 25,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME_AES",
+   "word": 0,
+   "bit": 44,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 24,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME_SFEXPA",
+   "word": 0,
+   "bit": 45,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 23,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME_STMOP",
+   "word": 0,
+   "bit": 46,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 16,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP_SME_SMOP4",
+   "word": 0,
+   "bit": 47,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 0,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_DCPODP",
+   "word": 2,
+   "bit": 0,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVE2",
+   "word": 2,
+   "bit": 1,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEAES",
+   "word": 2,
+   "bit": 2,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEPMULL",
+   "word": 2,
+   "bit": 3,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEBITPERM",
+   "word": 2,
+   "bit": 4,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVESHA3",
+   "word": 2,
+   "bit": 5,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVESM4",
+   "word": 2,
+   "bit": 6,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 40,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_FLAGM2",
+   "word": 2,
+   "bit": 7,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_FRINT",
+   "word": 2,
+   "bit": 8,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEI8MM",
+   "word": 2,
+   "bit": 9,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEF32MM",
+   "word": 2,
+   "bit": 10,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEF64MM",
+   "word": 2,
+   "bit": 11,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVEBF16",
+   "word": 2,
+   "bit": 12,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_I8MM",
+   "word": 2,
+   "bit": 13,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_BF16",
+   "word": 2,
+   "bit": 14,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_DGH",
+   "word": 2,
+   "bit": 15,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_RNG",
+   "word": 2,
+   "bit": 16,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 60,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_BTI",
+   "word": 2,
+   "bit": 17,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_MTE",
+   "word": 2,
+   "bit": 18,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 8,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_ECV",
+   "word": 2,
+   "bit": 19,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR0_EL1",
+     "shift": 60,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_AFP",
+   "word": 2,
+   "bit": 20,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR1_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_RPRES",
+   "word": 2,
+   "bit": 21,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_MTE3",
+   "word": 2,
+   "bit": 22,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 8,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME",
+   "word": 2,
+   "bit": 23,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR1_EL1",
+     "shift": 24,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_I16I64",
+   "word": 2,
+   "bit": 24,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 15
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_F64F64",
+   "word": 2,
+   "bit": 25,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 48,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_I8I32",
+   "word": 2,
+   "bit": 26,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 36,
+     "width": 4,
+     "value": 15
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_F16F32",
+   "word": 2,
+   "bit": 27,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 35,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_B16F32",
+   "word": 2,
+   "bit": 28,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 34,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_F32F32",
+   "word": 2,
+   "bit": 29,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 32,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_FA64",
+   "word": 2,
+   "bit": 30,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 63,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_WFXT",
+   "word": 2,
+   "bit": 31,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_EBF16",
+   "word": 2,
+   "bit": 32,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 44,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVE_EBF16",
+   "word": 2,
+   "bit": 33,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_CSSC",
+   "word": 2,
+   "bit": 34,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 52,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_RPRFM",
+   "word": 2,
+   "bit": 35,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVE2P1",
+   "word": 2,
+   "bit": 36,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME2",
+   "word": 2,
+   "bit": 37,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME2P1",
+   "word": 2,
+   "bit": 38,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_MOPS",
+   "word": 2,
+   "bit": 43,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_HBC",
+   "word": 2,
+   "bit": 44,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SVE_B16B16",
+   "word": 2,
+   "bit": 45,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 24,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_LRCPC3",
+   "word": 2,
+   "bit": 46,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_LSE128",
+   "word": 2,
+   "bit": 47,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 20,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_LUT",
+   "word": 2,
+   "bit": 49,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_FAMINMAX",
+   "word": 2,
+   "bit": 50,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8CVT",
+   "word": 2,
+   "bit": 51,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 31,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8FMA",
+   "word": 2,
+   "bit": 52,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 30,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8DP4",
+   "word": 2,
+   "bit": 53,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 29,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8DP2",
+   "word": 2,
+   "bit": 54,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 28,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8E4M3",
+   "word": 2,
+   "bit": 55,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 1,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_F8E5M2",
+   "word": 2,
+   "bit": 56,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 0,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_LUTV2",
+   "word": 2,
+   "bit": 57,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 60,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_F8F16",
+   "word": 2,
+   "bit": 58,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 41,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_F8F32",
+   "word": 2,
+   "bit": 59,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 40,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_SF8FMA",
+   "word": 2,
+   "bit": 60,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 30,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_SF8DP4",
+   "word": 2,
+   "bit": 61,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 29,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_SF8DP4",
+   "word": 2,
+   "bit": 61,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 29,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_SME_SF8DP2",
+   "word": 2,
+   "bit": 62,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 28,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP2_POE",
+   "word": 2,
+   "bit": 63,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64MMFR3_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_MTE_FAR",
+   "word": 3,
+   "bit": 0,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR2_EL1",
+     "shift": 8,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_MTE_STORE_ONLY",
+   "word": 3,
+   "bit": 1,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR2_EL1",
+     "shift": 4,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_LSFE",
+   "word": 3,
+   "bit": 2,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR3_EL1",
+     "shift": 16,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_LS64",
+   "word": 3,
+   "bit": 3,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR1_EL1",
+     "shift": 60,
+     "width": 4,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_SVE_B16MM",
+   "word": 3,
+   "bit": 4,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 24,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_SVE2P3",
+   "word": 3,
+   "bit": 5,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ZFR0_EL1",
+     "shift": 0,
+     "width": 4,
+     "value": 4
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_SME_LUT6",
+   "word": 3,
+   "bit": 6,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 61,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_SME2P3",
+   "word": 3,
+   "bit": 7,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64SMFR0_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 4
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_F16MM",
+   "word": 3,
+   "bit": 8,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64FPFR0_EL1",
+     "shift": 15,
+     "width": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_F16F32DOT",
+   "word": 3,
+   "bit": 9,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_F16F32MM",
+   "word": 3,
+   "bit": 10,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64ISAR0_EL1",
+     "shift": 48,
+     "width": 4,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "name": "HWCAP3_SVE_LUT6",
+   "word": 3,
+   "bit": 11,
+   "is_or": false,
+   "conds": [
+    {
+     "reg": "ID_AA64PFR0_EL1",
+     "shift": 32,
+     "width": 4,
+     "value": 1
+    },
+    {
+     "reg": "ID_AA64ISAR2_EL1",
+     "shift": 56,
+     "width": 4,
+     "value": 2
+    }
+   ]
+  }
+ ],
+ "hwcap_all": [
+  {
+   "name": "HWCAP_FP",
+   "word": 0,
+   "bit": 0
+  },
+  {
+   "name": "HWCAP_ASIMD",
+   "word": 0,
+   "bit": 1
+  },
+  {
+   "name": "HWCAP_EVTSTRM",
+   "word": 0,
+   "bit": 2
+  },
+  {
+   "name": "HWCAP_AES",
+   "word": 0,
+   "bit": 3
+  },
+  {
+   "name": "HWCAP_PMULL",
+   "word": 0,
+   "bit": 4
+  },
+  {
+   "name": "HWCAP_SHA1",
+   "word": 0,
+   "bit": 5
+  },
+  {
+   "name": "HWCAP_SHA2",
+   "word": 0,
+   "bit": 6
+  },
+  {
+   "name": "HWCAP_CRC32",
+   "word": 0,
+   "bit": 7
+  },
+  {
+   "name": "HWCAP_ATOMICS",
+   "word": 0,
+   "bit": 8
+  },
+  {
+   "name": "HWCAP_FPHP",
+   "word": 0,
+   "bit": 9
+  },
+  {
+   "name": "HWCAP_ASIMDHP",
+   "word": 0,
+   "bit": 10
+  },
+  {
+   "name": "HWCAP_CPUID",
+   "word": 0,
+   "bit": 11
+  },
+  {
+   "name": "HWCAP_ASIMDRDM",
+   "word": 0,
+   "bit": 12
+  },
+  {
+   "name": "HWCAP_JSCVT",
+   "word": 0,
+   "bit": 13
+  },
+  {
+   "name": "HWCAP_FCMA",
+   "word": 0,
+   "bit": 14
+  },
+  {
+   "name": "HWCAP_LRCPC",
+   "word": 0,
+   "bit": 15
+  },
+  {
+   "name": "HWCAP_DCPOP",
+   "word": 0,
+   "bit": 16
+  },
+  {
+   "name": "HWCAP_SHA3",
+   "word": 0,
+   "bit": 17
+  },
+  {
+   "name": "HWCAP_SM3",
+   "word": 0,
+   "bit": 18
+  },
+  {
+   "name": "HWCAP_SM4",
+   "word": 0,
+   "bit": 19
+  },
+  {
+   "name": "HWCAP_ASIMDDP",
+   "word": 0,
+   "bit": 20
+  },
+  {
+   "name": "HWCAP_SHA512",
+   "word": 0,
+   "bit": 21
+  },
+  {
+   "name": "HWCAP_SVE",
+   "word": 0,
+   "bit": 22
+  },
+  {
+   "name": "HWCAP_ASIMDFHM",
+   "word": 0,
+   "bit": 23
+  },
+  {
+   "name": "HWCAP_DIT",
+   "word": 0,
+   "bit": 24
+  },
+  {
+   "name": "HWCAP_USCAT",
+   "word": 0,
+   "bit": 25
+  },
+  {
+   "name": "HWCAP_ILRCPC",
+   "word": 0,
+   "bit": 26
+  },
+  {
+   "name": "HWCAP_FLAGM",
+   "word": 0,
+   "bit": 27
+  },
+  {
+   "name": "HWCAP_SSBS",
+   "word": 0,
+   "bit": 28
+  },
+  {
+   "name": "HWCAP_SB",
+   "word": 0,
+   "bit": 29
+  },
+  {
+   "name": "HWCAP_PACA",
+   "word": 0,
+   "bit": 30
+  },
+  {
+   "name": "HWCAP_PACG",
+   "word": 0,
+   "bit": 31
+  },
+  {
+   "name": "HWCAP_GCS",
+   "word": 0,
+   "bit": 32
+  },
+  {
+   "name": "HWCAP_CMPBR",
+   "word": 0,
+   "bit": 33
+  },
+  {
+   "name": "HWCAP_FPRCVT",
+   "word": 0,
+   "bit": 34
+  },
+  {
+   "name": "HWCAP_F8MM8",
+   "word": 0,
+   "bit": 35
+  },
+  {
+   "name": "HWCAP_F8MM4",
+   "word": 0,
+   "bit": 36
+  },
+  {
+   "name": "HWCAP_SVE_F16MM",
+   "word": 0,
+   "bit": 37
+  },
+  {
+   "name": "HWCAP_SVE_ELTPERM",
+   "word": 0,
+   "bit": 38
+  },
+  {
+   "name": "HWCAP_SVE_AES2",
+   "word": 0,
+   "bit": 39
+  },
+  {
+   "name": "HWCAP_SVE_BFSCALE",
+   "word": 0,
+   "bit": 40
+  },
+  {
+   "name": "HWCAP_SVE2P2",
+   "word": 0,
+   "bit": 41
+  },
+  {
+   "name": "HWCAP_SME2P2",
+   "word": 0,
+   "bit": 42
+  },
+  {
+   "name": "HWCAP_SME_SBITPERM",
+   "word": 0,
+   "bit": 43
+  },
+  {
+   "name": "HWCAP_SME_AES",
+   "word": 0,
+   "bit": 44
+  },
+  {
+   "name": "HWCAP_SME_SFEXPA",
+   "word": 0,
+   "bit": 45
+  },
+  {
+   "name": "HWCAP_SME_STMOP",
+   "word": 0,
+   "bit": 46
+  },
+  {
+   "name": "HWCAP_SME_SMOP4",
+   "word": 0,
+   "bit": 47
+  },
+  {
+   "name": "HWCAP2_DCPODP",
+   "word": 2,
+   "bit": 0
+  },
+  {
+   "name": "HWCAP2_SVE2",
+   "word": 2,
+   "bit": 1
+  },
+  {
+   "name": "HWCAP2_SVEAES",
+   "word": 2,
+   "bit": 2
+  },
+  {
+   "name": "HWCAP2_SVEPMULL",
+   "word": 2,
+   "bit": 3
+  },
+  {
+   "name": "HWCAP2_SVEBITPERM",
+   "word": 2,
+   "bit": 4
+  },
+  {
+   "name": "HWCAP2_SVESHA3",
+   "word": 2,
+   "bit": 5
+  },
+  {
+   "name": "HWCAP2_SVESM4",
+   "word": 2,
+   "bit": 6
+  },
+  {
+   "name": "HWCAP2_FLAGM2",
+   "word": 2,
+   "bit": 7
+  },
+  {
+   "name": "HWCAP2_FRINT",
+   "word": 2,
+   "bit": 8
+  },
+  {
+   "name": "HWCAP2_SVEI8MM",
+   "word": 2,
+   "bit": 9
+  },
+  {
+   "name": "HWCAP2_SVEF32MM",
+   "word": 2,
+   "bit": 10
+  },
+  {
+   "name": "HWCAP2_SVEF64MM",
+   "word": 2,
+   "bit": 11
+  },
+  {
+   "name": "HWCAP2_SVEBF16",
+   "word": 2,
+   "bit": 12
+  },
+  {
+   "name": "HWCAP2_I8MM",
+   "word": 2,
+   "bit": 13
+  },
+  {
+   "name": "HWCAP2_BF16",
+   "word": 2,
+   "bit": 14
+  },
+  {
+   "name": "HWCAP2_DGH",
+   "word": 2,
+   "bit": 15
+  },
+  {
+   "name": "HWCAP2_RNG",
+   "word": 2,
+   "bit": 16
+  },
+  {
+   "name": "HWCAP2_BTI",
+   "word": 2,
+   "bit": 17
+  },
+  {
+   "name": "HWCAP2_MTE",
+   "word": 2,
+   "bit": 18
+  },
+  {
+   "name": "HWCAP2_ECV",
+   "word": 2,
+   "bit": 19
+  },
+  {
+   "name": "HWCAP2_AFP",
+   "word": 2,
+   "bit": 20
+  },
+  {
+   "name": "HWCAP2_RPRES",
+   "word": 2,
+   "bit": 21
+  },
+  {
+   "name": "HWCAP2_MTE3",
+   "word": 2,
+   "bit": 22
+  },
+  {
+   "name": "HWCAP2_SME",
+   "word": 2,
+   "bit": 23
+  },
+  {
+   "name": "HWCAP2_SME_I16I64",
+   "word": 2,
+   "bit": 24
+  },
+  {
+   "name": "HWCAP2_SME_F64F64",
+   "word": 2,
+   "bit": 25
+  },
+  {
+   "name": "HWCAP2_SME_I8I32",
+   "word": 2,
+   "bit": 26
+  },
+  {
+   "name": "HWCAP2_SME_F16F32",
+   "word": 2,
+   "bit": 27
+  },
+  {
+   "name": "HWCAP2_SME_B16F32",
+   "word": 2,
+   "bit": 28
+  },
+  {
+   "name": "HWCAP2_SME_F32F32",
+   "word": 2,
+   "bit": 29
+  },
+  {
+   "name": "HWCAP2_SME_FA64",
+   "word": 2,
+   "bit": 30
+  },
+  {
+   "name": "HWCAP2_WFXT",
+   "word": 2,
+   "bit": 31
+  },
+  {
+   "name": "HWCAP2_EBF16",
+   "word": 2,
+   "bit": 32
+  },
+  {
+   "name": "HWCAP2_SVE_EBF16",
+   "word": 2,
+   "bit": 33
+  },
+  {
+   "name": "HWCAP2_CSSC",
+   "word": 2,
+   "bit": 34
+  },
+  {
+   "name": "HWCAP2_RPRFM",
+   "word": 2,
+   "bit": 35
+  },
+  {
+   "name": "HWCAP2_SVE2P1",
+   "word": 2,
+   "bit": 36
+  },
+  {
+   "name": "HWCAP2_SME2",
+   "word": 2,
+   "bit": 37
+  },
+  {
+   "name": "HWCAP2_SME2P1",
+   "word": 2,
+   "bit": 38
+  },
+  {
+   "name": "HWCAP2_SME_I16I32",
+   "word": 2,
+   "bit": 39
+  },
+  {
+   "name": "HWCAP2_SME_BI32I32",
+   "word": 2,
+   "bit": 40
+  },
+  {
+   "name": "HWCAP2_SME_B16B16",
+   "word": 2,
+   "bit": 41
+  },
+  {
+   "name": "HWCAP2_SME_F16F16",
+   "word": 2,
+   "bit": 42
+  },
+  {
+   "name": "HWCAP2_MOPS",
+   "word": 2,
+   "bit": 43
+  },
+  {
+   "name": "HWCAP2_HBC",
+   "word": 2,
+   "bit": 44
+  },
+  {
+   "name": "HWCAP2_SVE_B16B16",
+   "word": 2,
+   "bit": 45
+  },
+  {
+   "name": "HWCAP2_LRCPC3",
+   "word": 2,
+   "bit": 46
+  },
+  {
+   "name": "HWCAP2_LSE128",
+   "word": 2,
+   "bit": 47
+  },
+  {
+   "name": "HWCAP2_FPMR",
+   "word": 2,
+   "bit": 48
+  },
+  {
+   "name": "HWCAP2_LUT",
+   "word": 2,
+   "bit": 49
+  },
+  {
+   "name": "HWCAP2_FAMINMAX",
+   "word": 2,
+   "bit": 50
+  },
+  {
+   "name": "HWCAP2_F8CVT",
+   "word": 2,
+   "bit": 51
+  },
+  {
+   "name": "HWCAP2_F8FMA",
+   "word": 2,
+   "bit": 52
+  },
+  {
+   "name": "HWCAP2_F8DP4",
+   "word": 2,
+   "bit": 53
+  },
+  {
+   "name": "HWCAP2_F8DP2",
+   "word": 2,
+   "bit": 54
+  },
+  {
+   "name": "HWCAP2_F8E4M3",
+   "word": 2,
+   "bit": 55
+  },
+  {
+   "name": "HWCAP2_F8E5M2",
+   "word": 2,
+   "bit": 56
+  },
+  {
+   "name": "HWCAP2_SME_LUTV2",
+   "word": 2,
+   "bit": 57
+  },
+  {
+   "name": "HWCAP2_SME_F8F16",
+   "word": 2,
+   "bit": 58
+  },
+  {
+   "name": "HWCAP2_SME_F8F32",
+   "word": 2,
+   "bit": 59
+  },
+  {
+   "name": "HWCAP2_SME_SF8FMA",
+   "word": 2,
+   "bit": 60
+  },
+  {
+   "name": "HWCAP2_SME_SF8DP4",
+   "word": 2,
+   "bit": 61
+  },
+  {
+   "name": "HWCAP2_SME_SF8DP2",
+   "word": 2,
+   "bit": 62
+  },
+  {
+   "name": "HWCAP2_POE",
+   "word": 2,
+   "bit": 63
+  },
+  {
+   "name": "HWCAP3_MTE_FAR",
+   "word": 3,
+   "bit": 0
+  },
+  {
+   "name": "HWCAP3_MTE_STORE_ONLY",
+   "word": 3,
+   "bit": 1
+  },
+  {
+   "name": "HWCAP3_LSFE",
+   "word": 3,
+   "bit": 2
+  },
+  {
+   "name": "HWCAP3_LS64",
+   "word": 3,
+   "bit": 3
+  },
+  {
+   "name": "HWCAP3_SVE_B16MM",
+   "word": 3,
+   "bit": 4
+  },
+  {
+   "name": "HWCAP3_SVE2P3",
+   "word": 3,
+   "bit": 5
+  },
+  {
+   "name": "HWCAP3_SME_LUT6",
+   "word": 3,
+   "bit": 6
+  },
+  {
+   "name": "HWCAP3_SME2P3",
+   "word": 3,
+   "bit": 7
+  },
+  {
+   "name": "HWCAP3_F16MM",
+   "word": 3,
+   "bit": 8
+  },
+  {
+   "name": "HWCAP3_F16F32DOT",
+   "word": 3,
+   "bit": 9
+  },
+  {
+   "name": "HWCAP3_F16F32MM",
+   "word": 3,
+   "bit": 10
+  },
+  {
+   "name": "HWCAP3_SVE_LUT6",
+   "word": 3,
+   "bit": 11
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "cases_dir": "cross_campaigns/s2_boundary/b_d1f70ac4",
+ "cases": 876,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9078",
+  "kunpeng920"
+ ],
+ "bucket": "b_d1f70ac4",
+ "cases_fnv1a64": "0x6AB4B421C5B046B4",
+ "cases_sha256_16": "5b708160680c4d6f",
+ "result_sha256_16": {
+  "cortex-a520-9247": "a8b4fb941dec3d2e",
+  "cortex-a720-9247": "a8b4fb941dec3d2e",
+  "firefly-9078": "a8b4fb941dec3d2e",
+  "kunpeng920": "a8b4fb941dec3d2e"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9078": "5.15.0-186-generic",
+  "kunpeng920": "5.15.0-191-generic"
+ },
+ "compared": 876,
+ "agree": 876,
+ "diverge": 0,
+ "explained": 0,
+ "unexplained": 0,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 0,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 876
+  },
+  "cortex-a720-9247": {
+   "ok": 876
+  },
+  "firefly-9078": {
+   "ok": 876
+  },
+  "kunpeng920": {
+   "ok": 876
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross/whitelist.jsonl",
+   "entries": 5
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

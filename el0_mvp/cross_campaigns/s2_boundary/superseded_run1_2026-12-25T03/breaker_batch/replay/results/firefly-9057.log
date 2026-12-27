@@ -1,0 +1,28 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-6,9-127
+已执行 24 / 24
+共执行 24 条用例：SIGTRAP 24
+结果文件 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r1.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 24 条记录
+内存记录 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 24 / 24
+共执行 24 条用例：SIGTRAP 24
+结果文件 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r2.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 24 条记录
+内存记录 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 24 / 24
+共执行 24 条用例：SIGTRAP 24
+结果文件 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r3.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 24 条记录
+内存记录 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 24 / 24
+共执行 24 条用例：SIGTRAP 24
+结果文件 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r4.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 24 条记录
+内存记录 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 24 / 24
+共执行 24 条用例：SIGTRAP 24
+结果文件 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r5.bin：文件头（机器 firefly-9057，内核 5.4.0-216-generic）+ 24 条记录
+内存记录 cross_campaigns/s2_boundary/diffs/2b-p1-b_c3deb2a3-01/firefly-9057/results/.part/firefly-9057.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 75291919

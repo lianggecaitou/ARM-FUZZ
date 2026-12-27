@@ -1,0 +1,7 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 执行器进程允许运行的 CPU 是 0,5-63（进程号 336948）
+已执行 256 / 1417已执行 512 / 1417已执行 768 / 1417已执行 1024 / 1417已执行 1280 / 1417已执行 1417 / 1417
+共执行 1417 条用例：SIGILL 3，SIGTRAP 1414
+结果文件 cross_campaigns/all7_smoke/b_8a9d31e3/results/.part/kunpeng920.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 1417 条记录
+内存记录 cross_campaigns/all7_smoke/b_8a9d31e3/results/.part/kunpeng920_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
