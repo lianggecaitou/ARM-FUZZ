@@ -167,6 +167,10 @@ def render(j, ir, tc, all_regs):
     if m["kind"] == "pool":
         L.append("模板      %s（样本 %s；所需特性：%s）"
                  % (m["uid"], m.get("sample"), "、".join(m.get("required_features") or []) or "无"))
+    elif m["kind"] == "chain":
+        L.append("来源      gen/gen_chain.py 生成的多指令依赖链：%s；模板 %s；所需特性：%s"
+                 % ("、".join("%s = %s" % (k, m[k]) for k in ("mode", "seq_id", "env_profile", "env_idx") if k in m) or "多指令序列",
+                    m.get("uid"), "、".join(m.get("required_features") or []) or "无"))
     elif m["kind"] == "fault":
         L.append("来源      gen/fault_cases.py 构造的故障用例：%s" % m.get("what", ""))
     else:
@@ -182,9 +186,12 @@ def render(j, ir, tc, all_regs):
           % (a, ldr_literal(16, (CODE_LIT_X16_OFFSET - 0x0) // 4)),
           "    %08X  %08X  ldr x30, 字面量池    序言：同上，取回 x30"
           % (a + 4, ldr_literal(30, (CODE_LIT_X30_OFFSET - 0x4) // 4))]
+    # 多指令序列：每一步的反汇编文本跟着编码一起列（元数据的 steps 里按步记着）
+    texts = [asm] if n == 1 else [str(s.get("asm") or "") for s in (m.get("steps") or [])]
     for k in range(n):
-        L.append("    %08X  %08X  %s← 被测指令" % (a + CODE_TEST_OFFSET + 4 * k, c["code"][k],
-                                                (asm + "  ") if n == 1 else ""))
+        text = texts[k] if k < len(texts) else ""
+        L.append("    %08X  %08X  %s%s" % (a + CODE_TEST_OFFSET + 4 * k, c["code"][k], (text + "  ") if text else "",
+                                          "← 被测指令" if n == 1 else ("← 第 %d 步%s" % (k + 1, "（锚点）" if (m.get("anchor_indices") or []) and k in m["anchor_indices"] else ""))))
     assert c["code"][n] == BRK0, "code[insn_count] 应当是 BRK #0"
     L.append("    %08X  %08X  brk #0   ← 收尾指令：测试指令执行完就撞上它，产生 SIGTRAP"
              % (a + CODE_TEST_OFFSET + 4 * n, BRK0))
@@ -240,7 +247,11 @@ def render(j, ir, tc, all_regs):
         if ad["writeback"]:
             L.append("          执行后还会把新地址回写到基址寄存器（%s）" % ad["writeback"].lstrip(", "))
     else:
-        L.append("    沙箱内存由 mem_seed %s 展开成 64KB；这条指令不访存" % ir.hx(c["mem_seed"]))
+        if m["kind"] == "chain":
+            L.append("    沙箱内存由 mem_seed %s 展开成 64KB；多指令序列，各步的访存地址见 cases_meta.jsonl 里这一条的 steps（基址 %s）"
+                     % (ir.hx(c["mem_seed"]), "、".join(base) or "没有"))
+        else:
+            L.append("    沙箱内存由 mem_seed %s 展开成 64KB；这条指令不访存" % ir.hx(c["mem_seed"]))
     if r is None:
         return L
 
@@ -284,8 +295,8 @@ def render(j, ir, tc, all_regs):
             L.append("      注意：改动块超过上限，内存记录里只有前面的一部分")
     elif mem is not None:
         L.append("    内存      执行后的沙箱与初始镜像逐字节相同（内存记录文件里这条只有一个空记录头）")
-    # 读进来的值与初始内存核对（只对“基址 + 立即数”寻址、不回写的 load）
-    off = off_in(image, start, lo) if image is not None else None
+    # 读进来的值与初始内存核对（只对“基址 + 立即数”寻址、不回写的 load；多指令序列没有单一的访存起点，start 为 None）
+    off = off_in(image, start, lo) if image is not None and start is not None else None
     if ir.outcome(j) == "ok" and off is not None and ir.simple_addr(j) and ir.is_ldst(j, "ld"):
         if len(xch) == 1 and not vch:
             L.append("    核对      读进 x%d 的值%s" % (xch[0], ir.load_check(image, off, r["out_x"][xch[0]])))

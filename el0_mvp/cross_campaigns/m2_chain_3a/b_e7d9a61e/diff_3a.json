@@ -1,0 +1,74 @@
+{
+ "cases_dir": "cross_campaigns/m2_chain_3a/b_e7d9a61e",
+ "cases": 800,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9057",
+  "firefly-9067",
+  "qemu-aarch64",
+  "zgc-9079"
+ ],
+ "bucket": "b_e7d9a61e",
+ "cases_fnv1a64": "0xF9CAE19758C067C4",
+ "cases_sha256_16": "ac6df77fef962e69",
+ "result_sha256_16": {
+  "cortex-a520-9247": "3c8954f628dfb743",
+  "cortex-a720-9247": "3c8954f628dfb743",
+  "firefly-9057": "3c8954f628dfb743",
+  "firefly-9067": "3c8954f628dfb743",
+  "qemu-aarch64": "3c8954f628dfb743",
+  "zgc-9079": "3c8954f628dfb743"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9057": "5.4.0-216-generic",
+  "firefly-9067": "7.0.0-31-generic",
+  "qemu-aarch64": "6.14.0-37-generic",
+  "zgc-9079": "6.6.51+rpt-rpi-2712"
+ },
+ "compared": 800,
+ "agree": 800,
+ "diverge": 0,
+ "explained": 0,
+ "unexplained": 0,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 800,
+ "chains": 800,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 800
+  },
+  "cortex-a720-9247": {
+   "ok": 800
+  },
+  "firefly-9057": {
+   "ok": 800
+  },
+  "firefly-9067": {
+   "ok": 800
+  },
+  "qemu-aarch64": {
+   "ok": 800
+  },
+  "zgc-9079": {
+   "ok": 800
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+   "entries": 0
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

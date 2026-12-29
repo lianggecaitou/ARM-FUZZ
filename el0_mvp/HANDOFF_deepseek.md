@@ -20,7 +20,7 @@
 | 当前测试类型 | 访存 509、浮点/SIMD 502、整数及其他 101、UDF 1；**没有 SVE/SME、PAuth、MTE、分支/跳转、异常处理、系统指令、多指令序列** |
 | 旧的冻结基线 | `cross/b01`–`b05`、`cross/faults` 116/116 未变 |
 | 环境清理 | 目标机无残留；临时 ssh-agent 已关闭；大文件已清理 |
-| 版本控制 | **项目目录不是 Git 仓库**。改代码前先备份/快照，或先问用户是否要初始化 Git |
+| 版本控制 | 已初始化为 Git 仓库，远端 `https://github.com/lianggecaitou/ARM-FUZZ.git`，`main` 已跟踪 `origin/main`；AARCHMRS 的三个 JSON 由 Git LFS 管理。改代码前先看 `git status`，不要重写历史或强推 |
 
 最终 4 条 `FJCVTZS` 在报告里仍是“未解释”，没有进入正式白名单。
 
@@ -189,7 +189,7 @@
 - 不要把 EL0 读到的 ID 寄存器当成硅片原值：它是 Linux 过滤后的可见值；
 - 不要因为 A520 和 A720 的 EL0 读数相同就声称两者硬件完全相同；
 - 不要在没有任务书的情况下启动 SVE/SME/PAuth/MTE/EL1/多指令扩展或分发优化；
-- 不要在未备份的情况下直接改代码：当前项目不是 Git 仓库。
+- 不要在未看 `git status` 的情况下直接改代码：项目已有 Git 历史；不要擅自重写历史、强推、修改远端或重新执行 LFS migrate。
 
 ---
 
@@ -197,6 +197,8 @@
 
 - 项目路径：`/home/asus/桌面/毕设——ARM模糊测试/el0_mvp`；
 - 当前冻结基线校验：`machines/cross_frozen.sha256`，116/116；
+- 仓库根目录：`/home/asus/桌面/毕设——ARM模糊测试`；当前远端 `origin` 是 `https://github.com/lianggecaitou/ARM-FUZZ.git`，`main` 已有远端分支。
+- `template_builder/aarchmrs_2026_09/*.json` 由 Git LFS 管理；当前工作树里如果这些文件仍是 LFS 指针，先运行 `git lfs checkout`（本机 `.git/lfs/objects` 已有对象），不能把指针文件当 JSON 读取。
 - 机器连接表在 `machines/ssh_targets.txt`；SSH 登录命令在 README 第 5、10、13.8 节；密钥不在项目里。
 - 当前这台控制机的 ssh-agent 没有身份；本机有一把可用私钥 `/home/asus/id_ed25519`（使用时可临时复制到权限 600 的文件）。该文件当前权限是 644，建议用户改成 600；不要把密钥内容写进报告或 repo。
 - 2026-12-25 已在 8 台真机上做过独立 FJCVTZS 直接执行探针，结果在 `s2_boundary/fjcvtzs_direct_probe/`；不需要为了 N1 再重跑这项小测试。

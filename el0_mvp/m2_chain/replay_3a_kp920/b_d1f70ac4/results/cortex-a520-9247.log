@@ -1,0 +1,28 @@
+pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r1.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r2.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r3.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r4.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r5.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 m2_chain/replay_3a_kp920/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 34075491

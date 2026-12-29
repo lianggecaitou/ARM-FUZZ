@@ -6,6 +6,8 @@
     skeleton_of(template, insn_word, fill=0)              把寄存器位域全部置成 fill，得到只含非寄存器位的骨架
     check_insn(template, insn_word, semantics, policy)    一条编码对这条模板是否合规
     make_env_profile(...) / build_ir(...) / pack_ir(...)  打包 888 字节 TestCase 之前先建的结构化中间表示
+    seq_ops(...) / seq_mem(...)                           一条编码的寄存器读写与访存信息（多指令序列的校验和依赖统计用）
+    check_seq(...) / build_seq_ir(...) / pack_seq_ir(...) 多指令序列：序列级校验、中间表示、打包（任务七 M2-a，见文件后半部分）
 
     位域一律按模板里记下的 (start, width) 定位，不按名字猜。哪些位域是寄存器、能不能是 31 号（SP）、编号上限多少、是不是访存的
 基址或变址，也都只看 bitfields[] 里记的字段（kind、allow_sp、reg_max、is_mem_base、is_mem_index、access）。
@@ -454,6 +456,388 @@ def pack_ir(ir, pack_testcase, allow_problems=False):
         raise ValueError("case %d（%s）的编码不合规，不打包：%s" % (ir["case_id"], ir["template_uid"], "；".join(ir["problems"])))
     return pack_testcase(ir["case_id"], [ir["insn_word"]], ir["init_x"], ir["init_sp"], ir["init_v"], ir["mem_seed"],
                          init_fpcr=ir["fpcr"], init_fpsr=ir["fpsr"], init_nzcv=ir["nzcv"])
+
+
+# ---------------------------------------------------------------- 多指令序列（任务七 M2-a）：寄存器用法、访存信息、序列级校验与打包
+#
+# 一条多指令序列 = TestCase 的 code[0..L-1]，执行器在 code[L] 放 BRK #0；全部执行完时 pc_offset = 4 * L。
+# 序列里各步的寄存器按角色硬隔离（见 check_seq 的说明），这里只做校验和打包，不负责挑选寄存器——挑选在 gen/gen_chain.py。
+
+BRK0 = 0xD4200000
+MAX_SEQ_STEPS = 16                        # 与 common/testcase.h 的 MAX_INSNS 相同
+TESTCASE_CODE_OFFSET = 816                # struct TestCase 里 code[] 的字节偏移（tests/test_insn_utils.py 按字段表核对）
+SANDBOX_ADDR, SANDBOX_SIZE = 0x10000000, 0x10000
+SEQ_SAFE = (0x0100, 0xFF00)               # 访存安全区（相对沙箱起点的偏移）：两头各留 256 字节不碰护栏页，与 gen/env_profiles.py 相同
+SEQ_SP_RANGE = (0x1000, 0xF000)           # 初始 SP 在沙箱里的落点（闭区间），且要 16 字节对齐
+ENVELOPE_SPAN, ENVELOPE_ALIGN = 64, 16    # access_bytes 判不出时的保守包络：按 64 字节、16 字节对齐处理
+ROLE_LIMITS = OrderedDict([("base_regs", 2), ("wb_regs", 2), ("hot_x", 4), ("hot_v", 4)])     # 寄存器角色最多几个
+MEM_CLASSES = ("none", "load", "store", "atomic", "exclusive", "acq_rel", "pair_load", "pair_store", "simd_ldst", "literal_load",
+               "prefetch", "mte_tag", "unknown")
+
+
+def check_reg_roles(reg_roles):
+    """寄存器角色分区（reg_roles 是 {base_regs: […], idx_reg: n 或 None, wb_regs: […], hot_x: […], hot_v: […]}）。
+    返回 (整理成 OrderedDict 的角色, 问题列表)：编号要在范围内（通用寄存器 0–30，向量寄存器 0–31）、各自不重复，
+    base_regs / idx_reg / wb_regs 两两不交，hot_x 不与它们相交，个数不超过 ROLE_LIMITS。缺的角色按空处理。"""
+    roles, errors = OrderedDict([("base_regs", []), ("idx_reg", None), ("wb_regs", []), ("hot_x", []), ("hot_v", [])]), []
+    if not isinstance(reg_roles, dict):
+        return roles, ["reg_roles 要是一个对象"]
+    for name, limit in ROLE_LIMITS.items():
+        top = 30 if name != "hot_v" else 31
+        vals = reg_roles.get(name)
+        if vals is None:
+            vals = []
+        if not isinstance(vals, (list, tuple)):
+            errors.append("%s 要是编号列表" % name)
+            continue
+        vals = list(vals)
+        if any(isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= top for v in vals):
+            errors.append("%s 里有超出 0–%d 的编号：%r" % (name, top, vals))
+        if len(set(vals)) != len(vals):
+            errors.append("%s 里有重复的编号：%r" % (name, vals))
+        if len(vals) > limit:
+            errors.append("%s 最多 %d 个，现在是 %d 个" % (name, limit, len(vals)))
+        roles[name] = [v for v in vals if isinstance(v, int) and not isinstance(v, bool)]
+    idx = reg_roles.get("idx_reg")
+    if idx is not None:
+        if isinstance(idx, bool) or not isinstance(idx, int) or not 0 <= idx <= 30:
+            errors.append("idx_reg 要是 0–30 的编号或 None，现在是 %r" % (idx,))
+        else:
+            roles["idx_reg"] = idx
+    locked = set(roles["base_regs"]) | set(roles["wb_regs"]) | ({roles["idx_reg"]} if roles["idx_reg"] is not None else set())
+    dup = sorted(set(roles["base_regs"]) & set(roles["wb_regs"]))
+    if dup:
+        errors.append("base_regs 与 wb_regs 重叠：%s" % "、".join("x%d" % n for n in dup))
+    if roles["idx_reg"] in set(roles["base_regs"]) | set(roles["wb_regs"]):
+        errors.append("idx_reg x%d 与 base_regs 或 wb_regs 重叠" % roles["idx_reg"])
+    hit = sorted(set(roles["hot_x"]) & locked)
+    if hit:
+        errors.append("hot_x 与 base_regs / idx_reg / wb_regs 重叠：%s" % "、".join("x%d" % n for n in hit))
+    return roles, errors
+
+
+def seq_ops(template, insn_word):
+    """一条编码的寄存器用法。返回 OrderedDict：
+        reads_x / writes_x   读到 / 写到的通用寄存器编号集合（0–30；31 号是零寄存器的不算，是 SP 的另记在 sp_write / base 里）
+        reads_v / writes_v   读到 / 写到的向量寄存器编号集合（寄存器列表连后面的成员一起算，按 32 回绕）
+        sp_write             是否写 SP（某个通用寄存器位域是 31 号而这位又可以写 SP）
+        zr_read              有没有通用寄存器操作数读的是零寄存器
+        base                 访存基址寄存器的编号（SP 记 31；不访存，或基址是零寄存器时是 None）
+        index                变址寄存器的编号（寄存器变址、后索引寄存器形式；没有是 None）
+        wb                   基址被回写（前索引、后索引、后索引寄存器）时是基址编号，否则 None
+    只看模板 bitfields[] 里记的 access、is_mem_base、is_mem_index、allow_sp 和汇编里的寄存器对 / 列表写法。"""
+    word = check_word(insn_word, "insn_word")
+    lists, groups = reg_lists(template), reg_groups(template)
+    out = OrderedDict([("reads_x", set()), ("writes_x", set()), ("reads_v", set()), ("writes_v", set()), ("sp_write", False),
+                       ("zr_read", False), ("base", None), ("index", None), ("wb", None)])
+    base_writes = False
+    for op in operands(template):
+        owner = op["bitfield"]
+        parts = groups.get(id(owner), [owner])
+        n = reg_number(word, parts)
+        if op["kind"] == "reg_gpr":
+            if n == 31:
+                if owner["allow_sp"]:
+                    if "W" in owner["access"]:
+                        out["sp_write"] = True
+                    if owner["is_mem_base"]:
+                        out["base"] = 31
+                else:
+                    out["zr_read"] = True
+                continue
+        nums = used_numbers(template, owner, n, lists)              # 寄存器对 / 列表连后面的成员一起算（CASP 的 <W(s+1)> 这种写法）
+        key = "x"
+        if op["kind"] != "reg_gpr":
+            key = "v"
+        if "R" in owner["access"]:
+            out["reads_" + key] |= nums
+        if "W" in owner["access"]:
+            out["writes_" + key] |= nums
+        if owner["is_mem_base"]:
+            out["base"] = n
+            base_writes = "W" in owner["access"]                # 基址位域标着 RW：这条指令回写基址（前 / 后索引）
+        if owner["is_mem_index"]:
+            out["index"] = n
+    addr = addressing(template)
+    if out["base"] is not None and base_writes or (out["base"] is not None and addr and addr["form"] in ("pre", "post", "regpost")):
+        out["wb"] = out["base"]                                 # LD1 / LDnR 一族“多寄存器 + 后索引立即数”的写法是 ], <imm>（没有 #），寻址形式认成 base，但基址照样回写
+    if addr and addr["form"] == "regpost":                    # 后索引寄存器形式：模板没把 Rm 标成变址，按角色找
+        for op in operands(template):
+            if op["kind"] == "reg_gpr" and op["role"] == "m" and reg_number(word, groups[id(op["bitfield"])]) != 31:
+                out["index"] = reg_number(word, groups[id(op["bitfield"])])
+    return out
+
+
+def seq_mem(template, insn_word, semantics=None, access_hint=None):
+    """一条编码的访存信息。不访存返回 None，否则 OrderedDict：
+        form        寻址形式（addressing() 的 form）
+        imm         立即数偏移的字节数（带符号；寄存器变址形式是 0；写死的后索引常数在 fixed 里，一并算进 imm）
+        shift       寄存器变址要左移的位数
+        index32     变址按 32 位处理（Wm 形式、UXTW / SXTW / LSL 的 32 位写法）；index_signed 时再符号扩展到 64 位
+        span        访问字节数：sidecar 的 access_bytes，没有就取 access_hint（骨架池按反汇编算好的确切字节数），
+                    再没有就按保守包络 64 字节
+        envelope    span 是不是保守包络
+        align       要求的自然对齐字节数（align_strict 或 envelope 时地址要按它对齐）
+        strict      sidecar 的 align_strict
+        writeback   基址是否被回写（前索引、后索引、后索引寄存器）
+        pc_imm      PC 相对加载 / 预取的位移字节数（带符号）"""
+    word = check_word(insn_word, "insn_word")
+    sem = semantics or {}
+    addr = addressing(template)
+    if addr is None:
+        return None
+    access = sem.get("access_bytes")
+    if access is None and isinstance(access_hint, int) and access_hint > 0:
+        access = access_hint
+    envelope = access is None
+    out = OrderedDict([("form", addr["form"]), ("imm", 0), ("shift", 0), ("index32", False), ("index_signed", False),
+                       ("span", access if access else ENVELOPE_SPAN), ("envelope", envelope),
+                       ("align", (sem.get("align_bytes") or access or ENVELOPE_ALIGN)), ("strict", bool(sem.get("align_strict"))),
+                       ("writeback", False), ("pc_imm", None)])
+    if addr["form"] == "literal":
+        b = addr["label"]
+        v = field_of(word, b)
+        out["pc_imm"] = (v - (1 << b["width"])) * addr["scale"] if v & (1 << (b["width"] - 1)) else v * addr["scale"]
+        return out
+    if addr["form"] == "regoff":
+        fields = {b["start"]: b for b in nonreg_fields(template)}
+        s = field_of(word, fields[12]) if 12 in fields else 0
+        if 13 in fields and 15 in fields and fields[13]["width"] == 1 and fields[15]["width"] == 1:
+            # <extend>[ <amount>]：option 占 15–13 三位（中间那位在合法编码里恒为 1，是固定位）：010 UXTW、011 LSL、110 SXTW、111 SXTX；
+            # UXTW / SXTW 的变址按 32 位看。移位量：PRFM 的 32 位写法是 S × 3、SXTX 是 S × 8；LDR / STR 一族的 extend 写法按访问字节数
+            opt = (field_of(word, fields[15]) << 2) | 0b10 | field_of(word, fields[13])
+            out["index32"], out["index_signed"] = opt in (0b010, 0b110), opt == 0b110
+            out["shift"] = s * ((8 if opt == 0b111 else 3) if template["mnemonic"].upper().startswith("PRFM") else (access or 8))
+        else:                                                               # <Xm>[, LSL <amount>]：不移或按访问字节数
+            out["shift"] = s * (access or 8)
+        return out
+    if addr["form"] == "post" and addr["field"] is None:
+        out["imm"] = addr["fixed"]
+    elif addr["field"] is not None:
+        out["imm"] = offset_bytes(addr, field_of(word, addr["field"]), access)     # 倍数随访问字节数变而 access 判不出时它会抛 ValueError
+    out["writeback"] = addr["form"] in ("pre", "post", "regpost")
+    # 基址位域标着 RW 而寻址形式不是前 / 后索引的，只有 LD1 / LDnR 一族“多寄存器 + 后索引立即数”的写法（], <imm>，没有 #）：
+    # 访问地址就是基址，回写量是访问的字节数
+    if not out["writeback"] and any(b["is_mem_base"] and "W" in b["access"] for b in template["bitfields"]):
+        out["form"], out["imm"], out["writeback"] = "post", out["span"], True
+    return out
+
+
+def mem_address(mem, base, index=None):
+    """访存的有效地址与回写值（64 位无符号整数；不回写时回写值是 None）。base 是基址寄存器的值，寄存器变址形式给 index。"""
+    if mem["form"] == "regoff":
+        v = index & 0xFFFFFFFF if mem["index32"] else index & MASK64
+        if mem["index32"] and mem["index_signed"] and v >> 31:
+            v -= 1 << 32
+        ea = (base + ((v << mem["shift"]) & MASK64)) & MASK64
+        return ea, None
+    if mem["form"] == "regpost":
+        return base & MASK64, (base + (index & MASK64)) & MASK64
+    if mem["form"] == "post":
+        return base & MASK64, (base + mem["imm"]) & MASK64
+    ea = (base + mem["imm"]) & MASK64
+    return ea, (ea if mem["form"] == "pre" else None)
+
+
+def check_seq(seq_ir, templates_by_uid, semantics_by_uid, *, code_page_size=4096, code_base_offset):
+    """一条多指令序列是否合规：返回 (ok, errors)，errors 空列表就是合规。
+    seq_ir 是 build_seq_ir 的返回值或同构的字典（steps、reg_roles、init_x、init_sp）；
+    code_base_offset 是测试指令在代码页里的起始偏移（执行器 runner_el0.c 的 CODE_PROLOGUE_BYTES，现在是 8），
+    必须由调用方按执行器的实际情况传入，这里不给默认值——PC 相对加载的落点全靠它。
+    逐项校验 8 条不变量，哪条不满足都在 errors 里说明：
+      1. 1 <= len(steps) <= 16；
+      2. 每步的编码对它的模板合规（check_insn policy="main"：固定位、约束、寄存器编号上限、偶寄存器对、同类寄存器撞号、暂存队列）；
+      3. 全序列不含 UDF、不含独占访问族（sidecar 的 mem_class == "exclusive"）、不在暂存队列里；
+      4. 任何一步写入的通用寄存器（显式 W / RW 位域，寄存器对连 +1 的那个一起算，前 / 后索引回写的 Rn）都不碰
+         base_regs、idx_reg，也不写 SP；
+      5. 回写访存的基址只能是 wb_regs 里的；一个 wb_reg 只属于一条回写指令，除了它自己那一步，前后任何一步都不拿它当基址或变址
+         （所以它在自己的回写步之前不会被写入：写它的只有那一步）；
+      6. 每条访存的有效区间 [ea, ea + span) 落在沙箱安全区 [0x0100, 0xFF00) 里，回写的值也要在安全区里；span 取 sidecar 的
+         access_bytes，没有就取这一步记的 access_bytes（骨架池算好的确切字节数），再没有按 64 字节保守包络；
+         align_strict 为真或走保守包络时，ea 要按 align_bytes（包络按 16）对齐；不回写的访存基址只能是 base_regs 或 SP，
+         以 SP 作基址时地址还要按访问字节数对齐；变址只能是 idx_reg；
+      7. PC 相对加载（literal_load）第 k 步的落点 pc_target = code_base_offset + 4k + pc_imm 要满足
+         0 <= pc_target 且 pc_target + span <= code_page_size；
+      8. 初始 SP 16 字节对齐，且落在沙箱的 [0x1000, 0xF000] 里。"""
+    if not isinstance(seq_ir, dict):
+        return False, ["seq_ir 要是一个对象"]
+    check_uint(code_page_size, 1 << 20, "code_page_size")
+    check_uint(code_base_offset, code_page_size - 4, "code_base_offset")
+    errors = []
+    steps = seq_ir.get("steps")
+    if not isinstance(steps, list):
+        return False, ["不变量 1：steps 要是列表"]
+    if not 1 <= len(steps) <= MAX_SEQ_STEPS:
+        errors.append("不变量 1：步数 %d 不在 1 到 %d 之间" % (len(steps), MAX_SEQ_STEPS))
+    roles, errs = check_reg_roles(seq_ir.get("reg_roles"))
+    errors += ["寄存器角色：%s" % e for e in errs]
+    protected = set(roles["base_regs"]) | set(roles["wb_regs"]) | ({roles["idx_reg"]} if roles["idx_reg"] is not None else set())
+    init_x = seq_ir.get("init_x")
+    if not (isinstance(init_x, (list, tuple)) and len(init_x) == 31 and all(isinstance(v, int) and 0 <= v <= MASK64 for v in init_x)):
+        errors.append("init_x 要有 31 个 64 位值")
+        init_x = [0] * 31
+    sp = seq_ir.get("init_sp")
+    if isinstance(sp, bool) or not isinstance(sp, int) or not 0 <= sp <= MASK64:
+        errors.append("init_sp 要是 64 位值，现在是 %r" % (sp,))
+        sp = SANDBOX_ADDR + 0xC000
+    if sp % 16 or not SEQ_SP_RANGE[0] <= sp - SANDBOX_ADDR <= SEQ_SP_RANGE[1]:
+        errors.append("不变量 8：初始 SP %#x 没有 16 字节对齐，或不在沙箱的 [%#x, %#x] 里" % (sp, SEQ_SP_RANGE[0], SEQ_SP_RANGE[1]))
+    name = lambda n: "sp" if n == 31 else "x%d" % n
+    where = lambda v: "沙箱+%#x" % v if v >= 0 else "沙箱-%#x" % -v          # 相对沙箱起点的偏移的可读写法（负数是沙箱之前）
+    infos, wb_owner = [], {}
+    for k, st in enumerate(steps):
+        tag = "第 %d 步" % (k + 1)
+        if not isinstance(st, dict):
+            errors.append("%s：不是对象" % tag)
+            infos.append(None)
+            continue
+        uid, tpl = st.get("uid"), templates_by_uid.get(st.get("uid"))
+        sem = (semantics_by_uid or {}).get(uid)
+        if tpl is None:
+            errors.append("%s：模板库里没有 %r" % (tag, uid))
+            infos.append(None)
+            continue
+        tag = "第 %d 步（%s）" % (k + 1, tpl["mnemonic"])
+        try:
+            word = check_word(st.get("insn_word"), "第 %d 步的 insn_word" % (k + 1))
+        except ValueError as ex:
+            errors.append(str(ex))
+            infos.append(None)
+            continue
+        probs = check_insn(tpl, word, sem, "main")
+        if probs:
+            errors.append("不变量 2：%s check_insn 不通过：%s" % (tag, "；".join(probs)))
+        if tpl["mnemonic"].upper() == "UDF" or tpl["group_path"][0] == "reserved":
+            errors.append("不变量 3：%s 是 UDF（模板库 reserved/ 组的未定义对照），多指令序列里不放" % tag)
+        if (sem or {}).get("mem_class") == "exclusive":
+            errors.append("不变量 3：%s 是独占访问族（sidecar 的 mem_class == exclusive），多指令主轨不放" % tag)
+        if (sem or {}).get("suspend_group"):
+            errors.append("不变量 3：%s 在暂存队列里（suspend_group = %s），多指令主轨不放" % (tag, sem["suspend_group"]))
+        ops = seq_ops(tpl, word)
+        if ops["sp_write"]:
+            errors.append("不变量 4：%s 写 SP" % tag)
+        own = {ops["wb"]} if ops["wb"] in roles["wb_regs"] else set()       # 回写步写自己的 wb_reg 是允许的
+        hit = sorted((ops["writes_x"] - own) & (protected | {31}))
+        if hit:
+            errors.append("不变量 4：%s 写入受保护的寄存器 %s" % (tag, "、".join(name(n) for n in hit)))
+        try:
+            mem = seq_mem(tpl, word, sem, st.get("access_bytes"))
+        except ValueError as ex:
+            errors.append("不变量 6：%s：%s" % (tag, ex))
+            mem = None
+        if mem and mem["form"] != "literal":
+            b, i = ops["base"], ops["index"]
+            if mem["writeback"]:
+                if b is None or b == 31:
+                    errors.append("不变量 5：%s 是回写访存，基址不是通用寄存器" % tag)
+                elif b not in roles["wb_regs"]:
+                    errors.append("不变量 5：%s 是回写访存，基址 %s 不在 wb_regs 里（回写只能写 wb_regs）" % (tag, name(b)))
+                elif b in wb_owner:
+                    errors.append("不变量 5：wb_reg %s 被第 %d、%d 步两条回写指令共用" % (name(b), wb_owner[b] + 1, k + 1))
+                else:
+                    wb_owner[b] = k
+            elif b is not None and b != 31 and b not in roles["base_regs"]:
+                errors.append("不变量 6：%s 的访存基址 %s 不在 base_regs 里" % (tag, name(b)))
+            if i is not None and i != roles["idx_reg"]:
+                errors.append("不变量 6：%s 的变址寄存器 %s 不是 idx_reg" % (tag, name(i)))
+        infos.append((tag, tpl["mnemonic"], ops, mem))
+    for k, info in enumerate(infos):
+        if info is None:
+            continue
+        tag, _, ops, mem = info
+        for r in (ops["base"], ops["index"]):
+            if r is not None and r in wb_owner and wb_owner[r] != k:
+                errors.append("不变量 5：第 %d 步又拿 wb_reg %s 当基址 / 变址（它属于第 %d 步的回写）" % (k + 1, name(r), wb_owner[r] + 1))
+        if mem is None or mem["form"] == "literal":
+            continue
+        if ops["base"] is None:
+            errors.append("不变量 6：%s 访存但没有基址寄存器" % tag)
+            continue
+        b = ops["base"]
+        ea, wb = mem_address(mem, sp if b == 31 else init_x[b], None if ops["index"] is None else init_x[ops["index"]])
+        rel = ea - SANDBOX_ADDR
+        span = mem["span"]
+        if not SEQ_SAFE[0] <= rel or rel + span > SEQ_SAFE[1]:
+            errors.append("不变量 6：%s 的访问区间 [%s, %s) 不在安全区 [沙箱+%#x, 沙箱+%#x) 内"
+                          % (tag, where(rel), where(rel + span), SEQ_SAFE[0], SEQ_SAFE[1]))
+        if (mem["strict"] or mem["envelope"]) and ea % mem["align"]:
+            errors.append("不变量 6：%s 要求 %d 字节对齐，访问地址 %#x（%s）没有对齐" % (tag, mem["align"], ea, where(rel)))
+        if b == 31 and ea % span:
+            errors.append("不变量 6：%s 以 SP 作基址，访问地址 %#x 没有按访问字节数（%d）对齐" % (tag, ea, span))
+        if wb is not None and not SEQ_SAFE[0] <= wb - SANDBOX_ADDR < SEQ_SAFE[1]:
+            errors.append("不变量 6：%s 回写的地址 %#x（%s）不在安全区 [沙箱+%#x, 沙箱+%#x) 内"
+                          % (tag, wb, where(wb - SANDBOX_ADDR), SEQ_SAFE[0], SEQ_SAFE[1]))
+    for k, info in enumerate(infos):
+        if info is not None and info[3] is not None and info[3]["form"] == "literal":
+            target = code_base_offset + 4 * k + info[3]["pc_imm"]
+            if target < 0 or target + info[3]["span"] > code_page_size:
+                errors.append("不变量 7：第 %d 步（%s）PC 相对加载的落点是代码页内偏移 %d（宽 %d 字节），不在 [0, %d) 里"
+                              % (k + 1, info[1], target, info[3]["span"], code_page_size))
+    return not errors, errors
+
+
+def build_seq_ir(step_specs, reg_roles, env_profile, case_id, templates_by_uid, semantics_by_uid, extra=None, *,
+                 code_page_size=4096, code_base_offset):
+    """多指令序列的中间表示（打包 TestCase 之前）。
+    step_specs 每一项是一个对象：uid（模板）、skeleton_word（骨架池里的骨架）、reg_map（{位域名或 (start, width): 编号}，交给
+    encode_with_regs）、slot_type（非空字符串）、access_bytes（可选，骨架池记的确切访问字节数）、anchor（可选，是不是桶锚点），
+    其余键原样带着。reg_roles 是寄存器角色分区（check_reg_roles），env_profile 由 make_env_profile 生成，extra 里的键放到返回值顶层。
+    返回 OrderedDict：case_id、kind = "chain"、words、insn_count、steps（每步带编码、位域、寄存器用法、访存信息）、reg_roles、
+    env_profile、fpcr、fpsr、nzcv、mem_seed、init_x、init_v、init_sp、problems（check_seq 的问题，空列表就是合规），以及 extra 的各键。
+    编码对模板不合规时直接抛 ValueError；序列级的问题只记在 problems 里，由 pack_seq_ir 把关。"""
+    check_env_profile(env_profile)
+    check_uint(case_id, FULL32, "case_id")
+    roles, errs = check_reg_roles(reg_roles)
+    if errs:
+        raise ValueError("寄存器角色不合规：%s" % "；".join(errs))
+    steps = []
+    for k, spec in enumerate(step_specs):
+        if not isinstance(spec, dict):
+            raise ValueError("第 %d 步要是对象" % (k + 1))
+        tpl = templates_by_uid.get(spec.get("uid"))
+        if tpl is None:
+            raise ValueError("第 %d 步：模板库里没有 %r" % (k + 1, spec.get("uid")))
+        if not isinstance(spec.get("slot_type"), str) or not spec["slot_type"].strip():
+            raise ValueError("第 %d 步的 slot_type 要是非空字符串" % (k + 1))
+        sem = (semantics_by_uid or {}).get(spec["uid"])
+        word = encode_with_regs(tpl, spec.get("skeleton_word"), spec.get("reg_map") or {})
+        st = OrderedDict(spec)
+        st.update([("index", k), ("mnemonic", tpl["mnemonic"]), ("insn_word", word),
+                   ("reg_map", OrderedDict((key, reg_number(word, locate(tpl, key))) for key in (spec.get("reg_map") or {}))),
+                   ("fields", OrderedDict(("%s@%d" % (b["name"], b["start"]), field_of(word, b)) for b in tpl["bitfields"])),
+                   ("ops", seq_ops(tpl, word)), ("mem", seq_mem(tpl, word, sem, spec.get("access_bytes")))])
+        st.setdefault("anchor", False)
+        steps.append(st)
+    ir = OrderedDict(extra or ())
+    ir.update([("case_id", case_id), ("kind", "chain"), ("words", [st["insn_word"] for st in steps]), ("insn_count", len(steps)),
+               ("steps", steps), ("reg_roles", roles), ("env_profile", env_profile["name"]),
+               ("fpcr", env_profile["fpcr"]), ("fpsr", env_profile["fpsr"]), ("nzcv", env_profile["nzcv"]), ("mem_seed", env_profile["mem_seed"]),
+               ("init_x", list(env_profile["x"])), ("init_v", [list(r) for r in env_profile["v"]]), ("init_sp", env_profile["sp"]), ("problems", [])])
+    ir["_templates"], ir["_semantics"] = templates_by_uid, semantics_by_uid or {}
+    ir["problems"] = check_seq(ir, templates_by_uid, semantics_by_uid, code_page_size=code_page_size, code_base_offset=code_base_offset)[1]
+    return ir
+
+
+def pack_seq_ir(seq_ir, pack_testcase_fn, *, code_page_size=4096, code_base_offset):
+    """把多指令序列的中间表示交给 common/testcase.py 的 pack_testcase 打包成 888 字节的 TestCase：
+    code[0..L-1] 是各步的编码，code[L] 是 BRK #0（0xD4200000），再往后由 pack_testcase 补齐。
+    打包前再跑一遍 check_seq（以传入的 code_base_offset 为准），有任何问题都拒绝打包。"""
+    if seq_ir.get("kind") != "chain" or "_templates" not in seq_ir:
+        raise ValueError("pack_seq_ir 要的是 build_seq_ir 生成的中间表示")
+    if seq_ir["problems"]:
+        raise ValueError("case %d 的多指令序列不合规，不打包：%s" % (seq_ir["case_id"], "；".join(seq_ir["problems"])))
+    ok, errors = check_seq(seq_ir, seq_ir["_templates"], seq_ir["_semantics"], code_page_size=code_page_size, code_base_offset=code_base_offset)
+    if not ok:
+        raise ValueError("case %d 的多指令序列不合规，不打包：%s" % (seq_ir["case_id"], "；".join(errors)))
+    words, n = list(seq_ir["words"]), seq_ir["insn_count"]
+    if len(words) != n or not 1 <= n <= MAX_SEQ_STEPS:
+        raise ValueError("case %d 的步数 %d 不对" % (seq_ir["case_id"], n))
+    blob = pack_testcase_fn(seq_ir["case_id"], words, seq_ir["init_x"], seq_ir["init_sp"], seq_ir["init_v"], seq_ir["mem_seed"],
+                            init_fpcr=seq_ir["fpcr"], init_fpsr=seq_ir["fpsr"], init_nzcv=seq_ir["nzcv"])
+    code = [int.from_bytes(blob[TESTCASE_CODE_OFFSET + 4 * k:TESTCASE_CODE_OFFSET + 4 * k + 4], "little") for k in range(n + 1)]
+    if code[:n] != words or code[n] != BRK0:
+        raise ValueError("case %d 打包出来的 code[] 与序列不一致：%s" % (seq_ir["case_id"], " ".join("%08X" % c for c in code)))
+    return blob
 
 
 # ---------------------------------------------------------------- 操作数、寻址形式与访问字节数（骨架池与环境画像共用）

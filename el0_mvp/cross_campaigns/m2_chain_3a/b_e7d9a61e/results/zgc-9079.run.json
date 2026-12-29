@@ -1,0 +1,19 @@
+{
+ "machine": "zgc-9079",
+ "kind": "machine",
+ "status": "ok",
+ "problems": [],
+ "seconds": 0.164456635,
+ "log": [
+  "pin_cpu: 没有配置（这台机器不绑核）",
+  "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-3",
+  "共执行 800 条用例：SIGTRAP 800",
+  "不写内存记录（--mem none）",
+  "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+  "elapsed_ns: 164456635"
+ ],
+ "wall_seconds": 0.692,
+ "reused": false,
+ "kernel": "6.6.51+rpt-rpi-2712",
+ "cases_per_sec": 4864.5
+}

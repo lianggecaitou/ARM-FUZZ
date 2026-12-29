@@ -1,0 +1,19 @@
+{
+ "machine": "kunpeng920",
+ "kind": "machine",
+ "status": "ok",
+ "problems": [],
+ "seconds": 1.218410841,
+ "log": [
+  "pin_cpu: 没有配置（这台机器不绑核）",
+  "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63",
+  "共执行 6400 条用例：SIGTRAP 6400",
+  "不写内存记录（--mem none）",
+  "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+  "elapsed_ns: 1218410841"
+ ],
+ "wall_seconds": 2.282,
+ "reused": false,
+ "kernel": "5.15.0-191-generic",
+ "cases_per_sec": 5252.7
+}

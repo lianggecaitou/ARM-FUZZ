@@ -1,0 +1,2809 @@
+{
+ "summary": {
+  "campaign": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3a",
+  "created": "2026-12-29T02:36:13",
+  "mem": "none",
+  "n_reps": 1,
+  "replay_reps": 5,
+  "whitelist": "m2_chain/empty_whitelist.jsonl",
+  "whitelist_entries": 0,
+  "buckets": {
+   "b_c3deb2a3": {
+    "bucket_id": "b_c3deb2a3",
+    "members": [
+     "zgc-9079",
+     "kunpeng920",
+     "pi-4b-4",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 6400,
+    "chains": 800,
+    "mode_quotas": {
+     "general_dep": 400,
+     "stlf_chain": 200,
+     "flag_chain": 100,
+     "cross_domain_chain": 100
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "kunpeng920",
+      "pi-4b-4",
+      "qemu-aarch64",
+      "zgc-9079"
+     ],
+     "compared": 6400,
+     "agree": 6400,
+     "diverge": 0,
+     "explained": 0,
+     "unexplained": 0,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 6400,
+     "chains": 6400,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 6400
+      },
+      "cortex-a720-9247": {
+       "ok": 6400
+      },
+      "firefly-9057": {
+       "ok": 6400
+      },
+      "firefly-9067": {
+       "ok": 6400
+      },
+      "firefly-9078": {
+       "ok": 6400
+      },
+      "kunpeng920": {
+       "ok": 6400
+      },
+      "pi-4b-4": {
+       "ok": 6400
+      },
+      "qemu-aarch64": {
+       "ok": 6400
+      },
+      "zgc-9079": {
+       "ok": 6400
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "firefly-9057": "5.4.0-216-generic",
+      "firefly-9067": "7.0.0-31-generic",
+      "firefly-9078": "5.15.0-186-generic",
+      "kunpeng920": "5.15.0-191-generic",
+      "pi-4b-4": "6.12.47+rpt-rpi-v8",
+      "qemu-aarch64": "6.14.0-37-generic",
+      "zgc-9079": "6.6.51+rpt-rpi-2712"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "zgc-9079",
+     "kunpeng920",
+     "pi-4b-4",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_seconds": 0.0
+   },
+   "b_ea0a20ce": {
+    "bucket_id": "b_ea0a20ce",
+    "members": [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 4000,
+    "chains": 500,
+    "mode_quotas": {
+     "general_dep": 250,
+     "stlf_chain": 125,
+     "flag_chain": 63,
+     "cross_domain_chain": 62
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "firefly-9057",
+      "firefly-9067",
+      "firefly-9078",
+      "kunpeng920",
+      "qemu-aarch64",
+      "zgc-9079"
+     ],
+     "compared": 4000,
+     "agree": 4000,
+     "diverge": 0,
+     "explained": 0,
+     "unexplained": 0,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 4000,
+     "chains": 4000,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 4000
+      },
+      "cortex-a720-9247": {
+       "ok": 4000
+      },
+      "firefly-9057": {
+       "ok": 4000
+      },
+      "firefly-9067": {
+       "ok": 4000
+      },
+      "firefly-9078": {
+       "ok": 4000
+      },
+      "kunpeng920": {
+       "ok": 4000
+      },
+      "qemu-aarch64": {
+       "ok": 4000
+      },
+      "zgc-9079": {
+       "ok": 4000
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "firefly-9057": "5.4.0-216-generic",
+      "firefly-9067": "7.0.0-31-generic",
+      "firefly-9078": "5.15.0-186-generic",
+      "kunpeng920": "5.15.0-191-generic",
+      "qemu-aarch64": "6.14.0-37-generic",
+      "zgc-9079": "6.6.51+rpt-rpi-2712"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "zgc-9079",
+     "kunpeng920",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_seconds": 0.0
+   },
+   "b_e7d9a61e": {
+    "bucket_id": "b_e7d9a61e",
+    "members": [
+     "zgc-9079",
+     "firefly-9057",
+     "firefly-9067",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 800,
+    "chains": 100,
+    "mode_quotas": {
+     "general_dep": 50,
+     "stlf_chain": 25,
+     "flag_chain": 13,
+     "cross_domain_chain": 12
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "firefly-9057",
+      "firefly-9067",
+      "qemu-aarch64",
+      "zgc-9079"
+     ],
+     "compared": 800,
+     "agree": 800,
+     "diverge": 0,
+     "explained": 0,
+     "unexplained": 0,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 800,
+     "chains": 800,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 800
+      },
+      "cortex-a720-9247": {
+       "ok": 800
+      },
+      "firefly-9057": {
+       "ok": 800
+      },
+      "firefly-9067": {
+       "ok": 800
+      },
+      "qemu-aarch64": {
+       "ok": 800
+      },
+      "zgc-9079": {
+       "ok": 800
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "firefly-9057": "5.4.0-216-generic",
+      "firefly-9067": "7.0.0-31-generic",
+      "qemu-aarch64": "6.14.0-37-generic",
+      "zgc-9079": "6.6.51+rpt-rpi-2712"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "zgc-9079",
+     "firefly-9057",
+     "firefly-9067",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_seconds": 0.0
+   },
+   "b_d1f70ac4": {
+    "bucket_id": "b_d1f70ac4",
+    "members": [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 960,
+    "chains": 120,
+    "mode_quotas": {
+     "general_dep": 60,
+     "stlf_chain": 30,
+     "flag_chain": 15,
+     "cross_domain_chain": 15
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "firefly-9078",
+      "kunpeng920",
+      "qemu-aarch64"
+     ],
+     "compared": 960,
+     "agree": 959,
+     "diverge": 1,
+     "explained": 0,
+     "unexplained": 1,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 960,
+     "chains": 960,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 960
+      },
+      "cortex-a720-9247": {
+       "ok": 960
+      },
+      "firefly-9078": {
+       "ok": 960
+      },
+      "kunpeng920": {
+       "ok": 960
+      },
+      "qemu-aarch64": {
+       "ok": 960
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "firefly-9078": "5.15.0-186-generic",
+      "kunpeng920": "5.15.0-191-generic",
+      "qemu-aarch64": "6.14.0-37-generic"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "kunpeng920",
+     "firefly-9078",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_kp920": {
+     "out_dir": "m2_chain/replay_3a_kp920/b_d1f70ac4",
+     "reps": 5,
+     "verdicts": {
+      "DETERMINISTIC": 1
+     },
+     "failed_machines": [],
+     "elapsed_seconds": 2.062,
+     "cases": [
+      {
+       "case": 19,
+       "verdict": "DETERMINISTIC",
+       "flaky": [],
+       "orig_mismatch": [],
+       "groups": [
+        [
+         "kunpeng920",
+         "firefly-9078"
+        ],
+        [
+         "cortex-a720-9247",
+         "cortex-a520-9247",
+         "qemu-aarch64"
+        ]
+       ],
+       "contains_kp920_watch": true,
+       "mode": "general_dep",
+       "seq_id": 2,
+       "env_idx": 3,
+       "asm": "st3 { v18.d, v19.d, v20.d }[0], [x13], x15 ; fmlal v18.4s, v10.4h, v13.h[2] ; frintp d18, d10 ; ucvtf h27, xzr ; fmaxnm h10, h27, h19 ; ld2 { v6.h, v7.h }[4], [x24], x15 ; stur b28, [x26, #2] ; fcvtzs d30, d10, #64 ; fcvtpu h1, h6 ; ld2 { v13.b, v14.b }[8], [x26] ; cls x4, x17 ; fmax v13.8h, v1.8h, v30.8h ; frintn h26, h1 ; fjcvtzs w17, d1"
+      }
+     ],
+     "sampled": [
+      19
+     ]
+    },
+    "replay_seconds": 2.106
+   },
+   "b_01a18228": {
+    "bucket_id": "b_01a18228",
+    "members": [
+     "firefly-9067",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 1440,
+    "chains": 180,
+    "mode_quotas": {
+     "general_dep": 90,
+     "stlf_chain": 45,
+     "flag_chain": 23,
+     "cross_domain_chain": 22
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "firefly-9067",
+      "qemu-aarch64"
+     ],
+     "compared": 1440,
+     "agree": 1440,
+     "diverge": 0,
+     "explained": 0,
+     "unexplained": 0,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 1440,
+     "chains": 1440,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 1440
+      },
+      "cortex-a720-9247": {
+       "ok": 1440
+      },
+      "firefly-9067": {
+       "ok": 1440
+      },
+      "qemu-aarch64": {
+       "ok": 1440
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "firefly-9067": "7.0.0-31-generic",
+      "qemu-aarch64": "6.14.0-37-generic"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "firefly-9067",
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_seconds": 0.0
+   },
+   "b_e7526744": {
+    "bucket_id": "b_e7526744",
+    "members": [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "cases": 2400,
+    "chains": 300,
+    "mode_quotas": {
+     "general_dep": 150,
+     "stlf_chain": 75,
+     "flag_chain": 38,
+     "cross_domain_chain": 37
+    },
+    "cases_sha256_16": null,
+    "diff": {
+     "machines": [
+      "cortex-a520-9247",
+      "cortex-a720-9247",
+      "qemu-aarch64"
+     ],
+     "compared": 2400,
+     "agree": 2400,
+     "diverge": 0,
+     "explained": 0,
+     "unexplained": 0,
+     "no_peer": 0,
+     "anomalies": 0,
+     "mem_bad": 0,
+     "overlap": 0,
+     "unchecked": 2400,
+     "chains": 2400,
+     "unsupported": 0,
+     "outcome_by_machine": {
+      "cortex-a520-9247": {
+       "ok": 2400
+      },
+      "cortex-a720-9247": {
+       "ok": 2400
+      },
+      "qemu-aarch64": {
+       "ok": 2400
+      }
+     },
+     "kernel": {
+      "cortex-a520-9247": "6.1.44-cix-build-generic",
+      "cortex-a720-9247": "6.1.44-cix-build-generic",
+      "qemu-aarch64": "6.14.0-37-generic"
+     },
+     "whitelist_files": [
+      {
+       "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+       "entries": 0
+      }
+     ]
+    },
+    "replay_machines": [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ],
+    "replay_seconds": 0.0
+   }
+  },
+  "totals": {
+   "buckets": 6,
+   "cases": 16000,
+   "machines_failed": [],
+   "compared": 16000,
+   "agree": 15999,
+   "diverge": 1,
+   "unexplained": 1,
+   "kp920_watch": 1,
+   "other": 0,
+   "incomplete_cases": 0,
+   "incomplete_bad_signal": 0,
+   "min_complete_rate": 1.0
+  },
+  "log": [
+   "[02:36:01] b_c3deb2a3：执行完成，0 台没跑成",
+   "[02:36:05] b_c3deb2a3：对拍 6400 条，一致 6400、分歧 0（未解释 0：(a) 鲲鹏 FJCVTZS 级联 0，(b) 其余 0）；没走完 0 条",
+   "[02:36:06] b_ea0a20ce：执行完成，0 台没跑成",
+   "[02:36:08] b_ea0a20ce：对拍 4000 条，一致 4000、分歧 0（未解释 0：(a) 鲲鹏 FJCVTZS 级联 0，(b) 其余 0）；没走完 0 条",
+   "[02:36:08] b_e7d9a61e：执行完成，0 台没跑成",
+   "[02:36:09] b_e7d9a61e：对拍 800 条，一致 800、分歧 0（未解释 0：(a) 鲲鹏 FJCVTZS 级联 0，(b) 其余 0）；没走完 0 条",
+   "[02:36:09] b_d1f70ac4：执行完成，0 台没跑成",
+   "[02:36:09] b_d1f70ac4：对拍 960 条，一致 959、分歧 1（未解释 1：(a) 鲲鹏 FJCVTZS 级联 1，(b) 其余 0）；没走完 0 条",
+   "[02:36:11] b_d1f70ac4：(a) 类抽样回放 1 条 → {\"DETERMINISTIC\": 1}",
+   "[02:36:11] b_01a18228：执行完成，0 台没跑成",
+   "[02:36:12] b_01a18228：对拍 1440 条，一致 1440、分歧 0（未解释 0：(a) 鲲鹏 FJCVTZS 级联 0，(b) 其余 0）；没走完 0 条",
+   "[02:36:12] b_e7526744：执行完成，0 台没跑成",
+   "[02:36:13] b_e7526744：对拍 2400 条，一致 2400、分歧 0（未解释 0：(a) 鲲鹏 FJCVTZS 级联 0，(b) 其余 0）；没走完 0 条"
+  ]
+ },
+ "buckets_detail": {
+  "b_c3deb2a3": {
+   "bucket_id": "b_c3deb2a3",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 6400,
+   "chains": 800,
+   "mode_quotas": {
+    "general_dep": 400,
+    "stlf_chain": 200,
+    "flag_chain": 100,
+    "cross_domain_chain": 100
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "zgc-9079": {
+      "machine": "zgc-9079",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.304952666,
+      "kernel": "6.6.51+rpt-rpi-2712",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.123,
+      "cases_per_sec": 4904.4,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-3",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1304952666"
+      ]
+     },
+     "kunpeng920": {
+      "machine": "kunpeng920",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.218410841,
+      "kernel": "5.15.0-191-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.282,
+      "cases_per_sec": 5252.7,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1218410841"
+      ]
+     },
+     "pi-4b-4": {
+      "machine": "pi-4b-4",
+      "status": "ok",
+      "problems": [],
+      "seconds": 2.313896264,
+      "kernel": "6.12.47+rpt-rpi-v8",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 3.502,
+      "cases_per_sec": 2765.9,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-1",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 2313896264"
+      ]
+     },
+     "firefly-9057": {
+      "machine": "firefly-9057",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.254605104,
+      "kernel": "5.4.0-216-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.367,
+      "cases_per_sec": 5101.2,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-6,9-127",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1254605104"
+      ]
+     },
+     "firefly-9067": {
+      "machine": "firefly-9067",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.733945646,
+      "kernel": "7.0.0-31-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 3.408,
+      "cases_per_sec": 3691.0,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1733945646"
+      ]
+     },
+     "firefly-9078": {
+      "machine": "firefly-9078",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.450307296,
+      "kernel": "5.15.0-186-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.542,
+      "cases_per_sec": 4412.9,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-63",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1450307296"
+      ]
+     },
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.715693322,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.99,
+      "cases_per_sec": 8942.4,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 715693322"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 2.724673151,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 4.06,
+      "cases_per_sec": 2348.9,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 2724673151"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.308,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4893.0,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_c3deb2a3/cases.bin --out cross_campaigns/m2_chain_3a/b_c3deb2a3/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 6400 条用例：SIGTRAP 6400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.001,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "zgc-9079": {
+      "ok": 6400
+     },
+     "kunpeng920": {
+      "ok": 6400
+     },
+     "pi-4b-4": {
+      "ok": 6400
+     },
+     "firefly-9057": {
+      "ok": 6400
+     },
+     "firefly-9067": {
+      "ok": 6400
+     },
+     "firefly-9078": {
+      "ok": 6400
+     },
+     "cortex-a720-9247": {
+      "ok": 6400
+     },
+     "cortex-a520-9247": {
+      "ok": 6400
+     },
+     "qemu-aarch64": {
+      "ok": 6400
+     }
+    },
+    "by_mode": {
+     "zgc-9079": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "kunpeng920": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "pi-4b-4": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "firefly-9057": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "firefly-9067": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "firefly-9078": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 3200
+      },
+      "stlf_chain": {
+       "ok": 1600
+      },
+      "flag_chain": {
+       "ok": 800
+      },
+      "cross_domain_chain": {
+       "ok": 800
+      }
+     }
+    },
+    "complete_rate": {
+     "zgc-9079": 1.0,
+     "kunpeng920": 1.0,
+     "pi-4b-4": 1.0,
+     "firefly-9057": 1.0,
+     "firefly-9067": 1.0,
+     "firefly-9078": 1.0,
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "zgc-9079": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "kunpeng920": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "pi-4b-4": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9057": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9067": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9078": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "pi-4b-4",
+     "qemu-aarch64",
+     "zgc-9079"
+    ],
+    "compared": 6400,
+    "agree": 6400,
+    "diverge": 0,
+    "explained": 0,
+    "unexplained": 0,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 6400,
+    "chains": 6400,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 6400
+     },
+     "cortex-a720-9247": {
+      "ok": 6400
+     },
+     "firefly-9057": {
+      "ok": 6400
+     },
+     "firefly-9067": {
+      "ok": 6400
+     },
+     "firefly-9078": {
+      "ok": 6400
+     },
+     "kunpeng920": {
+      "ok": 6400
+     },
+     "pi-4b-4": {
+      "ok": 6400
+     },
+     "qemu-aarch64": {
+      "ok": 6400
+     },
+     "zgc-9079": {
+      "ok": 6400
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "firefly-9057": "5.4.0-216-generic",
+     "firefly-9067": "7.0.0-31-generic",
+     "firefly-9078": "5.15.0-186-generic",
+     "kunpeng920": "5.15.0-191-generic",
+     "pi-4b-4": "6.12.47+rpt-rpi-v8",
+     "qemu-aarch64": "6.14.0-37-generic",
+     "zgc-9079": "6.6.51+rpt-rpi-2712"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "zgc-9079",
+    "kunpeng920",
+    "pi-4b-4",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": []
+   },
+   "replay_seconds": 0.0
+  },
+  "b_ea0a20ce": {
+   "bucket_id": "b_ea0a20ce",
+   "members": [
+    "zgc-9079",
+    "kunpeng920",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 4000,
+   "chains": 500,
+   "mode_quotas": {
+    "general_dep": 250,
+    "stlf_chain": 125,
+    "flag_chain": 63,
+    "cross_domain_chain": 62
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "zgc-9079": {
+      "machine": "zgc-9079",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.816185892,
+      "kernel": "6.6.51+rpt-rpi-2712",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.762,
+      "cases_per_sec": 4900.8,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-3",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 816185892"
+      ]
+     },
+     "kunpeng920": {
+      "machine": "kunpeng920",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.763805578,
+      "kernel": "5.15.0-191-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.614,
+      "cases_per_sec": 5236.9,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 763805578"
+      ]
+     },
+     "firefly-9057": {
+      "machine": "firefly-9057",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.784672742,
+      "kernel": "5.4.0-216-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.608,
+      "cases_per_sec": 5097.7,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-6,9-127",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 784672742"
+      ]
+     },
+     "firefly-9067": {
+      "machine": "firefly-9067",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.022322529,
+      "kernel": "7.0.0-31-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.619,
+      "cases_per_sec": 3912.7,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1022322529"
+      ]
+     },
+     "firefly-9078": {
+      "machine": "firefly-9078",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.907230592,
+      "kernel": "5.15.0-186-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.738,
+      "cases_per_sec": 4409.0,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-63",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 907230592"
+      ]
+     },
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.465344827,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.248,
+      "cases_per_sec": 8595.8,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 465344827"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.715277412,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 2.606,
+      "cases_per_sec": 2332.0,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1715277412"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.846,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4728.1,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_ea0a20ce/cases.bin --out cross_campaigns/m2_chain_3a/b_ea0a20ce/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 4000 条用例：SIGTRAP 4000",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.0,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "zgc-9079": {
+      "ok": 4000
+     },
+     "kunpeng920": {
+      "ok": 4000
+     },
+     "firefly-9057": {
+      "ok": 4000
+     },
+     "firefly-9067": {
+      "ok": 4000
+     },
+     "firefly-9078": {
+      "ok": 4000
+     },
+     "cortex-a720-9247": {
+      "ok": 4000
+     },
+     "cortex-a520-9247": {
+      "ok": 4000
+     },
+     "qemu-aarch64": {
+      "ok": 4000
+     }
+    },
+    "by_mode": {
+     "zgc-9079": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "kunpeng920": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "firefly-9057": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "firefly-9067": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "firefly-9078": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 2000
+      },
+      "stlf_chain": {
+       "ok": 1000
+      },
+      "flag_chain": {
+       "ok": 504
+      },
+      "cross_domain_chain": {
+       "ok": 496
+      }
+     }
+    },
+    "complete_rate": {
+     "zgc-9079": 1.0,
+     "kunpeng920": 1.0,
+     "firefly-9057": 1.0,
+     "firefly-9067": 1.0,
+     "firefly-9078": 1.0,
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "zgc-9079": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "kunpeng920": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9057": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9067": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9078": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "firefly-9078",
+     "kunpeng920",
+     "qemu-aarch64",
+     "zgc-9079"
+    ],
+    "compared": 4000,
+    "agree": 4000,
+    "diverge": 0,
+    "explained": 0,
+    "unexplained": 0,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 4000,
+    "chains": 4000,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 4000
+     },
+     "cortex-a720-9247": {
+      "ok": 4000
+     },
+     "firefly-9057": {
+      "ok": 4000
+     },
+     "firefly-9067": {
+      "ok": 4000
+     },
+     "firefly-9078": {
+      "ok": 4000
+     },
+     "kunpeng920": {
+      "ok": 4000
+     },
+     "qemu-aarch64": {
+      "ok": 4000
+     },
+     "zgc-9079": {
+      "ok": 4000
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "firefly-9057": "5.4.0-216-generic",
+     "firefly-9067": "7.0.0-31-generic",
+     "firefly-9078": "5.15.0-186-generic",
+     "kunpeng920": "5.15.0-191-generic",
+     "qemu-aarch64": "6.14.0-37-generic",
+     "zgc-9079": "6.6.51+rpt-rpi-2712"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "zgc-9079",
+    "kunpeng920",
+    "firefly-9057",
+    "firefly-9067",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": []
+   },
+   "replay_seconds": 0.0
+  },
+  "b_e7d9a61e": {
+   "bucket_id": "b_e7d9a61e",
+   "members": [
+    "zgc-9079",
+    "firefly-9057",
+    "firefly-9067",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 800,
+   "chains": 100,
+   "mode_quotas": {
+    "general_dep": 50,
+    "stlf_chain": 25,
+    "flag_chain": 13,
+    "cross_domain_chain": 12
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "zgc-9079": {
+      "machine": "zgc-9079",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.164456635,
+      "kernel": "6.6.51+rpt-rpi-2712",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.692,
+      "cases_per_sec": 4864.5,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-3",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 164456635"
+      ]
+     },
+     "firefly-9057": {
+      "machine": "firefly-9057",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.163657598,
+      "kernel": "5.4.0-216-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.858,
+      "cases_per_sec": 4888.3,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-6,9-127",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 163657598"
+      ]
+     },
+     "firefly-9067": {
+      "machine": "firefly-9067",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.244183414,
+      "kernel": "7.0.0-31-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.655,
+      "cases_per_sec": 3276.2,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 244183414"
+      ]
+     },
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.117558224,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.769,
+      "cases_per_sec": 6805.1,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 117558224"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.355091457,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.974,
+      "cases_per_sec": 2252.9,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 355091457"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.175,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4571.4,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_e7d9a61e/cases.bin --out cross_campaigns/m2_chain_3a/b_e7d9a61e/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 800 条用例：SIGTRAP 800",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.0,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "zgc-9079": {
+      "ok": 800
+     },
+     "firefly-9057": {
+      "ok": 800
+     },
+     "firefly-9067": {
+      "ok": 800
+     },
+     "cortex-a720-9247": {
+      "ok": 800
+     },
+     "cortex-a520-9247": {
+      "ok": 800
+     },
+     "qemu-aarch64": {
+      "ok": 800
+     }
+    },
+    "by_mode": {
+     "zgc-9079": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     },
+     "firefly-9057": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     },
+     "firefly-9067": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     },
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 400
+      },
+      "stlf_chain": {
+       "ok": 200
+      },
+      "flag_chain": {
+       "ok": 104
+      },
+      "cross_domain_chain": {
+       "ok": 96
+      }
+     }
+    },
+    "complete_rate": {
+     "zgc-9079": 1.0,
+     "firefly-9057": 1.0,
+     "firefly-9067": 1.0,
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "zgc-9079": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9057": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9067": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9057",
+     "firefly-9067",
+     "qemu-aarch64",
+     "zgc-9079"
+    ],
+    "compared": 800,
+    "agree": 800,
+    "diverge": 0,
+    "explained": 0,
+    "unexplained": 0,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 800,
+    "chains": 800,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 800
+     },
+     "cortex-a720-9247": {
+      "ok": 800
+     },
+     "firefly-9057": {
+      "ok": 800
+     },
+     "firefly-9067": {
+      "ok": 800
+     },
+     "qemu-aarch64": {
+      "ok": 800
+     },
+     "zgc-9079": {
+      "ok": 800
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "firefly-9057": "5.4.0-216-generic",
+     "firefly-9067": "7.0.0-31-generic",
+     "qemu-aarch64": "6.14.0-37-generic",
+     "zgc-9079": "6.6.51+rpt-rpi-2712"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "zgc-9079",
+    "firefly-9057",
+    "firefly-9067",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": []
+   },
+   "replay_seconds": 0.0
+  },
+  "b_d1f70ac4": {
+   "bucket_id": "b_d1f70ac4",
+   "members": [
+    "kunpeng920",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 960,
+   "chains": 120,
+   "mode_quotas": {
+    "general_dep": 60,
+    "stlf_chain": 30,
+    "flag_chain": 15,
+    "cross_domain_chain": 15
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "kunpeng920": {
+      "machine": "kunpeng920",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.184784219,
+      "kernel": "5.15.0-191-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.896,
+      "cases_per_sec": 5195.2,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63",
+       "共执行 960 条用例：SIGTRAP 960",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 184784219"
+      ]
+     },
+     "firefly-9078": {
+      "machine": "firefly-9078",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.223069302,
+      "kernel": "5.15.0-186-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.917,
+      "cases_per_sec": 4303.6,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-63",
+       "共执行 960 条用例：SIGTRAP 960",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 223069302"
+      ]
+     },
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.132578429,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.885,
+      "cases_per_sec": 7241.0,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 960 条用例：SIGTRAP 960",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 132578429"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.420074597,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.077,
+      "cases_per_sec": 2285.3,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 960 条用例：SIGTRAP 960",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 420074597"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.207,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4637.7,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_d1f70ac4/cases.bin --out cross_campaigns/m2_chain_3a/b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 960 条用例：SIGTRAP 960",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.0,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "kunpeng920": {
+      "ok": 960
+     },
+     "firefly-9078": {
+      "ok": 960
+     },
+     "cortex-a720-9247": {
+      "ok": 960
+     },
+     "cortex-a520-9247": {
+      "ok": 960
+     },
+     "qemu-aarch64": {
+      "ok": 960
+     }
+    },
+    "by_mode": {
+     "kunpeng920": {
+      "general_dep": {
+       "ok": 480
+      },
+      "stlf_chain": {
+       "ok": 240
+      },
+      "flag_chain": {
+       "ok": 120
+      },
+      "cross_domain_chain": {
+       "ok": 120
+      }
+     },
+     "firefly-9078": {
+      "general_dep": {
+       "ok": 480
+      },
+      "stlf_chain": {
+       "ok": 240
+      },
+      "flag_chain": {
+       "ok": 120
+      },
+      "cross_domain_chain": {
+       "ok": 120
+      }
+     },
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 480
+      },
+      "stlf_chain": {
+       "ok": 240
+      },
+      "flag_chain": {
+       "ok": 120
+      },
+      "cross_domain_chain": {
+       "ok": 120
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 480
+      },
+      "stlf_chain": {
+       "ok": 240
+      },
+      "flag_chain": {
+       "ok": 120
+      },
+      "cross_domain_chain": {
+       "ok": 120
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 480
+      },
+      "stlf_chain": {
+       "ok": 240
+      },
+      "flag_chain": {
+       "ok": 120
+      },
+      "cross_domain_chain": {
+       "ok": 120
+      }
+     }
+    },
+    "complete_rate": {
+     "kunpeng920": 1.0,
+     "firefly-9078": 1.0,
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "kunpeng920": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "firefly-9078": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9078",
+     "kunpeng920",
+     "qemu-aarch64"
+    ],
+    "compared": 960,
+    "agree": 959,
+    "diverge": 1,
+    "explained": 0,
+    "unexplained": 1,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 960,
+    "chains": 960,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 960
+     },
+     "cortex-a720-9247": {
+      "ok": 960
+     },
+     "firefly-9078": {
+      "ok": 960
+     },
+     "kunpeng920": {
+      "ok": 960
+     },
+     "qemu-aarch64": {
+      "ok": 960
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "firefly-9078": "5.15.0-186-generic",
+     "kunpeng920": "5.15.0-191-generic",
+     "qemu-aarch64": "6.14.0-37-generic"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "kunpeng920",
+    "firefly-9078",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [
+     19
+    ],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": [
+     {
+      "case": 19,
+      "seq_id": 2,
+      "env_idx": 3,
+      "mode": "general_dep",
+      "contains_kp920_watch": true,
+      "category": "kp920_watch",
+      "majority": [
+       "cortex-a520-9247",
+       "cortex-a720-9247",
+       "qemu-aarch64"
+      ],
+      "tie": false,
+      "groups": [
+       [
+        "cortex-a520-9247",
+        "cortex-a720-9247",
+        "qemu-aarch64"
+       ],
+       [
+        "firefly-9078",
+        "kunpeng920"
+       ]
+      ],
+      "fields": [
+       "out_nzcv"
+      ],
+      "asm": "st3 { v18.d, v19.d, v20.d }[0], [x13], x15 ; fmlal v18.4s, v10.4h, v13.h[2] ; frintp d18, d10 ; ucvtf h27, xzr ; fmaxnm h10, h27, h19 ; ld2 { v6.h, v7.h }[4], [x24], x15 ; stur b28, [x26, #2] ; fcvtzs d30, d10, #64 ; fcvtpu h1, h6 ; ld2 { v13.b, v14.b }[8], [x26] ; cls x4, x17 ; fmax v13.8h, v1.8h, v30.8h ; frintn h26, h1 ; fjcvtzs w17, d1"
+     }
+    ]
+   },
+   "replay_kp920": {
+    "out_dir": "m2_chain/replay_3a_kp920/b_d1f70ac4",
+    "reps": 5,
+    "verdicts": {
+     "DETERMINISTIC": 1
+    },
+    "failed_machines": [],
+    "elapsed_seconds": 2.062,
+    "cases": [
+     {
+      "case": 19,
+      "verdict": "DETERMINISTIC",
+      "flaky": [],
+      "orig_mismatch": [],
+      "groups": [
+       [
+        "kunpeng920",
+        "firefly-9078"
+       ],
+       [
+        "cortex-a720-9247",
+        "cortex-a520-9247",
+        "qemu-aarch64"
+       ]
+      ],
+      "contains_kp920_watch": true,
+      "mode": "general_dep",
+      "seq_id": 2,
+      "env_idx": 3,
+      "asm": "st3 { v18.d, v19.d, v20.d }[0], [x13], x15 ; fmlal v18.4s, v10.4h, v13.h[2] ; frintp d18, d10 ; ucvtf h27, xzr ; fmaxnm h10, h27, h19 ; ld2 { v6.h, v7.h }[4], [x24], x15 ; stur b28, [x26, #2] ; fcvtzs d30, d10, #64 ; fcvtpu h1, h6 ; ld2 { v13.b, v14.b }[8], [x26] ; cls x4, x17 ; fmax v13.8h, v1.8h, v30.8h ; frintn h26, h1 ; fjcvtzs w17, d1"
+     }
+    ],
+    "sampled": [
+     19
+    ]
+   },
+   "replay_seconds": 2.106
+  },
+  "b_01a18228": {
+   "bucket_id": "b_01a18228",
+   "members": [
+    "firefly-9067",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 1440,
+   "chains": 180,
+   "mode_quotas": {
+    "general_dep": 90,
+    "stlf_chain": 45,
+    "flag_chain": 23,
+    "cross_domain_chain": 22
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "firefly-9067": {
+      "machine": "firefly-9067",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.394024428,
+      "kernel": "7.0.0-31-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.869,
+      "cases_per_sec": 3654.6,
+      "log": [
+       "pin_cpu: 没有配置（这台机器不绑核）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95",
+       "共执行 1440 条用例：SIGTRAP 1440",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 394024428"
+      ]
+     },
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.176259469,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 0.939,
+      "cases_per_sec": 8169.8,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 1440 条用例：SIGTRAP 1440",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 176259469"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.626663392,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.36,
+      "cases_per_sec": 2297.9,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 1440 条用例：SIGTRAP 1440",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 626663392"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.308,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4675.3,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_01a18228/cases.bin --out cross_campaigns/m2_chain_3a/b_01a18228/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 1440 条用例：SIGTRAP 1440",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.0,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "firefly-9067": {
+      "ok": 1440
+     },
+     "cortex-a720-9247": {
+      "ok": 1440
+     },
+     "cortex-a520-9247": {
+      "ok": 1440
+     },
+     "qemu-aarch64": {
+      "ok": 1440
+     }
+    },
+    "by_mode": {
+     "firefly-9067": {
+      "general_dep": {
+       "ok": 720
+      },
+      "stlf_chain": {
+       "ok": 360
+      },
+      "flag_chain": {
+       "ok": 184
+      },
+      "cross_domain_chain": {
+       "ok": 176
+      }
+     },
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 720
+      },
+      "stlf_chain": {
+       "ok": 360
+      },
+      "flag_chain": {
+       "ok": 184
+      },
+      "cross_domain_chain": {
+       "ok": 176
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 720
+      },
+      "stlf_chain": {
+       "ok": 360
+      },
+      "flag_chain": {
+       "ok": 184
+      },
+      "cross_domain_chain": {
+       "ok": 176
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 720
+      },
+      "stlf_chain": {
+       "ok": 360
+      },
+      "flag_chain": {
+       "ok": 184
+      },
+      "cross_domain_chain": {
+       "ok": 176
+      }
+     }
+    },
+    "complete_rate": {
+     "firefly-9067": 1.0,
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "firefly-9067": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "firefly-9067",
+     "qemu-aarch64"
+    ],
+    "compared": 1440,
+    "agree": 1440,
+    "diverge": 0,
+    "explained": 0,
+    "unexplained": 0,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 1440,
+    "chains": 1440,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 1440
+     },
+     "cortex-a720-9247": {
+      "ok": 1440
+     },
+     "firefly-9067": {
+      "ok": 1440
+     },
+     "qemu-aarch64": {
+      "ok": 1440
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "firefly-9067": "7.0.0-31-generic",
+     "qemu-aarch64": "6.14.0-37-generic"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "firefly-9067",
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": []
+   },
+   "replay_seconds": 0.0
+  },
+  "b_e7526744": {
+   "bucket_id": "b_e7526744",
+   "members": [
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "cases": 2400,
+   "chains": 300,
+   "mode_quotas": {
+    "general_dep": 150,
+    "stlf_chain": 75,
+    "flag_chain": 38,
+    "cross_domain_chain": 37
+   },
+   "cases_sha256_16": null,
+   "run": {
+    "machines": {
+     "cortex-a720-9247": {
+      "machine": "cortex-a720-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.289827573,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.037,
+      "cases_per_sec": 8280.8,
+      "log": [
+       "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+       "共执行 2400 条用例：SIGTRAP 2400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 289827573"
+      ]
+     },
+     "cortex-a520-9247": {
+      "machine": "cortex-a520-9247",
+      "status": "ok",
+      "problems": [],
+      "seconds": 1.049237598,
+      "kernel": "6.1.44-cix-build-generic",
+      "reused": true,
+      "kind": "machine",
+      "wall_seconds": 1.694,
+      "cases_per_sec": 2287.4,
+      "log": [
+       "pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）",
+       "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4",
+       "共执行 2400 条用例：SIGTRAP 2400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+       "elapsed_ns: 1049237598"
+      ]
+     },
+     "qemu-aarch64": {
+      "machine": "qemu-aarch64",
+      "status": "ok",
+      "problems": [],
+      "seconds": 0.502,
+      "kernel": "6.14.0-37-generic",
+      "reused": true,
+      "kind": "emulator",
+      "cpu": "max",
+      "cases_per_sec": 4780.9,
+      "log": [
+       "cpu: max",
+       "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+       "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_e7526744/cases.bin --out cross_campaigns/m2_chain_3a/b_e7526744/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+       "共执行 2400 条用例：SIGTRAP 2400",
+       "不写内存记录（--mem none）",
+       "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+      ]
+     }
+    },
+    "wall_seconds": 0.0,
+    "failed": []
+   },
+   "outcomes": {
+    "by_machine": {
+     "cortex-a720-9247": {
+      "ok": 2400
+     },
+     "cortex-a520-9247": {
+      "ok": 2400
+     },
+     "qemu-aarch64": {
+      "ok": 2400
+     }
+    },
+    "by_mode": {
+     "cortex-a720-9247": {
+      "general_dep": {
+       "ok": 1200
+      },
+      "stlf_chain": {
+       "ok": 600
+      },
+      "flag_chain": {
+       "ok": 304
+      },
+      "cross_domain_chain": {
+       "ok": 296
+      }
+     },
+     "cortex-a520-9247": {
+      "general_dep": {
+       "ok": 1200
+      },
+      "stlf_chain": {
+       "ok": 600
+      },
+      "flag_chain": {
+       "ok": 304
+      },
+      "cross_domain_chain": {
+       "ok": 296
+      }
+     },
+     "qemu-aarch64": {
+      "general_dep": {
+       "ok": 1200
+      },
+      "stlf_chain": {
+       "ok": 600
+      },
+      "flag_chain": {
+       "ok": 304
+      },
+      "cross_domain_chain": {
+       "ok": 296
+      }
+     }
+    },
+    "complete_rate": {
+     "cortex-a720-9247": 1.0,
+     "cortex-a520-9247": 1.0,
+     "qemu-aarch64": 1.0
+    },
+    "complete_rate_by_mode": {
+     "cortex-a720-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "cortex-a520-9247": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     },
+     "qemu-aarch64": {
+      "general_dep": 1.0,
+      "stlf_chain": 1.0,
+      "flag_chain": 1.0,
+      "cross_domain_chain": 1.0
+     }
+    },
+    "incomplete": []
+   },
+   "diff": {
+    "machines": [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    "compared": 2400,
+    "agree": 2400,
+    "diverge": 0,
+    "explained": 0,
+    "unexplained": 0,
+    "no_peer": 0,
+    "anomalies": 0,
+    "mem_bad": 0,
+    "overlap": 0,
+    "unchecked": 2400,
+    "chains": 2400,
+    "unsupported": 0,
+    "outcome_by_machine": {
+     "cortex-a520-9247": {
+      "ok": 2400
+     },
+     "cortex-a720-9247": {
+      "ok": 2400
+     },
+     "qemu-aarch64": {
+      "ok": 2400
+     }
+    },
+    "kernel": {
+     "cortex-a520-9247": "6.1.44-cix-build-generic",
+     "cortex-a720-9247": "6.1.44-cix-build-generic",
+     "qemu-aarch64": "6.14.0-37-generic"
+    },
+    "whitelist_files": [
+     {
+      "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain/empty_whitelist.jsonl",
+      "entries": 0
+     }
+    ]
+   },
+   "replay_machines": [
+    "cortex-a720-9247",
+    "cortex-a520-9247",
+    "qemu-aarch64"
+   ],
+   "classify": {
+    "kp920_watch": [],
+    "other": [],
+    "fields_other": {},
+    "modes_other": {},
+    "with_watch_other": 0,
+    "records": []
+   },
+   "replay_seconds": 0.0
+  }
+ }
+}

@@ -1,22 +1,24 @@
 # el0_mvp：单机 EL0 最小执行与采集通路
 
-> **现状（2026-12-25）与接手时先读什么**
+> **现状（2026-12-29）与接手时先读什么**
 >
 > - **已做完**：任务一、二（模板库，封板）；任务三（单机通路，第 2–9 节）；阶段 0 / 1（按支持集合分桶的多机对拍，第 10 节）、
 >   阶段 2 / 3（参考模型 `qemu-aarch64`，第 11 节）——这一版是已封板的 **M1** 基线（`cross/`，指纹清单 `machines/cross_frozen.sha256`）；
 >   任务四“步骤一”“步骤 1.5”；任务六（M2 阶段 2）的全部子任务 0–6——子任务 0–2 的改动散在第 4、6、7、9–12 节和
->   `s2_boundary/report.md` 第 1–3 节，任务 3–6 在第 13 节和报告第 5 节。
-> - **最新一轮**是第 13 节：骨架池、环境画像、差异回放、两阶段边界压测；全部数字、表格和分析在 `s2_boundary/report.md`。
+>   `s2_boundary/report.md` 第 1–3 节，任务 3–6 在第 13 节和报告第 5 节；**任务七（M2-a：多指令依赖链生成器、序列级检查、Stage 3A）在第 14 节，
+>   数字在 `m2_chain/report_3a.md`。**
+> - **最新一轮**是第 14 节：2,000 条链 × 8 组环境 = 16,000 条多指令用例，8 台真机 + QEMU 全部完整执行，不带白名单对拍 15,999 条一致、
+>   1 条分歧（已知的两台鲲鹏 920 上 `FJCVTZS` 的 Z 标志差异在链末级联，回放 DETERMINISTIC 5/5）。
 > - **挂着的**在第 12 节的问题队列。其中鲲鹏 920 的 `FJCVTZS` 在现行 Arm ARM 下 Z 标志不符，但 2017-12 版 Arm ARM 的伪代码与它一致；用户 2026-12-25 定不写进白名单，保留为待核实差异（不称“厂商已确认的 bug”）。
 > - **下一步**：没有新的任务书，等用户发话。路线规划在桌面的 `M1_12-23遗留问题和下一步计划.md`；任务书在上一级目录。
-> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 13 节 → `s2_boundary/report.md` 的开头和第 5 节；
->   需要某一阶段的细节再回头看对应的小节。
+> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 14 节 → `m2_chain/report_3a.md` → 需要单指令阶段 2 的细节再看第 13 节与 `s2_boundary/report.md`。
+> - 项目现在是 Git 仓库（远端 `origin/main`）；改代码前先看 `git status`，不要重写历史或强推。`cross_campaigns/m2_chain_3a/` 有 212 MB，要提交的话先想好要不要走 LFS。
 
 对应任务三的第 1–3 步：**硬件能力探测 → 执行器自检 → 单指令全量生成、执行与采集**。
 
 - 输入是封板的 `../template_builder/output/a64_templates_v1.jsonl`，只读；`template_builder/` 里的文件一律不改。
-- 本轮只做单指令（`insn_count = 1`）。差分对比有两层：多台真机之间对拍（第 10 节），以及与参考模型 `qemu-aarch64` 对拍（第 11 节）。
-  没有多指令链的生成、变异引擎（执行器本身能跑多条指令，自检里有两条多指令用例）；SVE / SME 的状态只留了扩展位。
+- 单指令用例（`insn_count = 1`）见第 10、11、13 节；多指令依赖链（任务七，`insn_count` 1–16）见第 14 节。差分对比有两层：多台真机之间对拍（第 10 节），
+  以及与参考模型 `qemu-aarch64` 对拍（第 11 节）。还没有变异引擎（M3）；SVE / SME 的状态只留了扩展位。
 - 首次跑通的机器：`zgc-9079`（树莓派 5，Cortex-A76 r4p1，Linux 6.6.51，16KB 页）。
 
 ## 1. 目录与各文件职责
@@ -47,7 +49,8 @@ el0_mvp/
 ├── gen/
 │   ├── gen_single.py             profile 子命令：探针的原始读数 → 离线推导 → 特性档案；gen 子命令：模板 → 单指令用例（暂存队列与访存对齐规则读 sidecar）
 │   ├── build_semantics.py *      sidecar 的生成器：模板库 + Arm 机读规范的各指令页 → data/instruction_semantics_v1.jsonl / .md；--check 核对可复现
-│   ├── insn_utils.py      *      纯函数（不做任何 I/O）：按位域填寄存器、取骨架、校验一条编码、打包 TestCase 之前的结构化中间表示；给步骤 3 复用
+│   ├── insn_utils.py      *      纯函数（不做任何 I/O）：按位域填寄存器、取骨架、校验一条编码、打包 TestCase 之前的结构化中间表示；
+│   │                              多指令序列的 check_seq / build_seq_ir / pack_seq_ir（第 14 节）；给步骤 3 复用
 │   ├── decode_gates.py    *      纯函数（不做任何 I/O）：规范解码段里 if … then EndOfDecode(Decode_UNDEF) 条件的解析与求值——按 32 位编码、
 │   │                              按特性集判断一条编码是不是未定义的（第 13.5 节）
 │   ├── build_skeleton_pool.py *   离线 4 字节骨架池（第 13.2 节）：每条模板的非寄存器位域骨架，boundary / random 两类槽位
@@ -55,15 +58,19 @@ el0_mvp/
 │   ├── env_profiles.py    *      环境画像与配方（第 13.3 节）：按指令类别路由、地址引擎、数据极值、FPCR / NZCV 档位，把骨架实例化成 888 字节 TestCase
 │   ├── replay_diffs.py    *      差异回放（第 13.4 节）：把未解释的分歧抽出来，在参与的各台机器上独立跑若干遍，出 replay_report.md / replay.json
 │   ├── run_s2_stages.py   *      两阶段单指令边界压测的调度（第 13.6 节）：生成、分发、执行、对拍、回放、删盘；产物在 cross_campaigns/s2_boundary/
+│   ├── gen_chain.py       *      多指令依赖链生成器（第 14 节）：零 llvm-mc，4 种模式 × 8 组环境，桶锚点轮询与覆盖率；热路径只读骨架池与 sidecar
+│   ├── run_chain_3a.py    *      Stage 3A 的编排（第 14 节）：8 台真机 + QEMU 各跑 1 遍（--mem none）、不带白名单对拍、分歧两分类与回放、吞吐表 → m2_chain/
 │   ├── inspect_results.py        用例 + 结果 → summary.md
-│   ├── show_case.py       *      把某一条用例翻译成人能读的文本：指令、代码页、执行前、执行后
+│   ├── show_case.py       *      把某一条用例翻译成人能读的文本：指令、代码页、执行前、执行后（多指令序列逐步打印并标出锚点）
 │   ├── gen_buckets.py     *      动态分桶出包：每条模板看它被哪些成员支持，支持集合相同的合成一个桶，桶名是成员集合的哈希
 │   ├── run_buckets.py     *      把桶的用例用 tar over ssh 分发到成员真机执行（按连接表绑核），取回结果
 │   ├── diff_results.py    *      多机对拍：任意多台机器的结果逐条比较、按签名分组、标出少数派，白名单解释已知的合法差异
 │   └── fault_cases.py     *      23 条硬编码故障用例，用来验证故障采集通路
 ├── tests/
 │   ├── test_whitelist.py  *      白名单与 QEMU 型号防呆的回归测试：不传参数 69 项，加 --qemu-a76-result 70 项；仓库里不放结果文件
-│   ├── test_insn_utils.py *      gen/insn_utils.py 的回归测试（35 项）：全库编码回环、约束求值器交叉核对、已有样本的合规性、中间表示与打包、拆位规则
+│   ├── test_insn_utils.py *      gen/insn_utils.py 的回归测试（46 项）：全库编码回环、约束求值器交叉核对、已有样本的合规性、中间表示与打包、拆位规则、
+│   │                              多指令序列（S 组 11 项：必填的 code_base_offset、8 条不变量的反例、由元数据重建、本机 QEMU 真跑）
+│   ├── test_gen_chain.py  *      gen/gen_chain.py 的回归测试（12 项；含 2,000 条链的足量生成与本机 QEMU 真跑，GEN_CHAIN_FAST=1 跳过足量那几项）
 │   ├── test_insn_operands.py *    gen/insn_utils.py 的操作数与寻址解析（41 项）
 │   ├── test_skeleton_pool.py *    gen/build_skeleton_pool.py 的回归测试（24 项；加 --pool-dir s2_boundary/skeleton_pool 再核对带在目录里的逐字节相同）
 │   ├── test_env_profiles.py *     gen/env_profiles.py 的回归测试（34 项）
@@ -104,6 +111,17 @@ el0_mvp/
 │   ├── diffs/<批次>/             未解释分歧的回放现场：mini_cases.bin、results/、replay_report.md、replay.json（没有未解释分歧时没有这个目录）；
 │   │                                    2b-p2-r03-b_d1f70ac4/ 下另有 replay_with_qemu/、fjcvtzs_probe/（FJCVTZS 分歧的 QEMU 结果、13 种输入的定向实验）
 │   └── superseded_run1_2026-12-25T03/   第一轮（熔断的那一轮）留下的小文件：批次日志、对拍报告、熔断那批的回放报告、QEMU 浓缩子集报告
+├── cross_campaigns/m2_chain_3a/ *  任务七的 Stage 3A 用例（第 14 节）：6 个桶、2,000 条链 × 8 组环境 = 16,000 条多指令用例，连同 8 台真机 + QEMU 的结果（212 MB）
+│   └── b_<8 位十六进制>/          桶目录：bucket.json（成员、模式配额、独占 / 公共池大小）、cases.bin、cases_meta.jsonl（任务书 4.2 的字段 + 兼容键 + steps[]）、
+│       ├── results/<machine_id>.bin / .log / .run.json   结果、执行器输出、运行情况（用时、吞吐、内核）
+│       └── diff_3a.md / diff_3a.json                     不带白名单的对拍报告与逐条 JSON
+├── m2_chain/             *      任务七的报告与汇总（第 14 节）
+│   ├── report_3a.md      *      任务七的报告：任务 0、生成器、吞吐、分歧台账、收尾、偏离与决定
+│   ├── gen_stats.json           生成统计：分桶配额、覆盖率、锚点使用、依赖密度、各类计数器
+│   ├── run_3a.json / .md        Stage 3A 的汇总：逐桶逐机的用时 / 吞吐 / 完整率 / 一致与分歧 / 分类 / 回放结论（gen/run_chain_3a.py 写的）
+│   ├── run_3a_exec_pass.log     真机执行那一轮的屏幕输出
+│   ├── empty_whitelist.jsonl    空文件：3A 对拍用的“白名单”（不带白名单 = 指向它）
+│   └── replay_3a_kp920/<桶>/    (a) 类（鲲鹏 FJCVTZS 级联）分歧的回放现场：mini_cases.bin、results/、replay_report.md、replay.json；(b) 类为 0，没有 replay_3a/
 ├── s2_boundary/
 │   ├── report.md          *      阶段 2 的汇报（任务六第 8 节要求的各项数字：骨架池摘要、回放自证、Stage 2A / 2B 实验总表）
 │   ├── whitelist_proposals.jsonl          白名单提案（调度脚本发现它存在且非空时，对拍把它当追加白名单用）；现在没有这个文件
@@ -1171,7 +1189,8 @@ SM3、SM4、SHA3、SHA512；剩下的 7 条是 UDF 用例，只差一个 `si_cod
 | `tests/test_decode_gates.py` | 36 | 解码段条件的解析、求值、模板一级归纳；拿真的规范页、模板库、sidecar、骨架池核对；调度脚本按桶过滤；QEMU 浓缩子集按去掉编号的哈希对回 Stage 2A（含真跑本机 QEMU） |
 | `tests/test_skeleton_pool.py` | 24 | 骨架池：范围与分类、每条骨架重新送 llvm-mc、可行性、可复现（加 `--pool-dir s2_boundary/skeleton_pool` 再核对带在目录里的逐字节相同） |
 | `tests/test_env_profiles.py` | 34 | 环境画像与配方 |
-| `tests/test_insn_utils.py` | 35 | `gen/insn_utils.py`（含拆位规则的 llvm-mc 翻转核对） |
+| `tests/test_insn_utils.py` | 46 | `gen/insn_utils.py`（含拆位规则的 llvm-mc 翻转核对；任务七加的多指令序列 S 组 11 项，第 14 节） |
+| `tests/test_gen_chain.py` | 12 | 多指令依赖链生成器（第 14.7 节） |
 | `tests/test_insn_operands.py` | 41 | 操作数与寻址解析 |
 | `tests/test_replay_selfproof.py` | 13 | 回放的 1-bit 篡改自证（加 `--machines` 让真机参与） |
 | `tests/test_whitelist.py` | 69（+1 组） | 白名单治理字段；`--qemu-a76-result` 那一组不传就跳过 |
@@ -1190,4 +1209,93 @@ python3 -I -B gen/run_s2_stages.py --stage 2a --qemu-only --out-dir /tmp/<目录
 python3 -I -B gen/run_s2_stages.py --stage 2a                # 8 台真机 + QEMU（需要 ssh-agent 提供密钥）
 python3 -I -B gen/run_s2_stages.py --stage 2b                # 45 分钟预算；QEMU 浓缩子集在后台
 python3 -I -B gen/run_s2_stages.py --stage qemu-subset       # 只重跑 QEMU 浓缩子集，与最近一次 Stage 2A 的结果逐条比
+```
+
+## 14. 任务七（M2-a）：多指令依赖链生成器、序列级检查、Stage 3A（2026-12-29）
+
+对应《ARM功能性模糊测试，任务七.md》。全部数字、表格、分歧台账和收尾核对在 `m2_chain/report_3a.md`；这里写做法、规则和复现命令。
+冻结区（`template_builder/`、`runner/`、`common/`、`cross/b01`–`b05`、`cross/faults`、`cross/whitelist.jsonl`、`cross_campaigns/all7_smoke/`、`s2_boundary/`）
+一个字节没动，骨架池只读复用。
+
+### 14.1 一条链是怎么来的
+
+骨架池（只读）→ 按桶分出的**独占池**（支持集合恰好等于桶成员的有效模板，锚点只能从这里取）与**公共池**（成员都支持的）→ 多指令主轨去掉 UDF 1 条与
+独占访问族 24 条（有效活跃池 1088 条）→ `gen/gen_chain.py` 两阶段：**规划 + 材料化**（寄存器角色分配、每步选骨架、`check_insn(policy="main")`、
+按成员的特性过解码段条件，与环境无关）→ 与 **8 组环境**逐一绑定（寄存器初值、FPCR、标志位、种子、访存锚点）→ `build_seq_ir` → `check_seq` →
+`pack_seq_ir` → 888 字节 `TestCase`（`code[L]` 是 BRK #0）。每个 seq_ir 独立过 `check_seq`，某个环境过不了就按确定性的顺序把锚点挪到附近的合法点重验，
+仍不过就整条链换随机数重新规划（最多 40 次）。同一种子生成的 `cases.bin` / `cases_meta.jsonl` 逐字节相同。
+
+### 14.2 序列级检查：`gen/insn_utils.py` 的 `check_seq` / `build_seq_ir` / `pack_seq_ir`
+
+`check_seq(seq_ir, templates_by_uid, semantics_by_uid, *, code_page_size=4096, code_base_offset)` → `(ok, errors)`，`code_base_offset` 是**必填**的关键字参数
+（runner 的序言 8 字节，任务 0 核实；不给默认值 0，免得有人拿 0 当真值）。8 条不变量：长度 1–16；每步过 `check_insn(policy="main")`；没有 UDF /
+独占访问族 / 暂存队列里的模板；各步的写 ∩ 基址 ∪ 变址 ∪ {SP} = ∅（回写寄存器自己的那次回写除外）；回写寄存器每条回写指令一个、用它之前没被写过、
+不当基址 / 变址；访存落点与对齐——有效区间在 `[0x0100, 0xFF00)` 里，跨度取 sidecar 的 `access_bytes`、否则按指令类别推算、否则按 64 字节包络且 16 字节对齐；
+PC 相对加载的落点 `code_base_offset + 4k + pc_imm` 在代码页里；初始 SP 16 字节对齐且在 `[0x1000, 0xF000]` 里。
+`build_seq_ir` 与 `pack_seq_ir` 都调用 `check_seq`，有问题就拒绝打包。单指令 API 与测试完全兼容（`test_insn_utils.py` 35 → 46 项，`test_insn_operands.py` 41 项不变）。
+
+寄存器角色（`reg_roles`）：SP 只读（初值 `sandbox + 0xC000`）；`base_regs` 2 个、`idx_reg` 1 个、`wb_regs` ≤ 2、`hot_x` / `hot_v` 各 4 个，偶数号的 X 在 X0–X28 里取，
+基址 / 变址 / 回写三者互不相交。寻址模型：不回写的访存基址只能是 `base_regs[0]` / `[1]`，同一基址上要求对齐的访存偏移满足 `(off − ref) % align == 0`、
+各步偏移与参考偏移之差不超过 0x1D00；绑定时 `base = 锚点 − ref`，所以每一步 `ea = 锚点 + (off − ref)`，锚点在环境里取。
+
+### 14.3 四种模式（`gen/gen_chain.py --mode` 由桶配额决定）
+
+| 模式 | 长度 | 做法 |
+|---|---|---|
+| `general_dep` | 6–16，2 个锚点 | 前半段至少 1 条慢指令（独占 / 原子 / acq_rel / 多寄存器访存），骨架 70% boundary / 30% random，读 45% 近距 RAW / 30% 远距 / 15% 热 / 10% 冷，写 75% 热 / 25% 冷且 25% WAW，每链 ≤ 2 条回写 |
+| `stlf_chain` | 4–8，1 个锚点 | 写 → 读的别名对：exact / sub / partial 三类重叠按链序号分层（4 : 3 : 3），70% 双基址（`base_1 = (ea_store + delta) − imm_l`）/ 30% 同基址直连（`imm_l − imm_s == delta`，联合枚举能配上的 (写, 读, delta)） |
+| `flag_chain` | 4–10，1 个锚点 | flag_set → flag_use 单元 ≥ 2 个，单元内 70% 近距 RAW，链首 ≥ 1 个锚点 |
+| `cross_domain_chain` | 4–10，1 个锚点 | x_a → V 寄存器 → x_b → 消费 → 整数 的往返 ≥ 2 次（L = 4 时省掉末尾那条整数指令） |
+
+配额（任务书 4.1）：b_c3deb2a3 800、b_ea0a20ce 500、b_e7d9a61e 100、b_d1f70ac4 120、b_01a18228 180、b_e7526744 300 = 2,000 条链；
+逐桶模式配额相加为 `general_dep` 1,000 / `stlf_chain` 500 / `flag_chain` 252 / `cross_domain_chain` 248，实际生成按逐桶表执行；任务书 4.1 的合计行
+写 251 / 249，与逐桶表不一致，以实际值为准。
+`case_id = seq_id × 8 + env_idx`，`seed = sha256_u64(20261225, bucket_id, seq_id, env_idx)`。8 组环境：Env 0 整数极值、Env 1 浮点四通道极值、
+Env 2 同 Env 1 的数据 + 舍入模式扫频、Env 3 FZ / FZ16（全员有 FP16 的桶才交替 FZ16）、Env 4 缓存行 / 页边界 + NZCV 扫频、Env 5–7 随机。
+`KP920_WATCH_UIDS = {FJCVTZS_32D_float2int}` 固定：含它的链标 `contains_kp920_watch`，不进白名单也不排除。llvm-mc 只在全部生成之后调用一次做反汇编核对
+（生成 2,000 条链 17.8 秒，llvm-mc 0.06 秒 / 2 次）。
+
+### 14.4 Stage 3A：`gen/run_chain_3a.py` → `cross_campaigns/m2_chain_3a/` + `m2_chain/`
+
+- 执行走 `gen/replay_diffs.py` 的 `run_remote` / `run_local_qemu`（`--mem none`，每台 1 遍；单指令的 `gen/run_buckets.py` 与 `cross/qemu/run_qemu.sh` 未改，
+  它们默认 `--mem sparse`）。目标机上只推 `cases.bin` + `bucket.json`，路径 `~/el0_mvp/cross_campaigns/m2_chain_3a/<桶>/<机器>/`，取回结果后就删、空目录一路收掉；
+  结果核对文件头（机器代号、条数、用例集哈希）与每条记录的 magic / case_id；已在 `results/` 里且核对无误的结果默认复用。
+- 对拍：`gen/diff_results.py --whitelist m2_chain/empty_whitelist.jsonl`（空文件 = 不带白名单）。未解释的分歧分两类：(a) `contains_kp920_watch` 且少数派恰好是
+  两台鲲鹏 920 → 每桶按 `seq_id` 均匀抽样回放；(b) 其余全部回放 5 遍（`--mem sparse`）。回放只用本轮参与的机器（`--qemu-only` 就只有 QEMU）。
+  各机非正常结束的用例逐条列出信号与停在第几步；出现 SIGSEGV / SIGBUS / SIGILL 即闭环红线，脚本醒目提示并回放。
+- 结果：16,000 条全部完整执行（35 个桶 × 机器组合、四种模式都是 100%），不带白名单对拍一致 15,999、分歧 1（b_d1f70ac4 case 19：鲲鹏 920 的 `FJCVTZS` Z 标志差异
+  在链末级联，`out_nzcv` 唯一不同的字段，5 台 × 5 遍 DETERMINISTIC），(b) 类 0，提案 0（按用户 2026-12-25 的决定不写进白名单）。
+  吞吐：A720 6,800–8,900 条/s，A520 2,250–2,350，QEMU（TCG）4,570–4,890 与 A76 / N1 同一量级，整轮约 28 秒。
+
+### 14.5 兼容改动（单指令流程不受影响）
+
+`gen/inspect_results.py`（`insn_count_of`；正常结束的判据 `pc_offset == 4 × insn_count`；能说出“第几步之后撞上 BRK”）、`gen/show_case.py`（多指令的来源标签、
+代码页逐步打印并标锚点、序列不做“读进来的值核对”）、`gen/diff_results.py`（环境元数据带序列字段；寄存器重叠检查一节把序列单独计数 `chains`）、
+`gen/replay_diffs.py`（报告的环境元数据加序列字段）。
+
+### 14.6 偏离与决定
+
+cross_domain_chain 的 L = 4 省掉末尾那条整数指令；flag_chain 在独占模板没有 flag_set / flag_use 的三个桶（b_01a18228、b_e7d9a61e、b_d1f70ac4）长度下限是 5；
+idx_value 按链取一次；PC 相对加载只读“序言 + 本条序列”与页尾字面量池；STLF 中间的访存锚点只用 base_0；
+STLF 的类别 / 基址模式按链序号分层；场景实际 212 MB（`cases.bin` 14.2 MB、元数据约 108 MiB、35 份结果文件约 89 MiB），任务书原估约 15 MB；
+按实际保留、暂不压缩，之后再讨论是否压缩或改变入库方式。
+`insn_utils.addressing()` 对 12 条 `], <imm>` 写法的 SIMD 多结构 nop 模板仍归为 base 形式（单指令兼容，没在原地改），`seq_ops` / `seq_mem` 按基址位的访问属性判定回写。
+
+### 14.7 测试
+
+`tests/test_gen_chain.py` 12 项：配额、`overlap_deltas`、小规模生成不起子进程、320 条用例的结构核对（编号、编码、锚点、双池、两类排除、角色、8 组环境的
+FPCR / NZCV 规则）与“由元数据重建 seq_ir → check_seq → 重新打包逐字节相同”、确定性与换种子、`--no-llvm` 推算的 asm 与 llvm-mc 一致（99.7%，其余是别名写法）、
+多指令序列的回放通路（本机 QEMU、`--mem sparse`）、足量 2,000 条链的配额 / 覆盖率 100% / 每链锚点数 / 依赖密度分层比例、本机 QEMU 真跑 16,000 条完整率 100%。
+
+### 14.8 复现命令（都在 `el0_mvp/` 下执行）
+
+```bash
+python3 -I -B tests/test_insn_utils.py                      # 46 项
+python3 -I -B tests/test_gen_chain.py                       # 12 项，约 40 秒；GEN_CHAIN_FAST=1 跳过足量那几项
+python3 -I -B gen/gen_chain.py --emit cross_campaigns/m2_chain_3a        # 同种子逐字节相同；统计写到 m2_chain/gen_stats.json
+python3 -I -B gen/gen_chain.py --emit /tmp/x --buckets b_d1f70ac4 --scale 0.1 --no-llvm --stats -   # 小规模试跑；不带 --stats - 会覆盖 gen_stats.json
+python3 -I -B gen/run_chain_3a.py --qemu-only               # 只跑本机 QEMU；汇总写到 m2_chain/qemu_only/
+python3 -I -B gen/run_chain_3a.py                           # 8 台真机 + QEMU → 对拍 → 分类 → 回放（需要 ssh-agent 提供密钥）
+python3 -I -B gen/run_chain_3a.py --diff-only               # 结果都在 results/ 里了：只重新对拍、分类、回放
+python3 -I -B gen/show_case.py --run cross_campaigns/m2_chain_3a/b_d1f70ac4 --case 19   # 看那一条分歧用例本身；执行后的差异看 diff_3a.md 与回放报告
 ```

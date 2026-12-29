@@ -459,7 +459,8 @@ def replay(cases_dir, case_ids, machines, out_dir, reps=5, mem="sparse", targets
 # 报告里列出来的环境元数据
 ENV_KEYS = ("batch_id", "phase", "bucket_id", "skeleton_word", "slot_type", "skeleton_cursor", "seed", "class", "recipe", "env_profile",
             "env_idx", "env_g", "data_kind", "subtype", "fpcr", "mem_base", "target_ea", "target_off", "span", "access_bytes", "align",
-            "eff_offset", "index_value", "writeback", "sp_base", "init_nzcv", "mem_seed")
+            "eff_offset", "index_value", "writeback", "sp_base", "init_nzcv", "mem_seed",
+            "campaign_id", "seq_id", "mode", "insn_count", "anchor_indices", "contains_kp920_watch")     # 后 6 个是任务七多指令序列的字段
 VERDICT_TEXT = {
     "DETERMINISTIC": "DETERMINISTIC（确定性分歧：每台机器各遍都稳定，各机之间每一遍都分成同样的几组）",
     "FLAKY": "FLAKY（{who} 上各遍结果不完全相同）",

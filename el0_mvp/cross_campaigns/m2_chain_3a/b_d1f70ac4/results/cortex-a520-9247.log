@@ -1,0 +1,8 @@
+pin_cpu: 1-4（连接表里配置的；执行时用 taskset -c 1-4）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 1-4
+已执行 256 / 960已执行 512 / 960已执行 768 / 960已执行 960 / 960
+共执行 960 条用例：SIGTRAP 960
+结果文件 cross_campaigns/m2_chain_3a/b_d1f70ac4/cortex-a520-9247/results/.part/cortex-a520-9247.r1.bin：文件头（机器 cortex-a520-9247，内核 6.1.44-cix-build-generic）+ 960 条记录
+不写内存记录（--mem none）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 420074597

@@ -1,0 +1,19 @@
+{
+ "machine": "cortex-a720-9247",
+ "kind": "machine",
+ "status": "ok",
+ "problems": [],
+ "seconds": 0.117558224,
+ "log": [
+  "pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）",
+  "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11",
+  "共执行 800 条用例：SIGTRAP 800",
+  "不写内存记录（--mem none）",
+  "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+  "elapsed_ns: 117558224"
+ ],
+ "wall_seconds": 0.769,
+ "reused": false,
+ "kernel": "6.1.44-cix-build-generic",
+ "cases_per_sec": 6805.1
+}

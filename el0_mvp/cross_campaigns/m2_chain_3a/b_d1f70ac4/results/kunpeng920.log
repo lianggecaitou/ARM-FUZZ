@@ -1,0 +1,8 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63
+已执行 256 / 960已执行 512 / 960已执行 768 / 960已执行 960 / 960
+共执行 960 条用例：SIGTRAP 960
+结果文件 cross_campaigns/m2_chain_3a/b_d1f70ac4/kunpeng920/results/.part/kunpeng920.r1.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 960 条记录
+不写内存记录（--mem none）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 184784219

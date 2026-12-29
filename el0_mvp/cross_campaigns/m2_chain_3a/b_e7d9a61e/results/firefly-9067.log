@@ -1,0 +1,8 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95
+已执行 256 / 800已执行 512 / 800已执行 768 / 800已执行 800 / 800
+共执行 800 条用例：SIGTRAP 800
+结果文件 cross_campaigns/m2_chain_3a/b_e7d9a61e/firefly-9067/results/.part/firefly-9067.r1.bin：文件头（机器 firefly-9067，内核 7.0.0-31-generic）+ 800 条记录
+不写内存记录（--mem none）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 244183414

@@ -1,0 +1,19 @@
+{
+ "machine": "firefly-9067",
+ "kind": "machine",
+ "status": "ok",
+ "problems": [],
+ "seconds": 0.394024428,
+ "log": [
+  "pin_cpu: 没有配置（这台机器不绑核）",
+  "affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-95",
+  "共执行 1440 条用例：SIGTRAP 1440",
+  "不写内存记录（--mem none）",
+  "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条",
+  "elapsed_ns: 394024428"
+ ],
+ "wall_seconds": 1.869,
+ "reused": false,
+ "kernel": "7.0.0-31-generic",
+ "cases_per_sec": 3654.6
+}

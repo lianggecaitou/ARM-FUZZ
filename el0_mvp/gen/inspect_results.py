@@ -165,11 +165,19 @@ def header_text(h):
 
 # ---------------------------------------------------------------- 结束方式与故障原因
 
+def insn_count_of(j):
+    """这条用例有几条测试指令：先看用例本身（TestCase 的 insn_count），再看元数据里记的 insn_count（gen/gen_chain.py 的多指令序列），
+    都没有就按单指令算 1 条。"""
+    n = (j.get("c") or {}).get("insn_count") or (j.get("m") or {}).get("insn_count") or 1
+    return n if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= 16 else 1
+
+
 def outcome(j):
-    """一条用例的结束方式类别（CATS 的键）。本轮恒为单指令，所以撞上末尾的 BRK #0 时 pc_offset 是 4。"""
+    """一条用例的结束方式类别（CATS 的键）。撞上末尾的 BRK #0 且 pc_offset 正好是 4 × 指令条数才是正常结束：
+    单指令是 4，多指令序列（任务七）是 4 × insn_count。"""
     m, r = j["m"], j["r"]
     if r["signo"] == SIGTRAP:
-        return "ok" if r["pc_offset"] == 4 else "other"
+        return "ok" if r["pc_offset"] == 4 * insn_count_of(j) else "other"
     if r["signo"] == SIGILL:
         return "udf" if m["mnemonic"] == "UDF" else "ill"
     return {SIGSEGV: "segv", SIGBUS: "bus", SIGFPE: "fpe"}.get(r["signo"], "other")
@@ -180,7 +188,10 @@ def outcome_note(j):
     m, r = j["m"], j["r"]
     if r["pc_offset"] == 0xFFFFFFFF:
         return "出信号时 PC 不在测试指令区内"
-    if r["signo"] == SIGTRAP and r["pc_offset"] != 4:
+    if r["signo"] == SIGTRAP and r["pc_offset"] != 4 * insn_count_of(j):
+        if r["pc_offset"] % 4 == 0 and 0 <= r["pc_offset"] < 4 * insn_count_of(j):
+            return "没有走完整条序列：第 %d 步之后撞上了 BRK（pc_offset = %d，整条序列是 %d 步）" % (
+                r["pc_offset"] // 4, r["pc_offset"], insn_count_of(j))
         return "测试指令自己就是断点指令（pc_offset = %d）" % r["pc_offset"]
     if r["signo"] == SIGILL and r["si_code"] != ILL_ILLOPC:
         return "SIGILL 的 si_code = %d（不是 ILL_ILLOPC）" % r["si_code"]

@@ -73,6 +73,10 @@ qemu-aarch64@<型号> 这一条对得上（它来自 cross/qemu/run_probe.sh 用
 --more-whitelist <路径>（可以重复）追加白名单文件（如 s2_boundary/whitelist_proposals.jsonl）：与 --whitelist 的条目一起参与解释，
   写法与校验完全相同，条目 id 在所有文件之间不能重复；报告里写明每个条目来自哪个文件。冻结的 cross/whitelist.jsonl 本身不动。
 元数据里带 target_ea 与 access_bytes 的用例（任务六的生成器记的）按它们判访存操作数：寄存器变址、前后索引这些写法也能套 where 条件。
+
+多指令序列（任务七 M2-a，gen/gen_chain.py 生成，元数据 kind == "chain"）：元数据的 encoding 是第一步的编码（与 cases.bin 的 code[0] 对齐），
+words / uids 是全部各步的；正常结束的判据是 pc_offset == 4 × insn_count（gen/inspect_results.py 的 outcome）；操作数重叠检查只对单指令做，
+这类用例计入“没有模板信息、无法检查”。Stage 3A 不套旧白名单：--whitelist 指向一个空文件即可（所有分歧按未解释处理）。
 """
 import argparse
 import hashlib
@@ -348,6 +352,9 @@ RISK_KEYS = ("has_decode_undef", "has_constrained_unpredictable", "has_impdef")
 S2_KEYS = ("batch_id", "round_id", "phase", "bucket_id", "skeleton_word", "slot_type", "skeleton_cursor", "seed", "class", "recipe",
            "env_profile", "env_idx", "env_g", "data_kind", "subtype", "fpcr", "mem_base", "target_ea", "target_off", "span", "access_bytes",
            "align", "eff_offset", "index_value", "writeback", "sp_base")
+# 任务七的多指令依赖链生成器（gen/gen_chain.py）写进 cases_meta.jsonl 的字段，同样原样带出来
+CHAIN_KEYS = ("campaign_id", "seq_id", "mode", "insn_count", "uids", "words", "slot_types", "anchor_indices", "reg_roles", "dep_stats",
+              "stlf_info", "contains_kp920_watch")
 
 
 def load_sem(path):
@@ -920,8 +927,8 @@ def main():
         return OrderedDict()
 
     def env_of(m):
-        """元数据里任务六的字段（批次、骨架、环境组、FPCR、访存地址）；旧用例没有这些键就是空对象。"""
-        return OrderedDict((k, m[k]) for k in S2_KEYS if k in m)
+        """元数据里任务六的字段（批次、骨架、环境组、FPCR、访存地址）和任务七的多指令字段；旧用例没有这些键就是空对象。"""
+        return OrderedDict((k, m[k]) for k in S2_KEYS + CHAIN_KEYS if k in m)
 
     def kinds_of(m):
         if m.get("kind") == "pool" and m.get("uid") in kinds:
@@ -937,6 +944,7 @@ def main():
     non_ok, div_fields, notes_by_case, cat_count = [], {}, {}, OrderedDict((mid, Counter()) for mid in machines)
     near_miss = []                       # 没解释掉、但有筛选条件命中的白名单条目的分歧：[(case, [(条目 id, [对不上的地方…])])]
     unchecked = 0
+    chain_n = 0                           # 多指令序列：不做单指令的操作数重叠检查（寄存器分区由 gen/insn_utils.py 的 check_seq 把关）
     unsupported, minority, tie = Counter(), Counter(), Counter()
     wl_hits = Counter()
     for i in range(n):
@@ -965,6 +973,7 @@ def main():
             cat_count[mid][cat] += 1
         if any(cat != "ok" for cat in cats):                       # 任务六的红线：非正常结束的用例逐条记下来
             non_ok.append(i)
+        chain_n += m.get("kind") == "chain"
         hits = overlaps(m, kinds_of(m))
         if hits is None:
             unchecked += 1
@@ -1193,8 +1202,9 @@ def main():
                    [(i, ir.asm_text(metas[i]).replace("\t", " "), eid, "；".join(ps))
                     for i, notes in near_miss[:args.max_details] for eid, ps in notes])
     L += ["", "## 寄存器重叠检查", "",
-          "操作数寄存器重叠（规范允许实现自选结果的组合）的用例：%d 条；没有模板信息、无法检查的 %d 条（负向用例，以及模板库里没有的指令）。"
-          % (len(overlap_hits), unchecked)]
+          "操作数寄存器重叠（规范允许实现自选结果的组合）的用例：%d 条；没有模板信息、无法检查的 %d 条（负向用例、模板库里没有的指令，"
+          "以及多指令序列 %d 条——序列的寄存器分区由 gen/insn_utils.py 的 check_seq 把关，每步也过了 check_insn）。"
+          % (len(overlap_hits), unchecked, chain_n)]
     if overlap_hits:
         L.append("")
         L += table(["case", "指令", "说明"], [(i, ir.asm_text(metas[i]).replace("\t", " "), "；".join(h)) for i, h in overlap_hits])
@@ -1243,7 +1253,7 @@ def main():
             ("result_sha256_16", digest), ("kernel", OrderedDict((mid, headers[mid]["kernel"] if headers[mid] else None) for mid in machines)),
             ("compared", compared), ("agree", agree), ("diverge", diverge), ("explained", len(explained)), ("unexplained", len(divergent)),
             ("no_peer", len(no_peer)), ("anomalies", len(anomalies)), ("mem_bad", len(mem_bad)), ("overlap", len(overlap_hits)),
-            ("unchecked", unchecked), ("unsupported", sum(unsupported.values())),
+            ("unchecked", unchecked), ("chains", chain_n), ("unsupported", sum(unsupported.values())),
             ("outcome_by_machine", OrderedDict((mid, OrderedDict(sorted(cat_count[mid].items()))) for mid in machines)),
             ("whitelist_files", [OrderedDict([("path", pth), ("entries", k)]) for pth, k in wl_files]),
             ("whitelist_hits", OrderedDict(wl_hits)), ("divergences", divs), ("non_ok", nok),

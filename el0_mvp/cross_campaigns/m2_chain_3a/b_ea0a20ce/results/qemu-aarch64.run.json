@@ -1,0 +1,19 @@
+{
+ "machine": "qemu-aarch64",
+ "kind": "emulator",
+ "cpu": "max",
+ "status": "ok",
+ "problems": [],
+ "seconds": 0.846,
+ "log": [
+  "cpu: max",
+  "qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)",
+  "cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3a/b_ea0a20ce/cases.bin --out cross_campaigns/m2_chain_3a/b_ea0a20ce/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem none",
+  "共执行 4000 条用例：SIGTRAP 4000",
+  "不写内存记录（--mem none）",
+  "异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条"
+ ],
+ "reused": false,
+ "kernel": "6.14.0-37-generic",
+ "cases_per_sec": 4728.1
+}

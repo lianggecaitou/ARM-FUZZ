@@ -7,6 +7,8 @@
   · check_insn：各桶与各机单机体检里已有的指令池样本，policy=main 下应当全部合规——只有一处已知的例外（见 KNOWN）；
     再按场景构造编码：固定位、约束、reg_max、偶寄存器对、寄存器列表、31 号、同类寄存器撞号、暂存队列；
   · build_ir / pack_ir：中间表示的字段，打包成 888 字节，与直接调用 common/testcase.py 的 pack_testcase 逐字节相同；
+  · 多指令序列（任务七 M2-a）：seq_ops / seq_mem 的寄存器用法与访存信息，check_seq 的 8 条不变量逐项场景，build_seq_ir / pack_seq_ir
+    与单指令 API 的兼容，本机 QEMU 真跑一条三步链（没有 qemu 时跳过）；
   · 纯度：模块里没有文件、进程、网络相关的调用。
 
 有检查没通过时退出码为 1。
@@ -19,8 +21,11 @@ import json
 import os
 import random
 import re
+import shutil
+import struct
 import subprocess
 import sys
+import tempfile
 from collections import OrderedDict
 
 sys.dont_write_bytecode = True
@@ -48,6 +53,7 @@ for line in open(SIDECAR, encoding="utf-8"):
         sem[rec["uid"]] = rec
 
 passed = failed = 0
+skipped = []                        # 跳过的检查（环境不具备：如本机没有 QEMU）
 
 
 def check(name, cond, got=None):
@@ -388,6 +394,191 @@ args = [(ldp, SKEL[ldp["uid"]], {"Rt": 1, "Rn": 20, "Rt2": 2}, env, "", 1, BASE)
 check("R7 build_ir 的参数写错了报错：slot_type 为空、case_id 为负、mem_index 为负、policy 不认识", all(raises(iu.build_ir, *a) is not None for a in args),
       [raises(iu.build_ir, *a) for a in args])
 
+# ---------------- S：多指令序列（任务七 M2-a）：seq_ops / seq_mem / check_seq / build_seq_ir / pack_seq_ir
+SEQ_ROLES = OrderedDict([("base_regs", [4, 5]), ("idx_reg", 6), ("wb_regs", [7]), ("hot_x", [1, 2, 3, 8]), ("hot_v", [0, 1, 2, 3])])
+ADD64, LDR64, LDRQ, LDRPOST, LDAR64, CASP32, STXR64, UDF, PACIA, SUBS64S, LDP64, LDRBLIT, PRFM_REG = (
+    one(u) for u in (
+        "A64/dpreg/addsub_shift/ADD_64_addsub_shift", "A64/ldst/ldst_pos/LDR_64_ldst_pos", "A64/ldst/ldst_pos/LDR_Q_ldst_pos",
+        "A64/ldst/ldst_immpost/LDR_64_ldst_immpost", "A64/ldst/ldstord/LDAR_LR64_ldstord", "A64/ldst/comswappr/CASP_CP32_comswappr",
+        "A64/ldst/ldstexclr/STXR_SR64_ldstexclr", "A64/reserved/perm_undef/UDF_only_perm_undef", "A64/control/hints/PACIA1716_HI_hints",
+        "A64/dpimm/addsub_imm/SUBS_64S_addsub_imm", "A64/ldst/ldstpair_off/LDP_64_ldstpair_off", "A64/ldst/ldst_regoff/LDRB_32BL_ldst_regoff",
+        "A64/ldst/ldst_regoff/PRFM_P_ldst_regoff"))
+PRFM_IMM = next(r for r in rows if r["mnemonic"] == "PRFM" and (iu.addressing(r) or {}).get("form") == "imm")
+LIT64, LITQ = one("A64/ldst/loadlit/LDR_64_loadlit"), one("A64/ldst/loadlit/LDR_Q_loadlit")
+SEQ_X = [0] * 31
+SEQ_X[1], SEQ_X[2], SEQ_X[6] = 5, 7, 8
+for n, off in ((4, 0x8000), (5, 0x9000), (7, 0x8500)):
+    SEQ_X[n] = tc.SANDBOX_ADDR + off
+SB = tc.SANDBOX_ADDR
+
+
+def seq_env(x=None, sp_off=0xC000):
+    return iu.make_env_profile("seq", x=list(SEQ_X if x is None else x), sp=SB + sp_off, mem_seed=1, fpcr=0x02000000)
+
+
+def seq_spec(t, reg_map, skel=None, **kw):
+    d = OrderedDict([("uid", t["uid"]), ("skeleton_word", base_of(t) if skel is None else skel), ("reg_map", OrderedDict(reg_map)), ("slot_type", "boundary")])
+    d.update(kw)
+    return d
+
+
+def seq_ir_of(specs, x=None, sp_off=0xC000, roles=None, code_base_offset=8):
+    return iu.build_seq_ir(specs, roles or SEQ_ROLES, seq_env(x, sp_off), 7, by_uid, sem, OrderedDict([("seq_id", 0)]), code_base_offset=code_base_offset)
+
+
+def seq_errors(specs, **kw):
+    return iu.check_seq(seq_ir_of(specs, **kw), by_uid, sem, code_base_offset=8)[1]
+
+
+def seq_x(**offs):
+    """改几个寄存器的初值（相对沙箱的偏移；负数或超过沙箱大小就按原值加）。"""
+    x = list(SEQ_X)
+    for k, v in offs.items():
+        x[int(k[1:])] = SB + v if 0 <= v <= 0x20000 else v & iu.MASK64
+    return x
+
+
+ADD = lambda d, n, m: seq_spec(ADD64, {"Rd": d, "Rn": n, "Rm": m})
+LDR = lambda t=11, n=4, **kw: seq_spec(LDR64, {"Rt": t, "Rn": n}, access_bytes=8, **kw)
+POST = lambda t=11, n=7, imm=8: seq_spec(LDRPOST, {"Rt": t, "Rn": n}, skel=0xF8400000 | (imm << 12), access_bytes=8)
+GOOD = [ADD(9, 1, 2), ADD(10, 9, 2), LDR()]
+ir_good = seq_ir_of(GOOD)
+msgs = [seq_ir_of, iu.check_seq, iu.pack_seq_ir]
+try:
+    iu.check_seq(ir_good, by_uid, sem)
+    need_kw = None
+except TypeError as ex:
+    need_kw = str(ex)
+try:
+    iu.pack_seq_ir(ir_good, tc.pack_testcase)
+    need_kw2 = None
+except TypeError as ex:
+    need_kw2 = str(ex)
+check("S1 code_base_offset 是必传的关键字：check_seq、build_seq_ir、pack_seq_ir 少了它都报 TypeError", need_kw and need_kw2 and "code_base_offset" in need_kw and "code_base_offset" in need_kw2,
+      (need_kw, need_kw2))
+ok, errs = iu.check_seq(ir_good, by_uid, sem, code_base_offset=8)
+check("S2 合规的三步链（加、加、读）：check_seq 通过，中间表示的字段齐全", ok and not errs and ir_good["kind"] == "chain" and ir_good["insn_count"] == 3
+      and ir_good["words"] == [0x8B020029, 0x8B02012A, 0xF940008B] and ir_good["case_id"] == 7 and ir_good["seq_id"] == 0 and ir_good["env_profile"] == "seq"
+      and ir_good["steps"][2]["mem"]["form"] == "imm" and ir_good["steps"][2]["mem"]["span"] == 8, (ok, errs))
+blob = iu.pack_seq_ir(ir_good, tc.pack_testcase, code_base_offset=8)
+code = struct.unpack_from("<17I", blob, struct.calcsize(tc.TESTCASE_FMT[:tc.TESTCASE_FMT.index("17I")]))
+check("S3 pack_seq_ir：888 字节；code[0..2] 是三条编码，code[3] 是 BRK #0（0xD4200000）；与直接调 pack_testcase 逐字节相同；"
+      "TESTCASE_CODE_OFFSET 与字段表算出来的一致",
+      len(blob) == 888 and list(code[:3]) == ir_good["words"] and code[3] == iu.BRK0 and code[4] == iu.BRK0
+      and blob == tc.pack_testcase(7, ir_good["words"], ir_good["init_x"], ir_good["init_sp"], ir_good["init_v"], 1, init_fpcr=0x02000000, init_nzcv=0)
+      and iu.TESTCASE_CODE_OFFSET == struct.calcsize(tc.TESTCASE_FMT[:tc.TESTCASE_FMT.index("17I")]), (len(blob), [hex(c) for c in code[:5]]))
+rm = {"Rt": 11, "Rn": 4}
+ir_single = iu.build_ir(LDR64, base_of(LDR64), rm, seq_env(), "boundary", 7, SB + 0x8000)
+check("S4 单步序列与单指令 API 兼容：同样一条指令，build_seq_ir + pack_seq_ir 与 build_ir + pack_ir 打包结果逐字节相同",
+      iu.pack_seq_ir(seq_ir_of([seq_spec(LDR64, rm, access_bytes=8)]), tc.pack_testcase, code_base_offset=8) == iu.pack_ir(ir_single, tc.pack_testcase))
+cases = [  # (说明, steps, 额外参数, 期望 errors 里出现的字样)
+    ("不变量 1：空序列", [], {}, "步数 0"), ("不变量 1：17 步", [ADD(9, 1, 2)] + [ADD(10, 9, 2)] * 16, {}, "步数 17"),
+    ("不变量 2：某步编码的固定位不对", [ADD(9, 1, 2), seq_spec(ADD64, {"Rd": 10, "Rn": 9, "Rm": 2}, skel=base_of(ADD64) ^ (1 << 31))], {}, "check_insn 不通过"),
+    ("不变量 3：UDF", [ADD(9, 1, 2), seq_spec(UDF, {})], {}, "UDF"),
+    ("不变量 3：独占访问族 STXR", [seq_spec(STXR64, {"Rt": 1, "Rn": 4, "Rs": 9})], {}, "exclusive"),
+    ("不变量 3：暂存队列里的 PACIA1716", [seq_spec(PACIA, {})], {}, "暂存队列"),
+    ("不变量 4：写 base_regs", [ADD(4, 1, 2)], {}, "受保护的寄存器 x4"), ("不变量 4：写 idx_reg", [ADD(6, 1, 2)], {}, "受保护的寄存器 x6"),
+    ("不变量 4：普通指令写 wb_reg", [ADD(7, 1, 2)], {}, "受保护的寄存器 x7"), ("不变量 4：CASP 的隐含配对寄存器撞上 base_regs",
+     [seq_spec(CASP32, {"Rt": 10, "Rn": 4, "Rs": 4})], {}, "受保护的寄存器 x4、x5"),
+    ("不变量 4：写 SP（ADD 的 Rd 取 31，<Xd|SP> 形式）", [seq_spec(one("A64/dpimm/addsub_imm/ADD_64_addsub_imm"), {"Rd": 31, "Rn": 1})], {}, "写 SP"),
+    ("不变量 4：写零寄存器不算写 SP（SUBS 的 Rd 取 31，合法）", [seq_spec(SUBS64S, {"Rd": 31, "Rn": 1})], {}, ""),
+    ("不变量 5：wb_reg 在回写步之前被写", [ADD(7, 1, 2), POST()], {}, "受保护的寄存器 x7"),
+    ("不变量 5：回写步之后又拿 wb_reg 当基址", [POST(), LDR(11, 7)], {}, "又拿 wb_reg x7 当基址"),
+    ("不变量 5：回写步之前拿 wb_reg 当基址", [LDR(11, 7), POST()], {}, "又拿 wb_reg x7 当基址"),
+    ("不变量 5：两条回写指令共用一个 wb_reg", [POST(), POST(10)], {}, "共用"),
+    ("不变量 5：回写访存的基址不是 wb_reg", [POST(11, 9)], {}, "不在 wb_regs 里"),
+    ("不变量 6：基址是 0，地址在沙箱之前", [LDR()], {"x": seq_x(x4=0)}, "不在安全区"),
+    ("不变量 6：访问区间跨出安全区末尾", [LDR()], {"x": seq_x(x4=0xFF00)}, "不在安全区"),
+    ("不变量 6：严格对齐的 LDAR 地址差 1", [seq_spec(LDAR64, {"Rt": 11, "Rn": 4})], {"x": seq_x(x4=0x8001)}, "要求 8 字节对齐"),
+    ("不变量 6：保守包络的 PRFM 没有 16 字节对齐", [seq_spec(PRFM_IMM, {"Rn": 4})], {"x": seq_x(x4=0x8001)}, "要求 16 字节对齐"),
+    ("不变量 6：后索引回写的值出了安全区", [POST()], {"x": seq_x(x7=0xFEF8)}, "回写的地址"),
+    ("不变量 6：基址不在 base_regs 里", [LDR(11, 9)], {"x": seq_x(x9=0x8000)}, "不在 base_regs 里"),
+    ("不变量 6：变址不是 idx_reg", [seq_spec(LDRBLIT, {"Rt": 10, "Rn": 4, "Rm": 9})], {"x": seq_x(x9=8)}, "不是 idx_reg"),
+    ("不变量 6：32 位变址寄存器里是负数，按无符号数扩展后跑出沙箱",
+     [seq_spec(PRFM_REG, {"Rn": 4, "Rm": 6}, skel=base_of(PRFM_REG) | (1 << 12))], {"x": seq_x(x6=-8)}, "不在安全区"),
+    ("不变量 6：以 SP 作基址、16 字节访问没有对齐（SP 同时不满足不变量 8）", [seq_spec(LDRQ, {"Rt": 1, "Rn": 31})], {"sp_off": 0xC008}, "以 SP 作基址"),
+    ("不变量 7：PC 相对加载的落点在代码页之前", [seq_spec(LIT64, {"Rt": 9}, skel=0x58FFFFA0, access_bytes=8)], {}, "不变量 7"),
+    ("不变量 7：落点加宽度跨出代码页", [seq_spec(LITQ, {"Rt": 1}, skel=base_of(LITQ) | (1024 << 5), access_bytes=16)], {}, "不变量 7"),
+    ("不变量 7：落点正好是代码页末尾前 16 字节（合法）", [seq_spec(LITQ, {"Rt": 1}, skel=base_of(LITQ) | (0x3F0 << 5), access_bytes=16)], {}, ""),
+    ("不变量 8：SP 没有 16 字节对齐", GOOD, {"sp_off": 0xC008}, "不变量 8"), ("不变量 8：SP 出了 [0x1000, 0xF000]", GOOD, {"sp_off": 0xF010}, "不变量 8"),
+    ("不变量 8：SP 在区间端点上（合法）", GOOD, {"sp_off": 0xF000}, ""),
+    ("不变量 8：以 SP 作基址的 16 字节加载、地址对齐（合法）", [seq_spec(LDRQ, {"Rt": 1, "Rn": 31}, access_bytes=16)], {"sp_off": 0xC000}, ""),
+]
+got = []
+for name, specs, kw, want in cases:
+    errs = seq_errors(specs, **kw)
+    text = "\n".join(errs)
+    good = (not errs) if want == "" else (want in text)
+    got.append((name, good, text if not good else ""))
+check("S5 8 条不变量逐项：共 %d 个场景（不满足的报出对应的不变量编号，合法的没有报错）" % len(cases), all(g for _, g, _ in got),
+      [(n, t) for n, g, t in got if not g])
+lit = seq_spec(LIT64, {"Rt": 9}, skel=0x58FFFFC0, access_bytes=8)               # 落点 = code_base_offset − 8
+check("S6 落点随 code_base_offset 变：同一条 PC 相对加载在偏移 8 时落点是 0（合规），在偏移 4 时是 −4（不合规）",
+      iu.check_seq(seq_ir_of([lit]), by_uid, sem, code_base_offset=8)[0]
+      and "不变量 7" in "\n".join(iu.check_seq(seq_ir_of([lit]), by_uid, sem, code_base_offset=4)[1]))
+bad_roles = [OrderedDict([("base_regs", [4, 5]), ("idx_reg", 6), ("wb_regs", [7, 4]), ("hot_x", [1, 2, 3, 8]), ("hot_v", [0, 1, 2, 3])]),
+             OrderedDict([("base_regs", [4, 5]), ("idx_reg", 6), ("wb_regs", [7, 8, 9]), ("hot_x", [1, 2, 3, 10]), ("hot_v", [0, 1, 2, 3])]),
+             OrderedDict([("base_regs", [4, 5]), ("idx_reg", 6), ("wb_regs", [7]), ("hot_x", [1, 2, 3, 7]), ("hot_v", [0, 1, 2, 3])]),
+             OrderedDict([("base_regs", [4, 31]), ("idx_reg", None), ("wb_regs", []), ("hot_x", [1, 2, 3, 8]), ("hot_v", [0, 1, 2, 3])])]
+role_errs = [iu.check_reg_roles(r) for r in bad_roles]
+check("S7 寄存器角色分区写错了会被查出来：wb 与 base 重叠、wb 超过 2 个、hot_x 撞上 wb、通用寄存器编号 31",
+      all(e for _, e in role_errs) and "重叠" in role_errs[0][1][0] and "最多 2 个" in role_errs[1][1][0] and "重叠" in role_errs[2][1][0]
+      and "超出 0–30" in role_errs[3][1][0], [e for _, e in role_errs])
+casp_w = iu.encode_with_regs(CASP32, base_of(CASP32), {"Rt": 4, "Rn": 8, "Rs": 2})
+o = iu.seq_ops(CASP32, casp_w)
+ldp_w = iu.encode_with_regs(LDP64, base_of(LDP64), {"Rt": 1, "Rn": 4, "Rt2": 2})
+o2 = iu.seq_ops(LDP64, ldp_w)
+o3 = iu.seq_ops(LDRPOST, iu.encode_with_regs(LDRPOST, 0xF8408000, {"Rt": 11, "Rn": 7}))
+o4 = iu.seq_ops(LDRBLIT, iu.encode_with_regs(LDRBLIT, base_of(LDRBLIT), {"Rt": 10, "Rn": 4, "Rm": 6}))
+o5 = iu.seq_ops(LDRQ, iu.encode_with_regs(LDRQ, base_of(LDRQ), {"Rt": 1, "Rn": 31}))
+check("S8 seq_ops：CASP 的两对寄存器（含隐含的 +1）、LDP 的第二个目标、后索引回写基址、寄存器变址、SP 作基址",
+      o["writes_x"] == {2, 3} and o["reads_x"] == {2, 3, 4, 5, 8} and o["base"] == 8 and not o["wb"]
+      and o2["writes_x"] == {1, 2} and o2["reads_x"] == {4} and o3["writes_x"] == {7, 11} and o3["wb"] == 7 and o3["base"] == 7
+      and o4["index"] == 6 and o4["base"] == 4 and o4["reads_x"] == {4, 6} and o5["base"] == 31 and o5["reads_x"] == set() and not o5["sp_write"],
+      (sorted(o["writes_x"]), sorted(o["reads_x"]), o2, o3, o4, o5))
+m1 = iu.seq_mem(PRFM_REG, base_of(PRFM_REG) | (1 << 12), sem.get(PRFM_REG["uid"]))
+m2 = iu.seq_mem(PRFM_REG, base_of(PRFM_REG) | (1 << 15) | (1 << 12), sem.get(PRFM_REG["uid"]))
+m3 = iu.seq_mem(LDRBLIT, base_of(LDRBLIT) | (1 << 12), sem.get(LDRBLIT["uid"]), 1)
+m4 = iu.seq_mem(PRFM_IMM, iu.encode_with_regs(PRFM_IMM, base_of(PRFM_IMM), {"Rn": 4}), sem.get(PRFM_IMM["uid"]))
+m5 = iu.seq_mem(LITQ, base_of(LITQ) | (0x3F0 << 5), sem.get(LITQ["uid"]), 16)
+m6 = iu.seq_mem(LDRPOST, 0xF8400000 | (0x1F8 << 12), sem.get(LDRPOST["uid"]), 8)
+ea1, wb1 = iu.mem_address(m1, SB + 0x8000, 8)
+ea2, wb2 = iu.mem_address(m2, SB + 0x8000, (1 << 64) - 4)
+ea3, wb3 = iu.mem_address(m4, SB + 0x8000)
+ea4, wb4 = iu.mem_address(m6, SB + 0x8500)
+check("S9 seq_mem / mem_address：PRFM 寄存器变址的 uxtw #3（32 位无符号，左移 3）与 sxtw #3（32 位带符号）、LDRB 变址的 LSL 位、"
+      "PRFM 立即数偏移 ×8 与保守包络、PC 相对加载的位移、后索引的负立即数",
+      m1["index32"] and not m1["index_signed"] and m1["shift"] == 3 and ea1 == SB + 0x8040 and m2["index_signed"] and ea2 == SB + 0x8000 - 32
+      and m3["shift"] == 1 and m4["imm"] == 0 and m4["span"] == 64 and m4["envelope"] and m4["align"] == 16 and ea3 == SB + 0x8000
+      and m5["pc_imm"] == 0x3F0 * 4 and m5["span"] == 16 and m6["imm"] == -8 and ea4 == SB + 0x8500 and wb4 == SB + 0x84F8,
+      (dict(m1), ea1 - SB, dict(m2), ea2 - SB, dict(m3), dict(m4), dict(m5), dict(m6), wb4 - SB))
+bad = seq_ir_of([POST()])
+bad["problems"] = ["x"]
+msg1 = raises(iu.pack_seq_ir, seq_ir_of([ADD(4, 1, 2)]), tc.pack_testcase, code_base_offset=8)
+msg2 = raises(iu.pack_seq_ir, seq_ir_of([lit]), tc.pack_testcase, code_base_offset=4)
+msg3 = raises(iu.pack_seq_ir, seq_ir_of(GOOD, code_base_offset=8), tc.pack_testcase, code_base_offset=4)   # GOOD 没有字面量加载，换偏移也合规
+msg4 = raises(iu.pack_seq_ir, ir_single, tc.pack_testcase, code_base_offset=8)
+check("S10 pack_seq_ir 拒绝不合规的序列：problems 不为空、按传入的 code_base_offset 复核不过；单指令的中间表示不当多指令序列打包",
+      msg1 and "受保护" in msg1 and msg2 and "不变量 7" in msg2 and msg3 is None and msg4 is not None, (msg1, msg2, msg3, msg4))
+qemu, runner = shutil.which("qemu-aarch64-static"), os.path.join(EL0, "cross", "qemu", "runner_el0.static")
+if qemu and os.access(runner, os.X_OK):
+    tmp = tempfile.mkdtemp(prefix="seq_")
+    try:
+        with open(os.path.join(tmp, "cases.bin"), "wb") as f:
+            f.write(blob)
+        p = subprocess.run([qemu, "-cpu", "max", runner, "--in", os.path.join(tmp, "cases.bin"), "--out", os.path.join(tmp, "r.bin"),
+                            "--machine", "qemu-aarch64", "--mem", "none"], capture_output=True, text=True)
+        header, data = tc.load_result_file(os.path.join(tmp, "r.bin"))
+        r = tc.unpack_result(data[:tc.TESTRESULT_SIZE])
+        want = int.from_bytes(tc.golden_bytes(1, 0x8000, 8), "little")
+        qemu_ok = p.returncode == 0 and r["signo"] == 5 and r["pc_offset"] == 12 and r["out_x"][9] == 12 and r["out_x"][10] == 19 and r["out_x"][11] == want
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    check("S11 本机 QEMU 真跑一遍 S2 那条三步链：SIGTRAP、pc_offset = 12（三条指令后面的 BRK #0），x9 = 12、x10 = 19、x11 = 沙箱 0x8000 处的 8 字节", qemu_ok,
+          None if qemu_ok else (p.returncode, p.stdout[-300:], p.stderr[-300:], r if header else None))
+else:
+    skipped.append("S11 本机 QEMU 真跑一遍三步链（没有 qemu-aarch64-static 或 cross/qemu/runner_el0.static）")
+
 # ---------------- P：纯度
 tree = ast.parse(open(os.path.join(EL0, "gen", "insn_utils.py"), encoding="utf-8").read())
 imports = sorted({(n.names[0].name if isinstance(n, ast.Import) else n.module).split(".")[0] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))})
@@ -397,5 +588,7 @@ attrs = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
 check("P1 纯函数模块：只 import re 与 collections，没有文件 / 进程 / 网络相关的调用", imports == ["collections", "re"]
       and not (calls & io_names) and not (attrs & {"open", "popen", "system", "socket", "write", "read"}), (imports, sorted(calls), sorted(attrs)))
 
-print("\n合计 %d 项：通过 %d，没通过 %d" % (passed + failed, passed, failed))
+for name in skipped:
+    print("跳过 %s" % name)
+print("\n合计 %d 项：通过 %d，跳过 %d，没通过 %d" % (passed + failed + len(skipped), passed, len(skipped), failed))
 sys.exit(1 if failed else 0)
