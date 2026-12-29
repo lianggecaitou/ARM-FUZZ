@@ -3,3 +3,6 @@
 *.7z
 *.tar.gz
 *.tgz
+
+# M2-b1 长跑试跑的原始批次/结果/临时状态不入库；只保留代码、测试、报告和小体积证据
+el0_mvp/cross_campaigns/m2_chain_3b*/

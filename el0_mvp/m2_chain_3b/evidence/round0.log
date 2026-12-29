@@ -1,0 +1,37 @@
+[01:52:37] BATCH_PLANNED batch=r0000_b_c3deb2a3 round=0 bucket=b_c3deb2a3
+[01:52:54] BATCH_GENERATED batch=r0000_b_c3deb2a3 chains=1350 cases=10800
+[01:53:02] BATCH_REAL_DONE batch=r0000_b_c3deb2a3 wall=8.078
+[01:53:02] BATCH_QUEUED batch=r0000_b_c3deb2a3 inflight=1
+[01:53:02] BATCH_PLANNED batch=r0000_b_ea0a20ce round=0 bucket=b_ea0a20ce
+[01:53:05] QEMU_DONE batch=r0000_b_c3deb2a3 attempts=1 seconds=2.386
+[01:53:10] BATCH_CLEANED batch=r0000_b_c3deb2a3 seconds=0.617
+[01:53:13] BATCH_GENERATED batch=r0000_b_ea0a20ce chains=900 cases=7200
+[01:53:19] BATCH_REAL_DONE batch=r0000_b_ea0a20ce wall=5.979
+[01:53:19] BATCH_QUEUED batch=r0000_b_ea0a20ce inflight=1
+[01:53:19] BATCH_PLANNED batch=r0000_b_e7526744 round=0 bucket=b_e7526744
+[01:53:22] QEMU_DONE batch=r0000_b_ea0a20ce attempts=1 seconds=1.626
+[01:53:24] BATCH_CLEANED batch=r0000_b_ea0a20ce seconds=0.011
+[01:53:24] BATCH_GENERATED batch=r0000_b_e7526744 chains=300 cases=2400
+[01:53:27] BATCH_REAL_DONE batch=r0000_b_e7526744 wall=2.509
+[01:53:27] BATCH_QUEUED batch=r0000_b_e7526744 inflight=1
+[01:53:27] BATCH_PLANNED batch=r0000_b_01a18228 round=0 bucket=b_01a18228
+[01:53:28] QEMU_DONE batch=r0000_b_e7526744 attempts=1 seconds=0.589
+[01:53:29] BATCH_CLEANED batch=r0000_b_e7526744 seconds=0.002
+[01:53:29] BATCH_GENERATED batch=r0000_b_01a18228 chains=210 cases=1680
+[01:53:33] BATCH_REAL_DONE batch=r0000_b_01a18228 wall=3.393
+[01:53:33] BATCH_QUEUED batch=r0000_b_01a18228 inflight=1
+[01:53:33] BATCH_PLANNED batch=r0000_b_d1f70ac4 round=0 bucket=b_d1f70ac4
+[01:53:34] QEMU_DONE batch=r0000_b_01a18228 attempts=1 seconds=0.418
+[01:53:34] BATCH_CLEANED batch=r0000_b_01a18228 seconds=0.002
+[01:53:34] BATCH_GENERATED batch=r0000_b_d1f70ac4 chains=120 cases=960
+[01:53:37] BATCH_REAL_DONE batch=r0000_b_d1f70ac4 wall=2.406
+[01:53:37] BATCH_QUEUED batch=r0000_b_d1f70ac4 inflight=1
+[01:53:37] BATCH_PLANNED batch=r0000_b_e7d9a61e round=0 bucket=b_e7d9a61e
+[01:53:37] QEMU_DONE batch=r0000_b_d1f70ac4 attempts=1 seconds=0.27
+[01:53:38] BATCH_CLEANED batch=r0000_b_d1f70ac4 seconds=0.001
+[01:53:38] BATCH_GENERATED batch=r0000_b_e7d9a61e chains=120 cases=960
+[01:53:42] BATCH_REAL_DONE batch=r0000_b_e7d9a61e wall=3.205
+[01:53:42] BATCH_QUEUED batch=r0000_b_e7d9a61e inflight=1
+[01:53:42] QEMU_DONE batch=r0000_b_e7d9a61e attempts=1 seconds=0.215
+[01:53:42] BATCH_CLEANED batch=r0000_b_e7d9a61e seconds=0.001
+round0 finished rc=0

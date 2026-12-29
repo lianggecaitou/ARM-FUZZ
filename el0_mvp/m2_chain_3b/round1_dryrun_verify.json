@@ -1,0 +1,16 @@
+{
+ "generated_batches": 12,
+ "round1_batches": 6,
+ "round1_all_match": true,
+ "all_batches_match": true,
+ "mismatches": [],
+ "anchor_stlf_mismatches": [],
+ "round1_hashes": {
+  "r0001_b_01a18228": "628d59e48dd0b95355dd81d3ec72e4aaf4af3abdb462b69a2bd7a11f890ad562",
+  "r0001_b_c3deb2a3": "48ab4eba42dbd312d1d74d508a482f1f6da5fa6e11dc999b24d6773a3cc99ca6",
+  "r0001_b_d1f70ac4": "b649f5d08c9a9c952137e7fa1ff74a649562372b3ab4c9d61221d0b97da24ebf",
+  "r0001_b_e7526744": "42a9e6686e856bcc461ff9e9b777c395860fb2ab9004c022af5eb7f308fc3435",
+  "r0001_b_e7d9a61e": "5ea35dba3a92f3de519e331a867669ca40fc5d1153e0152edea7a6c31e7fdbde",
+  "r0001_b_ea0a20ce": "3b45ba0abf77cafbf7a540a41626bc4e4106f00f081598b6fa7bd3bfa2d7833c"
+ }
+}

@@ -1,0 +1,5 @@
+[01:55:18] BATCH_REAL_DONE batch=r0001_b_e7d9a61e wall=3.881
+[01:55:18] BATCH_QUEUED batch=r0001_b_e7d9a61e inflight=1
+[01:55:19] QEMU_DONE batch=r0001_b_e7d9a61e attempts=1 seconds=0.22
+[01:55:19] BATCH_CLEANED batch=r0001_b_e7d9a61e seconds=0.001
+final finished rc=0

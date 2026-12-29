@@ -1,0 +1,34 @@
+{
+ "generated_chains": 5000,
+ "generated_cases": 40000,
+ "generation_s": 60.746,
+ "tiers": [
+  {
+   "cases": 10000,
+   "elapsed_s": 2.151,
+   "cases_per_s": 4649.0,
+   "peak_rss_kb": 28724,
+   "status": "ok",
+   "problems": []
+  },
+  {
+   "cases": 20000,
+   "elapsed_s": 4.252,
+   "cases_per_s": 4703.7,
+   "peak_rss_kb": 48228,
+   "status": "ok",
+   "problems": []
+  },
+  {
+   "cases": 40000,
+   "elapsed_s": 8.332,
+   "cases_per_s": 4800.8,
+   "peak_rss_kb": 79012,
+   "status": "ok",
+   "problems": []
+  }
+ ],
+ "qemu": "qemu-aarch64-static",
+ "cpu": "max",
+ "mem": "none"
+}

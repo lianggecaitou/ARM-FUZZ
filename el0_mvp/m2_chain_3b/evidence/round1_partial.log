@@ -1,0 +1,33 @@
+[01:53:57] BATCH_PLANNED batch=r0001_b_c3deb2a3 round=1 bucket=b_c3deb2a3
+[01:54:15] BATCH_GENERATED batch=r0001_b_c3deb2a3 chains=1350 cases=10800
+[01:54:23] BATCH_REAL_DONE batch=r0001_b_c3deb2a3 wall=8.255
+[01:54:23] BATCH_QUEUED batch=r0001_b_c3deb2a3 inflight=1
+[01:54:23] BATCH_PLANNED batch=r0001_b_ea0a20ce round=1 bucket=b_ea0a20ce
+[01:54:26] QEMU_DONE batch=r0001_b_c3deb2a3 attempts=1 seconds=2.366
+[01:54:33] BATCH_CLEANED batch=r0001_b_c3deb2a3 seconds=0.026
+[01:54:34] BATCH_GENERATED batch=r0001_b_ea0a20ce chains=900 cases=7200
+[01:54:40] BATCH_REAL_DONE batch=r0001_b_ea0a20ce wall=6.072
+[01:54:40] BATCH_QUEUED batch=r0001_b_ea0a20ce inflight=1
+[01:54:40] BATCH_PLANNED batch=r0001_b_e7526744 round=1 bucket=b_e7526744
+[01:54:43] QEMU_DONE batch=r0001_b_ea0a20ce attempts=1 seconds=1.603
+[01:54:45] BATCH_CLEANED batch=r0001_b_ea0a20ce seconds=0.01
+[01:54:45] BATCH_GENERATED batch=r0001_b_e7526744 chains=300 cases=2400
+[01:54:48] BATCH_REAL_DONE batch=r0001_b_e7526744 wall=2.461
+[01:54:48] BATCH_QUEUED batch=r0001_b_e7526744 inflight=1
+[01:54:48] BATCH_PLANNED batch=r0001_b_01a18228 round=1 bucket=b_01a18228
+[01:54:49] QEMU_DONE batch=r0001_b_e7526744 attempts=1 seconds=0.575
+[01:54:50] BATCH_CLEANED batch=r0001_b_e7526744 seconds=0.002
+[01:54:50] BATCH_GENERATED batch=r0001_b_01a18228 chains=210 cases=1680
+[01:54:54] BATCH_REAL_DONE batch=r0001_b_01a18228 wall=3.896
+[01:54:54] BATCH_QUEUED batch=r0001_b_01a18228 inflight=1
+[01:54:54] BATCH_PLANNED batch=r0001_b_d1f70ac4 round=1 bucket=b_d1f70ac4
+[01:54:55] QEMU_DONE batch=r0001_b_01a18228 attempts=1 seconds=0.414
+[01:54:56] BATCH_CLEANED batch=r0001_b_01a18228 seconds=0.003
+[01:54:56] BATCH_GENERATED batch=r0001_b_d1f70ac4 chains=120 cases=960
+[01:54:58] BATCH_REAL_DONE batch=r0001_b_d1f70ac4 wall=1.891
+[01:54:58] BATCH_QUEUED batch=r0001_b_d1f70ac4 inflight=1
+[01:54:58] BATCH_PLANNED batch=r0001_b_e7d9a61e round=1 bucket=b_e7d9a61e
+[01:54:59] QEMU_DONE batch=r0001_b_d1f70ac4 attempts=1 seconds=0.347
+[01:55:01] BATCH_CLEANED batch=r0001_b_d1f70ac4 seconds=0.001
+[01:55:01] BATCH_GENERATED batch=r0001_b_e7d9a61e chains=120 cases=960
+round1 partial finished rc=0

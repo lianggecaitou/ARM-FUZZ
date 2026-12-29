@@ -85,7 +85,7 @@ def uid_short(uid):
 
 def asm_text(m):
     """反汇编文本：去掉 llvm-mc 附在后面的 `// …` 注释，制表符换成空格；没有反汇编文本时退回模板。"""
-    text = (m["asm"] or m.get("asm_template") or "").split("//")[0].strip()
+    text = (m.get("asm") or m.get("asm_template") or m.get("uid") or "").split("//")[0].strip()
     return text.replace("\t", " ")
 
 

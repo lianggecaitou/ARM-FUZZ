@@ -354,7 +354,7 @@ S2_KEYS = ("batch_id", "round_id", "phase", "bucket_id", "skeleton_word", "slot_
            "align", "eff_offset", "index_value", "writeback", "sp_base")
 # 任务七的多指令依赖链生成器（gen/gen_chain.py）写进 cases_meta.jsonl 的字段，同样原样带出来
 CHAIN_KEYS = ("campaign_id", "seq_id", "mode", "insn_count", "uids", "words", "slot_types", "anchor_indices", "reg_roles", "dep_stats",
-              "stlf_info", "contains_kp920_watch")
+              "stlf_info", "contains_kp920_watch", "has_nzcv_reader_after_kp920")
 
 
 def load_sem(path):
@@ -816,10 +816,10 @@ def main():
 
     ir = load_mod("inspect_results", "inspect_results.py")
     sc = load_mod("show_case", "show_case.py")
+    mt = load_mod("meta_tables", "meta_tables.py")
     tc = ir.load_testcase()
     cdir = args.cases
-    with open(os.path.join(cdir, "cases_meta.jsonl"), "r", encoding="utf-8") as f:
-        metas = [json.loads(line, object_pairs_hook=OrderedDict) for line in f]
+    metas = mt.load_case_metas(cdir)
     cases = list(tc.iter_testcases(os.path.join(cdir, "cases.bin")))
     n = len(cases)
     if len(metas) != n:

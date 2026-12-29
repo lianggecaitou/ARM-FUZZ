@@ -61,6 +61,7 @@ dr = load_mod("diff_results", "diff_results.py")
 ir = load_mod("inspect_results", "inspect_results.py")
 sc = load_mod("show_case", "show_case.py")
 rb = load_mod("run_buckets", "run_buckets.py")
+mt = load_mod("meta_tables", "meta_tables.py")
 tc = ir.load_testcase()
 
 # 目标机上的执行脚本，经 ssh 的标准输入送过去（sh -s）。与 gen/run_buckets.py 的约定相同（先 cd 到目标机上的 el0_mvp 目录，
@@ -281,14 +282,43 @@ def load_mems(bdir, mid, n):
 CASE_ID_OFF = struct.calcsize("<" + "".join(f for n, f in tc.TESTCASE_FIELDS[:[n for n, _ in tc.TESTCASE_FIELDS].index("case_id")]))
 
 
+def annotate_disassembly(rows):
+    """双表元数据不带反汇编：回放阶段按 words 现场反汇编并补出 steps / asm。
+    旧单文件元数据已有 steps / asm，保持原样。"""
+    need = [m for m in rows if m.get("kind") == "chain" and not m.get("steps")]
+    if not need:
+        return rows
+    exe = shutil.which("llvm-mc")
+    if not exe:
+        return rows
+    words = sorted({int(w, 16) for m in need for w in (m.get("words") or [])})
+    if not words:
+        return rows
+    bsp = load_mod("build_skeleton_pool", "build_skeleton_pool.py")
+    mc = bsp.Mc(exe)
+    texts = dict(zip(words, mc.disassemble(words)))
+    for m in need:
+        asms, steps = [], []
+        anchors = set(m.get("anchor_indices") or [])
+        uids = m.get("uids") or []
+        for k, w in enumerate(int(x, 16) for x in (m.get("words") or [])):
+            a = texts.get(w) or "<llvm-mc 解码不出>"
+            asms.append(a)
+            steps.append(OrderedDict([("index", k), ("uid", uids[k] if k < len(uids) else None),
+                                      ("asm", a), ("anchor", k in anchors)]))
+        m["steps"] = steps
+        m["asm"] = " ; ".join(asms)
+        m["mnemonic"] = "chain"
+    return rows
+
+
 def extract(cases_dir, case_ids, out_dir):
     """把指定编号的用例从 cases_dir 抽出来，重新从 0 编号，写成迷你用例集 mini_cases.bin 与 mini_cases_meta.jsonl。
     返回迷你集的元数据行（case_id 是新编号，orig_case_id 是原来的编号）。"""
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(cases_dir, "cases.bin"), "rb") as f:
         data = f.read()
-    with open(os.path.join(cases_dir, "cases_meta.jsonl"), "r", encoding="utf-8") as f:
-        metas = [json.loads(line, object_pairs_hook=OrderedDict) for line in f]
+    metas = mt.load_case_metas(cases_dir)
     if len(data) != len(metas) * tc.TESTCASE_SIZE:
         raise ValueError("%s 的 cases.bin 与 cases_meta.jsonl 条数不一致" % cases_dir)
     ids = sorted(set(case_ids))
@@ -304,11 +334,21 @@ def extract(cases_dir, case_ids, out_dir):
         m = OrderedDict(metas[orig])
         m["case_id"], m["orig_case_id"] = new_id, orig
         rows.append(m)
+    annotate_disassembly(rows)
     with open(os.path.join(out_dir, "mini_cases.bin"), "wb") as f:
         f.write(b"".join(blobs))
     with open(os.path.join(out_dir, "mini_cases_meta.jsonl"), "w", encoding="utf-8") as f:
         for m in rows:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
+    seqs = mt.load_seq_metas(cases_dir)
+    if seqs:
+        want = {m["seq_id"] for m in rows}
+        with open(os.path.join(out_dir, "mini_seqs_meta.jsonl"), "w", encoding="utf-8") as f:
+            for s in seqs:
+                if s.get("seq_id") in want:
+                    x = OrderedDict(s)
+                    x["orig_seq_id"] = s.get("seq_id")
+                    f.write(json.dumps(x, ensure_ascii=False) + "\n")
     return rows
 
 

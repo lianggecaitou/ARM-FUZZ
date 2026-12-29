@@ -181,6 +181,43 @@ class TInfo(object):
         self.labels = labels
 
 
+# ---------------------------------------------------------------- 3B1 元数据用到的纯函数
+
+def has_nzcv_reader_after_kp920(steps):
+    """链里至少有一个 FJCVTZS，并且它之后的某一步读取 NZCV（flag_use）。"""
+    seen = False
+    for st in steps:
+        if st.get("uid") in KP920_WATCH_UIDS:
+            seen = True
+        elif seen and "flag_use" in (st.get("labels") or []):
+            return True
+    return False
+
+
+def tc_key(bucket_id, words, init_x, init_v, sp, nzcv, fpcr, mem_seed):
+    """用例内容的确定性短哈希（sha256 前 16 hex）。不含 case_id / seq_id。"""
+    payload = OrderedDict([
+        ("bucket_id", bucket_id),
+        ("words", ["0x%08X" % (w & 0xFFFFFFFF) for w in words]),
+        ("init_x", ["0x%016X" % (x & MASK64) for x in init_x]),
+        ("init_v", [["0x%016X" % (lo & MASK64), "0x%016X" % (hi & MASK64)] for lo, hi in init_v]),
+        ("sp", "0x%016X" % (sp & MASK64)),
+        ("nzcv", "0x%08X" % (nzcv & 0xFFFFFFFF)),
+        ("fpcr", "0x%08X" % (fpcr & 0xFFFFFFFF)),
+        ("mem_seed", "0x%016X" % (mem_seed & MASK64)),
+    ])
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()[:16]
+
+
+def tc_key_from_ir(ir, bucket_id):
+    return tc_key(bucket_id, ir["words"], ir["init_x"], ir["init_v"], ir["init_sp"], ir["nzcv"], ir["fpcr"], ir["mem_seed"])
+
+
+def tc_key_from_testcase(c, bucket_id):
+    n = c["insn_count"]
+    return tc_key(bucket_id, c["code"][:n], c["init_x"], c["init_v"], c["init_sp"], c["init_nzcv"], c["init_fpcr"], c["mem_seed"])
+
+
 # ---------------------------------------------------------------- 世界：模板、骨架池、桶、双池
 
 class World(object):
@@ -488,6 +525,7 @@ class BucketGen(object):
         self.retries, self.env_fallbacks, self.failed = 0, 0, 0
         self.counters = Counter()
         self.quota = (0, 0, 0, 0)                                     # 四种模式各几条链（generate() 在生成前填）
+        self.stlf_ordinal = None                                      # 3B1 分批生成：桶内累计 STLF 链序号；M2-a 的整桶生成保持 None
 
     def skeletons(self, uid):
         p = self.bpools[uid]
@@ -700,6 +738,7 @@ class BucketGen(object):
                              ("idx_value", ctx.idx_value), ("anchor_indices", [k for k, s in enumerate(steps) if s["anchor"]]),
                              ("base_info", OrderedDict((str(b), v) for b, v in ctx.base_info.items())), ("dep_stats", dep_stats(steps)),
                              ("contains_kp920_watch", any(s["uid"] in KP920_WATCH_UIDS for s in steps)),
+                             ("has_nzcv_reader_after_kp920", has_nzcv_reader_after_kp920(steps)),
                              ("uids", list(OrderedDict.fromkeys(s["uid"] for s in steps)))])
         chain.update(extra or {})
         return chain
@@ -762,7 +801,8 @@ class BucketGen(object):
             return self.fail("stlf:nopool")
         L = rng.randint(4, 8)
         ctx = self.new_ctx(rng, L)
-        k = seq_id - self.quota[0]                                    # 本桶第几条 STLF 链（general_dep 排在前面）
+        # 3B1 的分批生成显式携带桶内累计 STLF 序号；M2-a 的整桶生成仍按 seq_id 推算。
+        k = self.stlf_ordinal if self.stlf_ordinal is not None else seq_id - self.quota[0]
         cls = self.stlf_classes[k % 10]
         wanted_same = self.stlf_same[k % 10]
         store, load, delta, same = self.pick_pair(cls, wanted_same, rng)
@@ -1133,6 +1173,49 @@ class BucketGen(object):
                   ("wb_init", OrderedDict(("x%d" % n, ir["init_x"][n] - SANDBOX) for n in roles["wb_regs"])), ("steps", step_rows)])
         return m
 
+    def first_ea(self, chain, ir):
+        """第一条访存的有效地址（literal 记录代码页落点）；没有访存返回 None。"""
+        for k, st in enumerate(chain["steps"]):
+            mem = ir["steps"][k]["mem"]
+            if mem is None:
+                continue
+            if mem["form"] == "literal":
+                return "0x%016X" % (tc.CODE_PAGE_ADDR + CODE_BASE_OFFSET + 4 * k + mem["pc_imm"])
+            info = self.info[st["uid"]]
+            base_op = info.base_op
+            if base_op is None:
+                continue
+            b = st["reg_map"][base_op["bitfield"]["name"]]
+            idx_op = info.idx_op
+            i = st["reg_map"][idx_op["bitfield"]["name"]] if idx_op is not None else None
+            base = ir["init_sp"] if b == 31 else ir["init_x"][b]
+            ea, _ = iu.mem_address(mem, base, ir["init_x"][i] if i is not None else None)
+            return "0x%016X" % ea
+        return None
+
+    def seq_meta(self, chain, batch_id, round_id):
+        """seqs_meta.jsonl 的一行：每条 seq_id 只写一次，**不写反汇编文本**。"""
+        steps = chain["steps"]
+        return OrderedDict([
+            ("batch_id", batch_id), ("round_id", round_id), ("bucket_id", self.bid), ("seq_id", chain["seq_id"]),
+            ("mode", chain["mode"]), ("insn_count", len(steps)),
+            ("uids", [st["uid"] for st in steps]), ("words", ["0x%08X" % st["insn_word"] for st in steps]),
+            ("slot_types", [st["slot_type"] for st in steps]), ("anchor_indices", list(chain["anchor_indices"])),
+            ("reg_roles", OrderedDict((k, list(v) if isinstance(v, list) else v) for k, v in chain["roles"].items())),
+            ("dep_stats", chain["dep_stats"]), ("stlf_info", chain.get("stlf")),
+            ("contains_kp920_watch", bool(chain["contains_kp920_watch"])),
+            ("has_nzcv_reader_after_kp920", bool(chain.get("has_nzcv_reader_after_kp920"))),
+        ])
+
+    def case_meta_thin(self, chain, ir, env_idx):
+        """cases_meta.jsonl 的一行：字段严格按 3B1 任务书，每行要小于 180 字节。"""
+        return OrderedDict([
+            ("case_id", ir["case_id"]), ("seq_id", chain["seq_id"]), ("env_idx", env_idx),
+            ("env_profile", ENV_NAMES[env_idx]), ("fpcr", "0x%08X" % ir["fpcr"]),
+            ("seed", sha256_u64(self.w.args.seed, self.bid, chain["seq_id"], env_idx)),
+            ("ea_anchor", self.first_ea(chain, ir)), ("tc_key", tc_key_from_ir(ir, self.bid)),
+        ])
+
 
 def mode_quotas(n, quota):
     """按比例把 n 条链分到四种模式（和为 n）。"""
@@ -1340,6 +1423,82 @@ def generate(args):
         total_chains, total_cases, result["generation_seconds"], result.get("llvm_seconds", 0), 100 * result["coverage"]["ratio"],
         len(covered), len(valid_uids), " → " + result["stats_path"] if args.stats != "-" else ""), flush=True)
     return result
+
+
+def generate_batch(world, bucket_id, batch_dir, batch_id, round_id, seq_id_start, mode_quotas,
+                   start_anchor_uses, start_stlf_ordinal):
+    """3B1 的增量生成入口：只生成桶的一段连续 seq_id 流，写出双表元数据。
+
+    world 是已 setup() 的 World；mode_quotas 必须是 4 个显式整数；start_anchor_uses / start_stlf_ordinal
+    是上批结束时的状态快照。返回值里带 end_anchor_uses / end_stlf_ordinal，供调用方原子推进 state。
+    热路径不调用 llvm-mc，也不写反汇编文本。
+    """
+    quotas = [int(q) for q in mode_quotas]
+    if len(quotas) != len(MODES) or any(q < 0 for q in quotas):
+        raise ValueError("mode_quotas 必须是 4 个非负整数：%r" % (mode_quotas,))
+    s = next((x for x in world.buckets if world.bid_of[x] == bucket_id), None)
+    if s is None:
+        raise ValueError("没有桶 %s" % bucket_id)
+    gen = BucketGen(world, s)
+    gen.rows, gen.chains, gen.mode_counts = [], [], Counter()
+    gen.quota = tuple(quotas)
+    gen.anchor_uses = Counter({k: int(v) for k, v in (start_anchor_uses or {}).items() if int(v)})
+    gen.stlf_ordinal = int(start_stlf_ordinal or 0)
+    seq_id = int(seq_id_start)
+    for mode, count in zip(MODES, quotas):
+        for _ in range(count):
+            res = gen.gen_chain(mode, seq_id)
+            if res is None:
+                raise RuntimeError("桶 %s 的第 %d 条链（%s）重新规划 %d 次仍生成不出来" % (bucket_id, seq_id, mode, MAX_ATTEMPTS))
+            chain, irs, _ = res
+            gen.rows.append((chain, irs))
+            gen.chains.append(chain)
+            gen.mode_counts[mode] += 1
+            if mode == "stlf_chain":
+                gen.stlf_ordinal += 1
+            seq_id += 1
+    os.makedirs(batch_dir, exist_ok=True)
+    case_metas, tc_keys, blobs, case_no = [], [], [], 0
+    for chain, irs in gen.rows:
+        for env_idx, ir in enumerate(irs):
+            ir["case_id"] = case_no
+            case_metas.append(gen.case_meta_thin(chain, ir, env_idx))
+            tc_keys.append(case_metas[-1]["tc_key"])
+            blobs.append(iu.pack_seq_ir(ir, tc.pack_testcase, code_base_offset=CODE_BASE_OFFSET))
+            case_no += 1
+    seqs = [gen.seq_meta(chain, batch_id, round_id) for chain, _ in gen.rows]
+    seqs.sort(key=lambda x: x["seq_id"])
+    cases_path = os.path.join(batch_dir, "cases.bin")
+    seqs_path = os.path.join(batch_dir, "seqs_meta.jsonl")
+    cases_meta_path = os.path.join(batch_dir, "cases_meta.jsonl")
+    with open(cases_path, "wb") as f:
+        f.write(b"".join(blobs))
+    with open(cases_path, "rb") as f:
+        cases_sha = hashlib.sha256(f.read()).hexdigest()
+    with open(seqs_path, "w", encoding="utf-8") as f:
+        for x in seqs:
+            json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+    with open(cases_meta_path, "w", encoding="utf-8") as f:
+        for x in case_metas:
+            json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+    h = hashlib.sha256()
+    for key in tc_keys:
+        h.update((key + "\n").encode("ascii"))
+    return OrderedDict([
+        ("bucket_id", bucket_id), ("batch_id", batch_id), ("round_id", round_id), ("seq_id_start", int(seq_id_start)),
+        ("chains", len(gen.rows)), ("cases", len(blobs)), ("mode_quotas", OrderedDict(zip(MODES, quotas))),
+        ("mode_counts", OrderedDict((m, gen.mode_counts[m]) for m in MODES)),
+        ("end_seq_id", int(seq_id_start) + len(gen.rows)), ("end_anchor_uses", OrderedDict((u, n) for u, n in gen.anchor_uses.items() if n)),
+        ("end_stlf_ordinal", gen.stlf_ordinal), ("retries", gen.retries), ("env_fallbacks", gen.env_fallbacks), ("failed", gen.failed),
+        ("cases_sha256", cases_sha),
+        ("tc_keys_sha256", h.hexdigest()), ("meta_bytes_seqs", os.path.getsize(seqs_path)),
+        ("meta_bytes_cases", os.path.getsize(cases_meta_path)), ("cases_bin_bytes", os.path.getsize(cases_path)),
+        ("counters", OrderedDict(sorted(gen.counters.items()))),
+        ("anchor_uses_snapshot", OrderedDict((u, n) for u, n in gen.anchor_uses.items() if n)),
+        ("stlf_ordinal_end", gen.stlf_ordinal),
+    ])
 
 
 def build_parser():
