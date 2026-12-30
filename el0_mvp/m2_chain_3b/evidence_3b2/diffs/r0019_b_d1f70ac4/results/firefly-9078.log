@@ -1,0 +1,28 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0-63
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r1.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r2.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r3.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r4.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r5.bin：文件头（机器 firefly-9078，内核 5.15.0-186-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4/firefly-9078/results/.part/firefly-9078.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 14695314

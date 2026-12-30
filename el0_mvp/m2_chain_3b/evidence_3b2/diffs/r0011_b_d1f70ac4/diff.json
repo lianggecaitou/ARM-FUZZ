@@ -1,0 +1,788 @@
+{
+ "cases_dir": "cross_campaigns/m2_chain_3b2/batches/r0011_b_d1f70ac4",
+ "cases": 4016,
+ "machines": [
+  "cortex-a520-9247",
+  "cortex-a720-9247",
+  "firefly-9078",
+  "kunpeng920",
+  "qemu-aarch64"
+ ],
+ "bucket": null,
+ "cases_fnv1a64": "0x1E195B3D0BB03993",
+ "cases_sha256_16": "abaa21a6b955003c",
+ "result_sha256_16": {
+  "cortex-a520-9247": "de95dd90ff179633",
+  "cortex-a720-9247": "de95dd90ff179633",
+  "firefly-9078": "4e9beed62fd04830",
+  "kunpeng920": "4e9beed62fd04830",
+  "qemu-aarch64": "de95dd90ff179633"
+ },
+ "kernel": {
+  "cortex-a520-9247": "6.1.44-cix-build-generic",
+  "cortex-a720-9247": "6.1.44-cix-build-generic",
+  "firefly-9078": "5.15.0-186-generic",
+  "kunpeng920": "5.15.0-191-generic",
+  "qemu-aarch64": "6.14.0-37-generic"
+ },
+ "compared": 4016,
+ "agree": 4009,
+ "diverge": 7,
+ "explained": 0,
+ "unexplained": 7,
+ "no_peer": 0,
+ "anomalies": 0,
+ "mem_bad": 0,
+ "overlap": 0,
+ "unchecked": 4016,
+ "chains": 4016,
+ "unsupported": 0,
+ "outcome_by_machine": {
+  "cortex-a520-9247": {
+   "ok": 4016
+  },
+  "cortex-a720-9247": {
+   "ok": 4016
+  },
+  "firefly-9078": {
+   "ok": 4016
+  },
+  "kunpeng920": {
+   "ok": 4016
+  },
+  "qemu-aarch64": {
+   "ok": 4016
+  }
+ },
+ "whitelist_files": [
+  {
+   "path": "/home/asus/桌面/毕设——ARM模糊测试/el0_mvp/m2_chain_3b/empty_whitelist.jsonl",
+   "entries": 0
+  }
+ ],
+ "whitelist_hits": {},
+ "divergences": [
+  {
+   "case": 3363,
+   "asm": "chain seq_id=5942 (10 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/floatsel/FCSEL_H_floatsel ; A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2int/FCVTNU_64H_float2int ; A64/dpreg/condsel/CSINV_64_condsel ; A64/simd_dp/floatccmp/FCCMPE_S_floatccmp ; A64/simd_dp/floatccmp/FCCMP_H_floatccmp ; A64/dpreg/addsub_carry/SBC_64_addsub_carry ; A64/simd_dp/floatcmp/FCMP_S_floatcmp ; A64/simd_dp/floatsel/FCSEL_H_floatsel",
+   "encoding": "0x1E7E02C7",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 1624525685884380170,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 5942,
+    "mode": "flag_chain",
+    "insn_count": 10,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/floatsel/FCSEL_H_floatsel",
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2int/FCVTNU_64H_float2int",
+     "A64/dpreg/condsel/CSINV_64_condsel",
+     "A64/simd_dp/floatccmp/FCCMPE_S_floatccmp",
+     "A64/simd_dp/floatccmp/FCCMP_H_floatccmp",
+     "A64/dpreg/addsub_carry/SBC_64_addsub_carry",
+     "A64/simd_dp/floatcmp/FCMP_S_floatcmp",
+     "A64/simd_dp/floatsel/FCSEL_H_floatsel"
+    ],
+    "words": [
+     "0x1E7E02C7",
+     "0x1EED6DD6",
+     "0x1E7E02C9",
+     "0x9EE102C4",
+     "0xDA87C124",
+     "0x1E2D46D0",
+     "0x1EEB06C0",
+     "0xDA1D0089",
+     "0x1E2B21A0",
+     "0x1EEE9D76"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      18,
+      22
+     ],
+     "idx_reg": 1,
+     "wb_regs": [],
+     "hot_x": [
+      29,
+      9,
+      23,
+      4
+     ],
+     "hot_v": [
+      14,
+      13,
+      22,
+      11
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 3,
+     "raw_far": 4,
+     "waw": 3,
+     "war": 3
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": true
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "x4",
+    "x9"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3635,
+   "asm": "chain seq_id=5976 (5 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2int/UCVTF_D64_float2int ; A64/ldst/asisdlso/LD1_asisdlso_D1_1d ; A64/simd_dp/float2int/FMOV_32S_float2int ; A64/dpreg/dp_3src/SMULH_64_dp_3src",
+   "encoding": "0x1E7E00D2",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 9368636819427157672,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 5976,
+    "mode": "cross_domain_chain",
+    "insn_count": 5,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2int/UCVTF_D64_float2int",
+     "A64/ldst/asisdlso/LD1_asisdlso_D1_1d",
+     "A64/simd_dp/float2int/FMOV_32S_float2int",
+     "A64/dpreg/dp_3src/SMULH_64_dp_3src"
+    ],
+    "words": [
+     "0x1E7E00D2",
+     "0x9E630253",
+     "0x0D40876F",
+     "0x1E2601EF",
+     "0x9B557DF2"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      27,
+      0
+     ],
+     "idx_reg": 26,
+     "wb_regs": [],
+     "hot_x": [
+      18,
+      15,
+      21,
+      6
+     ],
+     "hot_v": [
+      19,
+      15,
+      4,
+      6
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 3,
+     "raw_far": 0,
+     "waw": 1,
+     "war": 1
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3715,
+   "asm": "chain seq_id=5986 (7 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2int/SCVTF_H32_float2int ; A64/ldst/asisdlsep/ST1_asisdlsep_R2_r2 ; A64/simd_dp/asimdtbl/TBX_asimdtbl_L3_3 ; A64/ldst/asisdlsop/ST1_asisdlsop_B1_i1b ; A64/simd_dp/float2int/FCVTPS_32D_float2int ; A64/ldst/memop/LDSETLB_32_memop",
+   "encoding": "0x1E7E01EF",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 6311999612706958236,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 5986,
+    "mode": "cross_domain_chain",
+    "insn_count": 7,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2int/SCVTF_H32_float2int",
+     "A64/ldst/asisdlsep/ST1_asisdlsep_R2_r2",
+     "A64/simd_dp/asimdtbl/TBX_asimdtbl_L3_3",
+     "A64/ldst/asisdlsop/ST1_asisdlsop_B1_i1b",
+     "A64/simd_dp/float2int/FCVTPS_32D_float2int",
+     "A64/ldst/memop/LDSETLB_32_memop"
+    ],
+    "words": [
+     "0x1E7E01EF",
+     "0x1EE201EF",
+     "0x4C8EA36F",
+     "0x0E0C51F4",
+     "0x4D9F10B4",
+     "0x1E680284",
+     "0x386432EF"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      23,
+      13
+     ],
+     "idx_reg": 14,
+     "wb_regs": [
+      27,
+      5
+     ],
+     "hot_x": [
+      15,
+      4,
+      2,
+      10
+     ],
+     "hot_v": [
+      15,
+      20,
+      12,
+      31
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 6,
+     "raw_far": 0,
+     "waw": 2,
+     "war": 3
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3795,
+   "asm": "chain seq_id=5996 (6 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2int/UCVTF_D64_float2int ; A64/simd_dp/asisdmisc/CMLE_asisdmisc_Z ; A64/simd_dp/float2int/UCVTF_D32_float2int ; A64/simd_dp/float2int/FCVTMU_32S_float2int ; A64/dpreg/dp_1src/CLZ_32_dp_1src",
+   "encoding": "0x1E7E027B",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 9723171985676353677,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 5996,
+    "mode": "cross_domain_chain",
+    "insn_count": 6,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2int/UCVTF_D64_float2int",
+     "A64/simd_dp/asisdmisc/CMLE_asisdmisc_Z",
+     "A64/simd_dp/float2int/UCVTF_D32_float2int",
+     "A64/simd_dp/float2int/FCVTMU_32S_float2int",
+     "A64/dpreg/dp_1src/CLZ_32_dp_1src"
+    ],
+    "words": [
+     "0x1E7E027B",
+     "0x9E630378",
+     "0x7EE09B00",
+     "0x1E630360",
+     "0x1E310010",
+     "0x5AC0121C"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      23,
+      18
+     ],
+     "idx_reg": 12,
+     "wb_regs": [],
+     "hot_x": [
+      27,
+      16,
+      8,
+      15
+     ],
+     "hot_v": [
+      24,
+      0,
+      28,
+      19
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 5,
+     "raw_far": 1,
+     "waw": 1,
+     "war": 0
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3843,
+   "asm": "chain seq_id=6002 (9 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2fix/SCVTF_H64_float2fix ; A64/ldst/asisdlso/ST3_asisdlso_H3_3h ; A64/simd_dp/asisdmisc/CMGT_asisdmisc_Z ; A64/simd_dp/floatdp2/FMAXNM_H_floatdp2 ; A64/simd_dp/float2int/FCVTPU_64D_float2int ; A64/ldst/memop/LDSETH_32_memop ; A64/simd_dp/float2int/UCVTF_D64_float2int ; A64/simd_dp/asimdelem/FMLSL_asimdelem_LH",
+   "encoding": "0x1E7E03AD",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 657177257211865391,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 6002,
+    "mode": "cross_domain_chain",
+    "insn_count": 9,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2fix/SCVTF_H64_float2fix",
+     "A64/ldst/asisdlso/ST3_asisdlso_H3_3h",
+     "A64/simd_dp/asisdmisc/CMGT_asisdmisc_Z",
+     "A64/simd_dp/floatdp2/FMAXNM_H_floatdp2",
+     "A64/simd_dp/float2int/FCVTPU_64D_float2int",
+     "A64/ldst/memop/LDSETH_32_memop",
+     "A64/simd_dp/float2int/UCVTF_D64_float2int",
+     "A64/simd_dp/asimdelem/FMLSL_asimdelem_LH"
+    ],
+    "words": [
+     "0x1E7E03AD",
+     "0x9EC2FDB2",
+     "0x0D006B6B",
+     "0x5EE08A4B",
+     "0x1EE06A4B",
+     "0x9E690162",
+     "0x78223368",
+     "0x9E630040",
+     "0x0F8B401D"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      7,
+      27
+     ],
+     "idx_reg": 18,
+     "wb_regs": [],
+     "hot_x": [
+      13,
+      2,
+      8,
+      21
+     ],
+     "hot_v": [
+      18,
+      11,
+      0,
+      29
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 6,
+     "raw_far": 2,
+     "waw": 2,
+     "war": 3
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3875,
+   "asm": "chain seq_id=6006 (5 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2fix/SCVTF_S64_float2fix ; A64/simd_dp/asisdmisc/FCVTZU_asisdmisc_R ; A64/simd_dp/float2int/FCVTZS_64D_float2int ; A64/dpreg/condsel/CSINV_32_condsel",
+   "encoding": "0x1E7E0202",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 9080137700185877990,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 6006,
+    "mode": "cross_domain_chain",
+    "insn_count": 5,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2fix/SCVTF_S64_float2fix",
+     "A64/simd_dp/asisdmisc/FCVTZU_asisdmisc_R",
+     "A64/simd_dp/float2int/FCVTZS_64D_float2int",
+     "A64/dpreg/condsel/CSINV_32_condsel"
+    ],
+    "words": [
+     "0x1E7E0202",
+     "0x9E02CC55",
+     "0x7EA1BAB9",
+     "0x9E780324",
+     "0x5A828081"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      3,
+      29
+     ],
+     "idx_reg": 13,
+     "wb_regs": [],
+     "hot_x": [
+      2,
+      4,
+      1,
+      24
+     ],
+     "hot_v": [
+      21,
+      25,
+      16,
+      26
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 4,
+     "raw_far": 1,
+     "waw": 0,
+     "war": 0
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": true
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  },
+  {
+   "case": 3891,
+   "asm": "chain seq_id=6008 (5 steps)",
+   "mnemonic": "chain",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/simd_dp/float2fix/SCVTF_D64_float2fix ; A64/simd_dp/float2fix/SCVTF_D64_float2fix ; A64/simd_dp/float2int/FCVTPS_64D_float2int ; A64/ldst/memop/LDSMINB_32_memop",
+   "encoding": "0x1E7E02C1",
+   "risk": {},
+   "env": {
+    "batch_id": "r0011_b_d1f70ac4",
+    "round_id": 11,
+    "bucket_id": "b_d1f70ac4",
+    "seed": 17085756909989510860,
+    "env_profile": "fpcr_fz",
+    "env_idx": 3,
+    "fpcr": "0x03080000",
+    "seq_id": 6008,
+    "mode": "cross_domain_chain",
+    "insn_count": 5,
+    "uids": [
+     "A64/simd_dp/float2int/FJCVTZS_32D_float2int",
+     "A64/simd_dp/float2fix/SCVTF_D64_float2fix",
+     "A64/simd_dp/float2fix/SCVTF_D64_float2fix",
+     "A64/simd_dp/float2int/FCVTPS_64D_float2int",
+     "A64/ldst/memop/LDSMINB_32_memop"
+    ],
+    "words": [
+     "0x1E7E02C1",
+     "0x9E42BC36",
+     "0x9E42C1D9",
+     "0x9E68033C",
+     "0x383C52EE"
+    ],
+    "slot_types": [
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary",
+     "boundary"
+    ],
+    "anchor_indices": [
+     0
+    ],
+    "reg_roles": {
+     "base_regs": [
+      23,
+      7
+     ],
+     "idx_reg": 5,
+     "wb_regs": [],
+     "hot_x": [
+      1,
+      28,
+      18,
+      14
+     ],
+     "hot_v": [
+      22,
+      25,
+      31,
+      15
+     ]
+    },
+    "dep_stats": {
+     "raw_near": 3,
+     "raw_far": 0,
+     "waw": 0,
+     "war": 2
+    },
+    "stlf_info": null,
+    "contains_kp920_watch": true,
+    "has_nzcv_reader_after_kp920": false
+   },
+   "status": "unexplained",
+   "majority": [
+    "cortex-a520-9247",
+    "cortex-a720-9247",
+    "qemu-aarch64"
+   ],
+   "tie": false,
+   "groups": [
+    [
+     "cortex-a520-9247",
+     "cortex-a720-9247",
+     "qemu-aarch64"
+    ],
+    [
+     "firefly-9078",
+     "kunpeng920"
+    ]
+   ],
+   "fields": [
+    "out_nzcv"
+   ],
+   "whitelist": null,
+   "near_miss": [],
+   "overlap": []
+  }
+ ],
+ "non_ok": [],
+ "anomaly_cases": [],
+ "mem_bad_cases": []
+}

@@ -9,6 +9,7 @@ qemu-aarch64-static。覆盖任务书第 3 节要求的 4 大类、至少 12 个
 有检查没通过时退出码为 1。
 """
 import contextlib
+import copy
 import importlib.util
 import io
 import json
@@ -23,6 +24,8 @@ sys.dont_write_bytecode = True
 EL0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNNER = os.path.join(EL0, "gen", "run_chain_3b.py")
 TARGETS = os.path.join(EL0, "machines", "ssh_targets.txt")
+AUTO_COUNTS = [("b_c3deb2a3", 683), ("b_ea0a20ce", 338), ("b_e7526744", 37),
+               ("b_01a18228", 17), ("b_d1f70ac4", 9), ("b_e7d9a61e", 4)]
 
 
 def load_mod(name, path):
@@ -70,13 +73,15 @@ def events(out):
 
 
 def cli(out, extra):
-    cmd = [sys.executable, "-I", "-B", RUNNER, "--out-dir", out, "--mock-transport", "--retry-delay", "0"] + list(extra)
+    cmd = [sys.executable, "-I", "-B", RUNNER, "--out-dir", out, "--mock-transport", "--retry-delay", "0",
+           "--min-local-free-gib", "0"] + list(extra)
     return subprocess.run(cmd, capture_output=True, text=True, timeout=300)
 
 
 def make_args(out, profile, extra=()):
     return r3b.build_parser().parse_args(
-        ["--out-dir", out, "--profile", profile, "--mock-transport", "--retry-delay", "0"] + list(extra))
+        ["--out-dir", out, "--profile", profile, "--mock-transport", "--retry-delay", "0",
+         "--min-local-free-gib", "0"] + list(extra))
 
 
 def make_backend(out, real_delay=0.0):
@@ -440,12 +445,342 @@ def scenario_tiers(root):
           (rc2, s2.get("total_tier3_chains"), third.get("fuse_reason"), third["phase"]))
 
 
+def scenario_auto_quota(root):
+    """M2-b2 1.1：sqrt 自动配额、保底、取整、模式配额、6500 链切子批和跨子批连续性。"""
+    expected = {"b_c3deb2a3": 4376, "b_ea0a20ce": 3078, "b_e7526744": 1019,
+                "b_01a18228": 690, "b_d1f70ac4": 502, "b_e7d9a61e": 335}
+    shares, alloc = r3b.compute_auto_sqrt_quotas(AUTO_COUNTS, 10000, 0.02)
+    check("auto_sqrt_v1 精确命中任务书 10000 链配额", alloc == expected, alloc)
+    check("auto_sqrt_v1 占比合计精确为 1", abs(sum(shares.values()) - 1.0) < 1e-12, shares)
+    snapshot = r3b.build_auto_quota_snapshot(AUTO_COUNTS, 10000, 40000, 0.02)
+    check("auto 桶顺序按 (-chains, bucket_id)", list(snapshot) ==
+          ["b_c3deb2a3", "b_ea0a20ce", "b_e7526744", "b_01a18228", "b_d1f70ac4", "b_e7d9a61e"], list(snapshot))
+    modes_ok = True
+    for bid, info in snapshot.items():
+        if info["mode_quotas"] != r3b.compute_mode_quotas(expected[bid]):
+            modes_ok = False
+        if len(info["sub_batches"]) != 1 or info["sub_batches"][0]["chains"] != expected[bid]:
+            modes_ok = False
+    check("auto 6 桶 63 轮模式配额/单子批正确", modes_ok and sum(v["cases"] for v in snapshot.values()) == 80000,
+          {k: v["mode_quotas"] for k, v in snapshot.items()})
+
+    # 极端微桶与 25 个均等小桶：占比不得低于 eff_min，总和仍精确。
+    for name, counts in (("micro", [("a", 900), ("b", 200), ("c", 1)]),
+                         ("equal25", [("b%02d" % i, 1) for i in range(25)])):
+        sh, al = r3b.compute_auto_sqrt_quotas(counts, 10000, 0.02)
+        eff = min(0.02, 0.40 / len(counts))
+        check("auto 保底 %s：占比 >= eff_min 且总和 10000" % name,
+              sum(al.values()) == 10000 and all(v >= eff - 1e-12 for v in sh.values()),
+              (min(sh.values()), eff, sum(al.values())))
+    # 真正触发 Water-filling 冻结的分布：30 个 1 链微桶 + 1 个巨大桶。
+    frozen_counts = [("big", 1000000)] + [("t%02d" % i, 1) for i in range(30)]
+    sh, al = r3b.compute_auto_sqrt_quotas(frozen_counts, 10000, 0.02)
+    eff = 0.40 / 31
+    check("auto 保底冻结：30 个微桶全部抬到 eff_min", all(abs(sh["t%02d" % i] - eff) < 1e-12 for i in range(30))
+          and abs(sum(sh.values()) - 1.0) < 1e-12 and sum(al.values()) == 10000,
+          (sh["t00"], eff, sum(al.values())))
+
+    # 6,500 链单桶：应自动切 3,250 + 3,250，每子批独立模式取整。
+    snap6500 = r3b.build_auto_quota_snapshot([("solo", 1)], 6500, 40000, 0.02)
+    subs = snap6500["solo"]["sub_batches"]
+    specs6500 = r3b.build_auto_round_batch_specs(0, snap6500)
+    check("auto 单桶 6,500 链切成 _p00/_p01 各 3,250",
+          len(subs) == 2 and [x["chains"] for x in subs] == [3250, 3250] and
+          [x["mode_quotas"] for x in subs] == [[1625, 813, 406, 406], [1625, 813, 406, 406]] and
+          [x["batch_id"] for x in specs6500] == ["r0000_solo_p00", "r0000_solo_p01"], subs)
+    check("auto 6,500 链子批案例数 26,000 < 40,000",
+          [x["cases"] for x in specs6500] == [26000, 26000] and
+          all(x["chains"] * 8 == x["cases"] for x in specs6500))
+
+    # 小规模单桶跨子批：seq_id / anchor_uses / stlf_ordinal 必须续接，不重置。
+    out = os.path.join(root, "auto_sub")
+    args = r3b.build_parser().parse_args(["--out-dir", out, "--quota-profile", "auto_sqrt_v1",
+                                          "--round-chains", "10", "--max-batch-cases", "40",
+                                          "--target-rounds", "1", "--buckets", "b_d1f70ac4",
+                                          "--mock-transport", "--min-local-free-gib", "0"])
+    r = r3b.Runner(args)
+    try:
+        b0spec, b1spec = r.round_specs[0]
+        check("auto 小规模一桶 10 链按 5+5 切子批",
+              [x["batch_id"] for x in (b0spec, b1spec)] == ["r0000_b_d1f70ac4_p00", "r0000_b_d1f70ac4_p01"]
+              and [x["chains"] for x in (b0spec, b1spec)] == [5, 5],
+              [(x["batch_id"], x["chains"]) for x in (b0spec, b1spec)])
+        b0 = r._new_batch(b0spec)
+        r._generate(b0)
+        b1 = r._new_batch(b1spec)
+        check("auto 子批 seq_id 连续", b1["seq_id_start"] == b0["seq_id_start"] + b0["chains"] == 5,
+              (b0["seq_id_start"], b0["chains"], b1["seq_id_start"]))
+        check("auto 子批 anchor_uses 连续不重置", b1["start_anchor_uses"] == b0["end_anchor_uses"],
+              (len(b0["end_anchor_uses"]), len(b1["start_anchor_uses"])))
+        check("auto 子批 stlf_ordinal 连续不重置",
+              b1["start_stlf_ordinal"] == b0["end_stlf_ordinal"] and b1["start_stlf_ordinal"] == 1,
+              (b0["end_stlf_ordinal"], b1["start_stlf_ordinal"]))
+    finally:
+        r.close()
+
+
+def scenario_coverage_bitmap(root):
+    """M2-b2 1.2：200 条链 set 口径对比位图、幂等、文件大小和 resume 不重复计数。"""
+    wa = gc.make_args(["--emit", os.path.join(root, "cov_world"), "--no-llvm", "--stats", "-"])
+    wa.targets = TARGETS
+    world = gc.World(wa).setup()
+    active = sorted(u for u, ok in world.valid.items() if ok)
+    bdir = os.path.join(root, "cov200_batch")
+    gc.generate_batch(world, "b_d1f70ac4", bdir, "cov200", 0, 0, [100, 50, 25, 25], {}, 0)
+    seqs = [json.loads(line) for line in open(os.path.join(bdir, "seqs_meta.jsonl"), encoding="utf-8") if line.strip()]
+    expected_pairs, expected_templates, expected_hits = set(), set(), {}
+    for seq in seqs:
+        us = seq["uids"]
+        for u in us:
+            expected_templates.add(u)
+            expected_hits[u] = expected_hits.get(u, 0) + 1
+        for a, b in zip(us, us[1:]):
+            expected_pairs.add((a, b))
+    covout = os.path.join(root, "cov_out")
+    tracker = r3b.CoverageTracker(covout, active)
+    M = tracker.M
+    check("coverage_uids 固化全部活跃模板 M=1088", M == 1088 and tracker.uid_list == active, M)
+    check("coverage_pairs.bin 严格 ceil(M*M/8)=147968 B",
+          os.path.getsize(os.path.join(covout, "coverage_pairs.bin")) == (M * M + 7) // 8 == 147968,
+          os.path.getsize(os.path.join(covout, "coverage_pairs.bin")))
+    uid_before = open(os.path.join(covout, "coverage_uids.json"), "rb").read()
+    delta = tracker.apply_batch("cov200", seqs)
+    check("coverage 位图与 200 链 Python set 唯一模板对数 100% 相等",
+          tracker.unique_pairs_total == len(expected_pairs) and
+          sum(x.bit_count() for x in tracker.bits) == len(expected_pairs) and
+          all(tracker.bits[(tracker.uid_index[a] * M + tracker.uid_index[b]) >> 3] &
+              (1 << ((tracker.uid_index[a] * M + tracker.uid_index[b]) & 7)) for a, b in expected_pairs),
+          (tracker.unique_pairs_total, len(expected_pairs)))
+    check("coverage 唯一模板集合与 set 口径相等",
+          tracker.unique_templates_total == len(expected_templates) and
+          {tracker.uid_list[i] for i, c in enumerate(tracker.state["template_hit_counts"]) if c > 0} == expected_templates,
+          (tracker.unique_templates_total, len(expected_templates)))
+    check("coverage 模板命中次数逐 UID 一致",
+          all(tracker.state["template_hit_counts"][tracker.uid_index[u]] == expected_hits[u] for u in expected_templates))
+    check("coverage 新对/新模板增量正确且 applied_batches 记账",
+          delta["new_pairs"] == len(expected_pairs) and delta["new_templates"] == len(expected_templates) and
+          tracker.state["applied_batches"] == ["cov200"], delta)
+    check("coverage mode_counts 合计 200", sum(tracker.state["mode_counts"].values()) == 200, tracker.state["mode_counts"])
+    state_size = os.path.getsize(os.path.join(covout, "coverage_state.json"))
+    check("coverage_state.json 轻量（<50 KB，且无旧 templates/pairs 大列表）",
+          state_size < 50 * 1024 and "templates" not in tracker.state and "pairs" not in tracker.state, state_size)
+    uid_after = open(os.path.join(covout, "coverage_uids.json"), "rb").read()
+    check("coverage_uids.json 只写一次（内容不变）", uid_before == uid_after)
+    before = bytes(tracker.bits)
+    again = tracker.apply_batch("cov200", seqs)
+    check("同一 batch_id 重复 apply 幂等，不重复加对",
+          again.get("already_applied") and tracker.unique_pairs_total == len(expected_pairs) and bytes(tracker.bits) == before and
+          tracker.state["applied_batches"] == ["cov200"], again)
+
+    # before_cleanup 续跑：coverage 已应用，resume 后不得重复加。
+    resout = os.path.join(root, "cov_resume")
+    b0 = "r0000_b_d1f70ac4"
+    p1 = cli(resout, ["--profile", "mock_small", "--buckets", "b_d1f70ac4", "--rounds", "1",
+                      "--stop-after", b0 + ":before_cleanup"])
+    import json as _json
+    c1 = _json.load(open(os.path.join(resout, "coverage_state.json"), encoding="utf-8"))
+    uid1 = open(os.path.join(resout, "coverage_uids.json"), "rb").read()
+    p2 = cli(resout, ["--profile", "mock_small", "--buckets", "b_d1f70ac4", "--rounds", "1", "--resume"])
+    c2 = _json.load(open(os.path.join(resout, "coverage_state.json"), encoding="utf-8"))
+    uid2 = open(os.path.join(resout, "coverage_uids.json"), "rb").read()
+    check("before_cleanup 续跑后 coverage 只应用一次",
+          p1.returncode == 0 and p2.returncode == 0 and c1["applied_batches"] == c2["applied_batches"] == [b0] and
+          c1["unique_pairs_total"] == c2["unique_pairs_total"] and len(log_rows(resout)) == 1 and uid1 == uid2,
+          (p1.returncode, p2.returncode, c1["applied_batches"], c2["applied_batches"]))
+
+
+def scenario_state_slim(root):
+    """M2-b2 1.2：378 批合成 state 紧凑化后 <1 MB；锚点快照已删。"""
+    base_path = os.path.join(EL0, "m2_chain_3b", "evidence", "final_state_3b1.json")
+    base = json.load(open(base_path, encoding="utf-8"), object_pairs_hook=r3b.OrderedDict)
+    templates = {}
+    for b in base["batches"].values():
+        templates.setdefault(b["bucket_id"], b)
+    snapshot = r3b.build_auto_quota_snapshot(AUTO_COUNTS, 10000, 40000, 0.02)
+    state = copy.deepcopy(base)
+    state["rounds"] = 63
+    state["quota_profile"] = "auto_sqrt_v1"
+    state["round_chains"] = 10000
+    state["max_batch_cases"] = 40000
+    state["min_bucket_share"] = 0.02
+    state["tier2_batch_replay_cap"] = 1
+    state["tier2_global_replay_cap"] = 20
+    state["tier2_replayed_chains_total"] = 0
+    state["tier2_global_replay_cap_reached"] = False
+    state["min_remote_free_gib"] = 1.0
+    state["min_local_free_gib"] = 10.0
+    state["disk_check_interval_rounds"] = 5
+    state["last_min_remote_free_gib_host"] = "cyl@cpufuzz.ddns.net:9206"
+    state["last_min_remote_free_gib"] = 5.4
+    state["bucket_ids"] = list(snapshot)
+    state["bucket_plan"] = r3b.OrderedDict((b, r3b.OrderedDict([
+        ("chains", snapshot[b]["chains"]), ("mode_quotas", list(snapshot[b]["mode_quotas"]))])) for b in snapshot)
+    state["computed_round_quotas"] = snapshot
+    state["transport"] = "mock"
+    state["finished"] = True
+    state["stop_reason"] = None
+    state["max_in_flight"] = 2
+    batches = r3b.OrderedDict()
+    for r in range(63):
+        for spec in r3b.build_auto_round_batch_specs(r, snapshot):
+            b = copy.deepcopy(templates[spec["bucket_id"]])
+            b["batch_id"] = spec["batch_id"]
+            b["round_id"] = r
+            b["bucket_id"] = spec["bucket_id"]
+            b["part_idx"] = spec["part_idx"]
+            b["phase"] = "CLEANED"
+            b["seq_id_start"] = r * 10000
+            b["seq_count"] = spec["chains"]
+            b["chains"] = spec["chains"]
+            b["cases"] = spec["cases"]
+            b["mode_quotas"] = list(spec["mode_quotas"])
+            r3b.Runner._compact_batch(None, b)
+            batches[spec["batch_id"]] = b
+    state["batches"] = batches
+    out = os.path.join(root, "slim_state")
+    os.makedirs(out, exist_ok=True)
+    sp = os.path.join(out, "state.json")
+    r3b.write_json_atomic(sp, state, compact=True)
+    size = os.path.getsize(sp)
+    check("378 批合成 state 紧凑化后严格 <1 MB", len(batches) == 378 and size < 1024 * 1024, (len(batches), size))
+    check("CLEANED 批次已删 start/end_anchor_uses 并标记 compacted",
+          all(b.get("compacted") and "start_anchor_uses" not in b and "end_anchor_uses" not in b for b in batches.values()))
+    need = ("phase", "round_id", "bucket_id", "seq_id_start", "seq_count", "cases_sha256", "real_machines",
+            "qemu_attempts", "diffed_at", "cleaned_at", "tier1_chains", "tier2_chains", "tier3_chains", "tc_keys_verified")
+    check("CLEANED 批次保留任务书要求的审计/续跑字段",
+          all(all(k in b for k in need) for b in batches.values()))
+    cov_state = {"schema_version": 2, "uid_count": 1088, "unique_templates_total": 1088,
+                 "unique_pairs_total": 79518, "template_hit_counts": [12345] * 1088,
+                 "mode_counts": {"general_dep": 315000, "stlf_chain": 157500, "flag_chain": 78750,
+                                 "cross_domain_chain": 78750},
+                 "stlf_overlap": {"exact": 30000, "sub": 2000, "partial": 1000}, "stlf_base_mode": {"same": 1000, "diff": 1000},
+                 "applied_batches": list(batches), "pairs_bitmap_sha256": "0" * 64, "updated": "2026-12-30T00:00:00"}
+    csp = os.path.join(out, "coverage_state.json")
+    r3b.write_json_atomic(csp, cov_state, compact=True)
+    csize = os.path.getsize(csp)
+    check("378 批 coverage_state 轻量（<50 KB）", csize < 50 * 1024, csize)
+
+
+def scenario_tier2_caps(root):
+    """M2-b2 1.3：每批 cap 1、全局 cap 3；15 条 Tier2 入账，只有 3 条回放。"""
+    out = os.path.join(root, "tier2_caps")
+    orig = mt.load_case_metas
+
+    def patched_meta(cdir):
+        rows = orig(cdir)
+        for m in rows:
+            m["contains_kp920_watch"] = True
+            m["has_nzcv_reader_after_kp920"] = True
+        return rows
+
+    mt.load_case_metas = patched_meta
+
+    def fake_tier2(self, b):
+        metas = mt.load_case_metas(self._batch_dir(b["batch_id"]))
+        seen, div = set(), []
+        groups = [["cortex-a720-9247", "cortex-a520-9247", "qemu-aarch64"], ["kunpeng920", "firefly-9078"]]
+        for m in metas:
+            if m["seq_id"] in seen:
+                continue
+            seen.add(m["seq_id"])
+            if len(seen) <= 3:
+                div.append({"case": m["case_id"], "status": "unexplained", "fields": ["out_nzcv", "x0"],
+                            "groups": groups, "tie": False})
+        members = [x for x in self.bucket_members[b["bucket_id"]] if x != r3b.QEMU_MEMBER] + [r3b.QEMU]
+        obm = {mid: {"ok": b["cases"]} for mid in members}
+        payload = {"divergences": div, "outcome_by_machine": obm, "compared": b["cases"] * len(members),
+                   "agree": 0, "diverge": len(div), "unexplained": len(div)}
+        with open(os.path.join(self._batch_dir(b["batch_id"]), "diff_3b.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f)
+        return payload
+
+    def configure(r):
+        r._run_diff = types.MethodType(fake_tier2, r)
+
+    try:
+        backend = make_backend(out)
+        r, rc = run_inproc(out, "mock_small", ["--buckets", "b_d1f70ac4", "--rounds", "5",
+                                               "--tier2-batch-replay-cap", "1", "--tier2-global-replay-cap", "3"],
+                            backend=backend, configure=configure)
+        s = read_state(out)
+        rows = [json.loads(x) for x in open(os.path.join(out, "tier2_ledger.jsonl"), encoding="utf-8") if x.strip()]
+        ev = events(out)
+        cap_ev = [x for x in ev if x["kind"] == "TIER2_REPLAY_CAP_REACHED"]
+        dirs = sorted(os.listdir(os.path.join(out, "diffs"))) if os.path.isdir(os.path.join(out, "diffs")) else []
+        logs = log_rows(out)
+        check("Tier2 cap：5 批各 3 条独立链全部计数", rc == 0 and s["finished"] and
+              all(b["tier2_chains"] == 3 for b in s["batches"].values()) and
+              sum(x["tier2_chains"] for x in logs) == 15, (rc, [(k, v["tier2_chains"]) for k, v in s["batches"].items()]))
+        check("Tier2 ledger 15 行、键唯一、15 条独立链全覆盖",
+              len(rows) == 15 and len({(x["batch_id"], x["seq_id"]) for x in rows}) == 15 and
+              len({x["seq_id"] for x in rows}) == 15)
+        check("Tier2 实际回放且落盘 diffs/ 的链数严格 = 3",
+              s["tier2_replayed_chains_total"] == 3 and sum(1 for x in rows if x["replayed"]) == 3 and
+              sum(x["tier2_replayed"] for x in logs) == 3 and len(dirs) == 3, (s["tier2_replayed_chains_total"], len(dirs)))
+        check("Tier2 全局上限事件只写一次、cap=3、不熔断",
+              len(cap_ev) == 1 and cap_ev[0]["cap"] == 3 and cap_ev[0]["total"] == 3 and
+              s["tier2_global_replay_cap_reached"] and not s.get("fuse_reason"), cap_ev)
+        check("Tier2 ledger 字段齐全",
+              all(all(k in x for k in ("batch_id", "round_id", "bucket_id", "seq_id", "case_id", "tc_key",
+                                        "diff_fields", "minority_machines", "replayed")) for x in rows))
+        prog = os.path.join(out, "progress_milestones.jsonl")
+        check("Tier2 5 轮长跑写入最终里程碑且含 Tier2 计数",
+              os.path.exists(prog) and len(open(prog, encoding="utf-8").read().splitlines()) == 1 and
+              json.loads(open(prog, encoding="utf-8").read().splitlines()[0])["tier2_chains_total"] == 15)
+    finally:
+        mt.load_case_metas = orig
+
+
+def scenario_low_disk_guard(root):
+    """M2-b2 1.3：Round0 5.0、Round1 不查、Round2 0.8 -> 退出 2 并等 in-flight 清空；resume 再检查并续跑。"""
+    out = os.path.join(root, "low_disk")
+    backend = make_backend(out)
+    backend.remote_free_gib_by_round = {2: {"pi-4b-4": 0.8}}
+    extra = ["--buckets", "b_d1f70ac4", "--rounds", "3", "--disk-check-interval-rounds", "2",
+             "--qemu-delay-sec", "0.3"]
+    r, rc = run_inproc(out, "mock_small", extra, backend=backend)
+    s = read_state(out)
+    ev = events(out)
+    disk_ev = [x for x in ev if x["kind"] == "DISK_CHECK"]
+    low_ev = [x for x in ev if x["kind"] == "LOW_DISK_PAUSE"]
+    check("低盘：Round2 触发保护，退出码严格为 2",
+          rc == 2 and s["stop_reason"] == "LOW_DISK_GUARD" and not s["finished"], (rc, s.get("stop_reason")))
+    check("低盘：Round0 启动查一次、Round1 不查、Round2 查一次",
+          [(x["round"], x["reason"]) for x in disk_ev] == [(0, "startup"), (2, "interval")],
+          [(x["round"], x["reason"]) for x in disk_ev])
+    pi = [x for x in disk_ev if x["round"] == 2][0]["remote"]
+    pi_row = [x for x in pi if "pi-4b-4" in x["machines"]]
+    check("低盘：仅 pi-4b-4 模拟 0.8 GiB 被识别为低盘",
+          len(pi_row) == 1 and pi_row[0]["free_gib"] == 0.8 and pi_row[0]["ok"] is False and
+          len(low_ev) == 1 and any("9206" in h for h in low_ev[0]["low_hosts"]),
+          (pi_row, low_ev))
+    check("低盘：触发前在途批次全部推进到 CLEANED，Round2 未开新批",
+          set(s["batches"]) == {"r0000_b_d1f70ac4", "r0001_b_d1f70ac4"} and
+          all(b["phase"] == "CLEANED" for b in s["batches"].values()),
+          [(k, b["phase"]) for k, b in s["batches"].items()])
+
+    backend2 = make_backend(out)
+    r2, rc2 = run_inproc(out, "mock_small", extra + ["--resume"], backend=backend2)
+    s2 = read_state(out)
+    ev2 = events(out)
+    disk_ev2 = [x for x in ev2 if x["kind"] == "DISK_CHECK"]
+    check("低盘续跑：resume 入口重新检查磁盘（Round2 startup），随后正常完成",
+          rc2 == 0 and s2["finished"] and s2.get("stop_reason") is None and
+          [(x["round"], x["reason"]) for x in disk_ev2] == [(0, "startup"), (2, "interval"), (2, "startup")] and
+          len(s2["batches"]) == 3 and all(b["phase"] == "CLEANED" for b in s2["batches"].values()),
+          (rc2, [(x["round"], x["reason"]) for x in disk_ev2], s2.get("stop_reason")))
+    prog = os.path.join(out, "progress_milestones.jsonl")
+    check("低盘恢复后最终里程碑落盘", os.path.exists(prog) and len(open(prog, encoding="utf-8").read().splitlines()) == 1)
+
+
 def main():
     root = tempfile.mkdtemp(prefix="el0_chain3b_test_")
     try:
         for fn in (scenario_r1, scenario_r2, scenario_r3, scenario_r4, scenario_r5,
                    scenario_w2, scenario_retry_repair, scenario_isolation_cleanup,
-                   scenario_qemu_retry, scenario_tiers):
+                   scenario_qemu_retry, scenario_tiers, scenario_auto_quota,
+                   scenario_coverage_bitmap, scenario_state_slim, scenario_tier2_caps,
+                   scenario_low_disk_guard):
             print("\n== %s ==" % fn.__name__)
             fn(root)
     finally:

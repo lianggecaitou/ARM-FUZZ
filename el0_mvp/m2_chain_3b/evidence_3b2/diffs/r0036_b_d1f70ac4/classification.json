@@ -1,0 +1,13 @@
+{
+ "batch_id": "r0036_b_d1f70ac4",
+ "tier1_chains": 1,
+ "tier2_chains": 2,
+ "tier3_chains": 0,
+ "tier1_cases": 1,
+ "tier2_cases": 2,
+ "tier3_cases": 0,
+ "tier2_sample_ids": [
+  3107
+ ],
+ "tier3_ids": []
+}

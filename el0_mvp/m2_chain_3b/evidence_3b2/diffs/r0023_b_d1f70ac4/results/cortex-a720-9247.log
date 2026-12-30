@@ -1,0 +1,28 @@
+pin_cpu: 0,5-11（连接表里配置的；执行时用 taskset -c 0,5-11）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-11
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r1.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r2.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r3.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r4.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r5.bin：文件头（机器 cortex-a720-9247，内核 6.1.44-cix-build-generic）+ 1 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0023_b_d1f70ac4/cortex-a720-9247/results/.part/cortex-a720-9247.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 25082787

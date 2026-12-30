@@ -1,0 +1,130 @@
+{
+ "cases_dir": "cross_campaigns/m2_chain_3b2/batches/r0038_b_d1f70ac4",
+ "out_dir": "cross_campaigns/m2_chain_3b2/diffs/r0038_b_d1f70ac4",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.01012702,
+   "wall_seconds": 0.984
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.013287835,
+   "wall_seconds": 0.65
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.021333279,
+   "wall_seconds": 0.644
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.03158274,
+   "wall_seconds": 0.653
+  },
+  "qemu-aarch64": {
+   "kind": "emulator",
+   "cpu": "max",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.058
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 1
+ },
+ "cases": [
+  {
+   "case": 3155,
+   "asm": "fjcvtzs w4, d28 ; csinc x3, x4, x7, gt ; ccmn x3, #1, #0, eq ; csinc w4, w3, w5, ne ; ccmn xzr, x27, #0, al ; fcsel h6, h27, h28, pl",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/dpreg/condsel/CSINC_64_condsel ; A64/dpreg/condcmp_imm/CCMN_64_condcmp_imm ; A64/dpreg/condsel/CSINC_32_condsel ; A64/dpreg/condcmp_reg/CCMN_64_condcmp_reg ; A64/simd_dp/floatsel/FCSEL_H_floatsel",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac",
+      "c924c1ac"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c",
+      "ad99079c"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 1.469
+}

@@ -1,0 +1,130 @@
+{
+ "cases_dir": "cross_campaigns/m2_chain_3b2/batches/r0000_b_d1f70ac4",
+ "out_dir": "cross_campaigns/m2_chain_3b2/diffs/r0000_b_d1f70ac4",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.013545859,
+   "wall_seconds": 0.64
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.016681226,
+   "wall_seconds": 0.653
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.025834718,
+   "wall_seconds": 0.661
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.039442181,
+   "wall_seconds": 0.759
+  },
+  "qemu-aarch64": {
+   "kind": "emulator",
+   "cpu": "max",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.06
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 1
+ },
+ "cases": [
+  {
+   "case": 3155,
+   "asm": "fjcvtzs w2, d4 ; csel w23, w2, w20, gt ; ccmp x23, #12, #15, ne ; cmle d6, d2, #0 ; adc w2, w23, w20 ; fccmpe s6, s27, #1, hs ; sbc w24, w23, w2 ; sbcs w4, w29, w2 ; fmov h4, w15 ; csinv x15, x4, x24, hi",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/dpreg/condsel/CSEL_32_condsel ; A64/dpreg/condcmp_imm/CCMP_64_condcmp_imm ; A64/simd_dp/asisdmisc/CMLE_asisdmisc_Z ; A64/dpreg/addsub_carry/ADC_32_addsub_carry ; A64/simd_dp/floatccmp/FCCMPE_S_floatccmp ; A64/dpreg/addsub_carry/SBC_32_addsub_carry ; A64/dpreg/addsub_carry/SBCS_32_addsub_carry ; A64/simd_dp/float2int/FMOV_H32_float2int ; A64/dpreg/condsel/CSINV_64_condsel",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "841991b5",
+      "841991b5",
+      "841991b5",
+      "841991b5",
+      "841991b5"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "841991b5",
+      "841991b5",
+      "841991b5",
+      "841991b5",
+      "841991b5"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d",
+      "9d683b2d"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 2.426
+}

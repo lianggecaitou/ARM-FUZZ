@@ -1,0 +1,28 @@
+pin_cpu: 没有配置（这台机器不绑核）
+affinity: 与执行器同样的绑核方式下允许运行的 CPU 是 0,5-63
+已执行 8 / 8
+共执行 8 条用例：SIGTRAP 8
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r1.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 8 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 8 / 8
+共执行 8 条用例：SIGTRAP 8
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r2.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 8 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 8 / 8
+共执行 8 条用例：SIGTRAP 8
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r3.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 8 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 8 / 8
+共执行 8 条用例：SIGTRAP 8
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r4.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 8 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 8 / 8
+共执行 8 条用例：SIGTRAP 8
+结果文件 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r5.bin：文件头（机器 kunpeng920，内核 5.15.0-191-generic）+ 8 条记录
+内存记录 cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/kunpeng920/results/.part/kunpeng920.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+elapsed_ns: 24090343

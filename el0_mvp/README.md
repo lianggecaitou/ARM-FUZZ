@@ -7,14 +7,18 @@
 >   任务四“步骤一”“步骤 1.5”；任务六（M2 阶段 2）的全部子任务 0–6——子任务 0–2 的改动散在第 4、6、7、9–12 节和
 >   `s2_boundary/report.md` 第 1–3 节，任务 3–6 在第 13 节和报告第 5 节；**任务七（M2-a：多指令依赖链生成器、序列级检查、Stage 3A）在第 14 节，
 >   数字在 `m2_chain/report_3a.md`；**M2-b1（元数据拆表、长跑编排器、三级分流与 48,000 条真机试跑）在第 15 节，
->   完整报告在 `m2_chain_3b/report_3b1.md`。**
-> - **最新一轮**是第 15 节 M2-b1：12 批、6,000 条链 × 8 组环境 = 48,000 条多指令用例，8 台真机 + QEMU 全部完整执行；
->   两次实弹 `--resume` 已跑通；Tier 1 / Tier 2 / Tier 3 独立链为 3 / 1 / 0，唯一 Tier 2 抽样回放 DETERMINISTIC；40,000 条 QEMU TCG 基准吞吐没有随批大小退化。
-> - **挂着的**在第 12 节的问题队列。其中鲲鹏 920 的 `FJCVTZS` 在现行 Arm ARM 下 Z 标志不符，但 2017-12 版 Arm ARM 的伪代码与它一致；用户 2026-12-25 定不写进白名单，保留为待核实差异（不称“厂商已确认的 bug”）。
-> - **下一步**：M2-b1 已完成；M2-b2、P/Q、M3 都还没有任务书，等用户发话。路线规划在桌面的 `M1_12-23遗留问题和下一步计划.md`；任务书在上一级目录。
-> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 14 节 → 第 15 节 → `m2_chain_3b/report_3b1.md` → 需要单指令阶段 2 的细节再看第 13 节与 `s2_boundary/report.md`。
+>   完整报告在 `m2_chain_3b/report_3b1.md`；**M2-b2（自动配额、覆盖位图、Tier 2 限流、低盘保护与 5,040,000 条长跑）在第 16 节，
+>   完整报告在 `m2_chain_3b/report_3b2.md`。**
+> - **最新一轮**是第 16 节 M2-b2：63 整轮、378 批、630,000 条链 × 8 组环境 = 5,040,000 条多指令用例，8 台真机 + QEMU 全部完整执行；
+>   完整执行率 100.00%，Tier 1 / Tier 2 / Tier 3 独立链为 210 / 41 / 1（Tier 3 为 1 条新 QEMU 单侧确定性链，8 个用例各 5 遍 DETERMINISTIC，交由用户定性）；
+>   无硬熔断、无低盘，A520 一次 DNS 瞬断经 `--repair-batch` + `--resume` 恢复。端到端 292.53 cases/s，墙钟 4 h 47 min。
+> - **挂着的**在第 12 节的问题队列。鲲鹏 920 的 `FJCVTZS` 仍按“现行 Arm ARM 与 2017-12 版差异”处理，不写白名单、不称“厂商已确认的 bug”；
+>   **M2-b2 新增 1 条 Tier 3**（`r0020_b_ea0a20ce`，`seq_id=62749`，QEMU 9.2.1 单侧少数派，7 台真机一致，不含 FJCVTZS），待用户定性。
+> - **下一步**：M2-b2 已完成；P/Q、M3 都还没有任务书，等用户发话。路线规划在桌面的 `M1_12-23遗留问题和下一步计划.md`；任务书在上一级目录。
+> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 14 节 → 第 15 节 → 第 16 节 → `m2_chain_3b/report_3b2.md` →
+>   `m2_chain_3b/report_3b1.md` → 需要单指令阶段 2 的细节再看第 13 节与 `s2_boundary/report.md`。
 > - **维护约定**：每次执行完任务，先更新本 README 的现状块、目录树和本次章节，再收尾或提交。
-> - 项目现在是 Git 仓库（远端 `origin/main`）；改代码前先看 `git status`，不要重写历史或强推。`cross_campaigns/m2_chain_3a/` 有 212 MB，要提交的话先想好要不要走 LFS；M2-b1 的默认输出 `cross_campaigns/m2_chain_3b1/` 已由 `.gitignore` 忽略，原始试跑数据不入库，摘要和回放证据在 `m2_chain_3b/`。
+> - 项目现在是 Git 仓库（远端 `origin/main`）；改代码前先看 `git status`，不要重写历史或强推。`cross_campaigns/m2_chain_3a/` 有 212 MB，要提交的话先想好要不要走 LFS；M2-b1 / M2-b2 的默认输出 `cross_campaigns/m2_chain_3b1/`、`cross_campaigns/m2_chain_3b2/` 已由 `.gitignore` 的 `m2_chain_3b*/` 忽略，原始试跑数据不入库，摘要和回放证据在 `m2_chain_3b/`。
 
 对应任务三的第 1–3 步：**硬件能力探测 → 执行器自检 → 单指令全量生成、执行与采集**。
 
@@ -63,7 +67,7 @@ el0_mvp/
 │   ├── gen_chain.py       *      多指令依赖链生成器（第 14 节）：零 llvm-mc，4 种模式 × 8 组环境，桶锚点轮询与覆盖率；热路径只读骨架池与 sidecar
 │   ├── run_chain_3a.py    *      Stage 3A 的编排（第 14 节）：8 台真机 + QEMU 各跑 1 遍（--mem none）、不带白名单对拍、分歧两分类与回放、吞吐表 → m2_chain/
 │   ├── meta_tables.py     *      M2-b1 双表元数据读取（第 15 节）：seqs_meta + 薄 cases_meta 按 seq_id 关联；旧单文件元数据原样返回
-│   ├── run_chain_3b.py    *      M2-b1 长跑编排器（第 15 节）：7 阶段状态机、分批生成、两段清理、异步 QEMU/W=2、单机重试与补跑、三级分流与熔断
+│   ├── run_chain_3b.py    *      M2-b1/M2-b2 长跑编排器（第 15、16 节）：7 阶段状态机、自动配额/子批、位图覆盖、Tier 2 限流、低盘保护、里程碑、单机重试与补跑
 │   ├── inspect_results.py        用例 + 结果 → summary.md
 │   ├── show_case.py       *      把某一条用例翻译成人能读的文本：指令、代码页、执行前、执行后（多指令序列逐步打印并标出锚点）
 │   ├── gen_buckets.py     *      动态分桶出包：每条模板看它被哪些成员支持，支持集合相同的合成一个桶，桶名是成员集合的哈希
@@ -75,7 +79,7 @@ el0_mvp/
 │   ├── test_insn_utils.py *      gen/insn_utils.py 的回归测试（46 项）：全库编码回环、约束求值器交叉核对、已有样本的合规性、中间表示与打包、拆位规则、
 │   │                              多指令序列（S 组 11 项：必填的 code_base_offset、8 条不变量的反例、由元数据重建、本机 QEMU 真跑）
 │   ├── test_gen_chain.py  *      gen/gen_chain.py 的回归测试（12 项；含 2,000 条链的足量生成与本机 QEMU 真跑，GEN_CHAIN_FAST=1 跳过足量那几项）
-│   ├── test_chain_3b.py   *      M2-b1 编排器的离线/故障注入测试（58 项）：R1–R5、W=2、单机重试、按机补跑、同板隔离、QEMU 重试、三级分流与 BATCH/TOTAL 熔断
+│   ├── test_chain_3b.py   *      M2-b1/M2-b2 编排器的离线/故障注入测试（98 项）：原 58 项 + 自动配额/位图/瘦身/Tier 2 cap/低盘/里程碑 40 项
 │   ├── test_insn_operands.py *    gen/insn_utils.py 的操作数与寻址解析（41 项）
 │   ├── test_skeleton_pool.py *    gen/build_skeleton_pool.py 的回归测试（23 项；加 --pool-dir s2_boundary/skeleton_pool 再核对带在目录里的逐字节相同）
 │   ├── test_env_profiles.py *     gen/env_profiles.py 的回归测试（34 项）
@@ -128,6 +132,17 @@ el0_mvp/
 │   ├── batches/<batch_id>/         临时批次工作区：生成与真机取回期间存在，进入 CLEANED 后删除；跑完后为空
 │   ├── diffs/<batch_id>/           Tier 2 抽样 / Tier 3 全量的存档子集：mini_cases.bin、mini_seqs_meta.jsonl、mini_cases_meta.jsonl、diff.json、replay_report.md
 │   └── round*.log / *.start / *.end / *.rc   三次实弹调用的运行日志与边界时间
+├── cross_campaigns/m2_chain_3b2/    M2-b2 正式长跑输出（第 16 节；已由 `.gitignore` 的 `m2_chain_3b*/` 忽略）
+│   ├── state.json                  63 轮 378 批最终瘦身状态；CLEANED 批次删锚点/标记 compacted；916,011 B（<1 MB）
+│   ├── batch_log.jsonl             378 批：阶段耗时、吞吐、Tier 1/2/3、Tier 2 回放、新模板/模板对、模式计数
+│   ├── coverage_uids.json          1,088 个活跃模板 UID 字典序清单（47,735 B，只写一次）
+│   ├── coverage_pairs.bin          M×M 相邻模板对位图（147,968 B = ceil(1088²/8)）
+│   ├── coverage_state.json         轻量覆盖状态（13,169 B）：unique 计数、template_hit_counts、applied_batches、模式/STLF
+│   ├── progress_milestones.jsonl   每 5 轮 + 最终 Round 62 的 13 行里程碑
+│   ├── tier2_ledger.jsonl          41 条 Tier 2 独立链台账，20 条 replayed=true
+│   ├── events.jsonl                计划/生成/真机/QEMU/磁盘检查/重试/repair 历史/低盘/熔断/Tier 2 cap 事件
+│   ├── batches/<batch_id>/         运行期临时批次工作区；进入 CLEANED 后删除，最终为空
+│   └── diffs/<batch_id>/           21 个回放现场（20 条 Tier 2 + 1 条 Tier 3）的 mini 输入、结果、diff、replay_report.md/json
 ├── m2_chain/             *      任务七的报告与汇总（第 14 节）
 │   ├── report_3a.md      *      任务七的报告：任务 0、生成器、吞吐、分歧台账、收尾、偏离与决定
 │   ├── gen_stats.json           生成统计：分桶配额、覆盖率、锚点使用、依赖密度、各类计数器
@@ -135,12 +150,14 @@ el0_mvp/
 │   ├── run_3a_exec_pass.log     真机执行那一轮的屏幕输出
 │   ├── empty_whitelist.jsonl    空文件：3A 对拍用的“白名单”（不带白名单 = 指向它）
 │   └── replay_3a_kp920/<桶>/    (a) 类（鲲鹏 FJCVTZS 级联）分歧的回放现场：mini_cases.bin、results/、replay_report.md、replay.json；(b) 类为 0，没有 replay_3a/
-├── m2_chain_3b/          *      M2-b1 的报告与小体积证据（第 15 节）
+├── m2_chain_3b/          *      M2-b1 / M2-b2 的报告与小体积证据（第 15、16 节）
 │   ├── report_3b1.md            任务七 M2-b1 的完整报告：7 项交付、代码/测试、体积、48k 总表、吞吐、QEMU 基准、三级台账、收尾
+│   ├── report_3b2.md            任务七 M2-b2 的完整报告：4 项加固、自动配额、5.04M 总表、覆盖曲线、Tier 1/2/3 台账与 Tier 3 详证、收尾
 │   ├── qemu_tcg_benchmark_3b1.json   40,000 条 QEMU TCG 基准原始 JSON
 │   ├── round1_dryrun_verify.json     离线连续两轮对 Round 1 六个 cases.bin 的哈希核对
 │   ├── empty_whitelist.jsonl         0 字节：M2-b1 对拍不带旧白名单
-│   └── evidence/                  final_state / final_batch_log / coverage_state / 事件与运行日志 / Tier 2 回放子集（小体积留档）
+│   ├── evidence/                  final_state / final_batch_log / coverage_state / 事件与运行日志 / Tier 2 回放子集（小体积留档）
+│   └── evidence_3b2/              M2-b2 小体积证据：final state/batch_log/coverage_uids/pairs/state/milestones/ledger/events + 全部 diffs/（8.0 MB）
 ├── s2_boundary/
 │   ├── report.md          *      阶段 2 的汇报（任务六第 8 节要求的各项数字：骨架池摘要、回放自证、Stage 2A / 2B 实验总表）
 │   ├── whitelist_proposals.jsonl          白名单提案（调度脚本发现它存在且非空时，对拍把它当追加白名单用）；现在没有这个文件
@@ -1454,7 +1471,7 @@ QEMU_DONE / QEMU_FAILED → DIFFED → CLEANED`。`PLANNED` 保存 seq_id、配�
 在 `el0_mvp/` 下：
 
 ```bash
-python3 -I -B tests/test_chain_3b.py                       # 58 项离线/故障注入，无 SSH
+python3 -I -B tests/test_chain_3b.py                       # 当前 98 项（M2-b1 58 + M2-b2 新增 40），无 SSH
 python3 -I -B tests/test_whitelist.py                      # 69 项（68 通过 / 1 跳过）
 python3 -I -B tests/test_insn_utils.py                     # 46 项
 python3 -I -B tests/test_gen_chain.py                      # 12 项，含 16,000 条本机 QEMU
@@ -1475,3 +1492,107 @@ python3 -I -B gen/run_chain_3b.py --out-dir /tmp/m2b1_smoke --profile mock_small
 
 完整结果和每批明细见 `m2_chain_3b/report_3b1.md`、`m2_chain_3b/evidence/final_batch_log_3b1.jsonl`、`final_state_3b1.json` 与
 `m2_chain_3b/evidence/replay_3b1_r0001_b_d1f70ac4/replay_report.md`。
+
+## 16. 任务七（M2-b2）：自动配额、位图覆盖、Tier 2 限流与 5,040,000 条长跑（2026-12-30）
+
+对应《ARM功能性模糊测试，任务七（M2-b2）.md》。完整数据、逐项证据与 Tier 3 详证在 `m2_chain_3b/report_3b2.md`；
+小体积证据在 `m2_chain_3b/evidence_3b2/`（8.0 MB，只含 state/batch_log/coverage/milestones/ledger/events + 全部 `diffs/`）。
+冻结区、旧白名单、M2-c / P/Q / M3 均未动。正式输出 `cross_campaigns/m2_chain_3b2/` 已由 `.gitignore` 的 `m2_chain_3b*/` 忽略。
+
+### 16.1 相对 M2-b1 的 4 项加固与测试
+
+- **自动配额**：`--quota-profile auto_sqrt_v1` 从运行时独占池 `n_i` 算 `sqrt` 权重，Water-filling 保底与 Hamilton 最大余数法取整；
+  模式配额 50/25/12.5/12.5 同法取整；单批超过 `max_batch_cases/8` 链时切 `_p00/_p01`，seq_id/anchor_uses/stlf_ordinal 跨子批续接。
+- **位图覆盖**：`coverage_uids.json`（M=1,088）、`coverage_pairs.bin`（147,968 B = `ceil(1088²/8)`）、轻量 `coverage_state.json`
+  （`template_hit_counts[M]` + `applied_batches` + 模式/STLF）；`applied_batches` 幂等；旧 B1 coverage 可迁移。锚点快照删除，
+  `compacted=true`，`state.json` 紧凑写入；`real_machines` / attempts / cases_sha256 保留。
+- **Tier 2 限流与低盘**：`--tier2-batch-replay-cap`（默认 2，正式 1）、`--tier2-global-replay-cap`（默认 20），41 条 Tier 2 全部入
+  `tier2_ledger.jsonl`，20 条回放；达到全局 20 时 `TIER2_REPLAY_CAP_REACHED` 只写一次。启动/`--resume`/每满 interval 轮做本地+7 个
+  唯一 SSH 主机磁盘检查（A720/A520 同主机只查一次）；低盘 `LOW_DISK_GUARD` 退出码 2，等待在途 CLEANED；硬熔断退出码 3。
+- **里程碑**：`--milestone-every`（默认 5），每 5 整轮 + 最终 Round 62 追加并打印 `MILESTONE`；本次 13 行。
+- **测试**：`tests/test_chain_3b.py` **98 / 98 通过**（原 58 + 新增 5 组 40 项：auto/位图/瘦身/Tier 2 cap/低盘）；
+  旧 8 套件 **273 通过 / 1 跳过**；共 **371 通过 / 1 跳过**。原 58 项运行 helper 加了 `--min-local-free-gib 0` 以避免 `/tmp` tmpfs
+  6 GiB 误触低盘，生产默认仍 10.0；断言未放宽。冻结区 **116 / 116 OK**。
+
+### 16.2 自动配额实际结果
+
+| 桶 | `len(exclusive_pool)` | 占比 | 每轮链/用例 | 模式配额（general/stlf/flag/cross） |
+|---|---:|---:|---:|---|
+| `b_c3deb2a3` | 683 | 43.76% | 4,376 / 35,008 | 2,188 / 1,094 / 547 / 547 |
+| `b_ea0a20ce` | 338 | 30.78% | 3,078 / 24,624 | 1,539 / 769 / 385 / 385 |
+| `b_e7526744` | 37 | 10.18% | 1,019 / 8,152 | 510 / 255 / 127 / 127 |
+| `b_01a18228` | 17 | 6.90% | 690 / 5,520 | 345 / 173 / 86 / 86 |
+| `b_d1f70ac4` | 9 | 5.02% | 502 / 4,016 | 251 / 125 / 63 / 63 |
+| `b_e7d9a61e` | 4 | 3.35% | 335 / 2,680 | 167 / 84 / 42 / 42 |
+| **合计** | 1,088 | 100.00% | **10,000 / 80,000** | 5,000 / 2,500 / 1,250 / 1,250 |
+
+最大桶 4,376 链 ≤ 5,000 链/批，因此 **63 轮全部单批，无子批切分**：378 批 / 630,000 链 / 5,040,000 用例。
+
+### 16.3 5,040,000 条正式长跑
+
+- **结果**：63 整轮、378 批、630,000 链、5,040,000 用例全部完成；`finished=true`、`stop_reason=null`、`fuse_reason=null`；
+  378 批 `full_exec_rate` 全 1.0，完整执行率 **100.00%**；真机 + QEMU 共 **37,469,880** 份结果记录
+  （真机 32,429,880 + QEMU 5,040,000）。未触发硬熔断、低盘、旧白名单。
+- **墙钟与吞吐**：2026-12-30 17:00:57–21:48:07，连续 **17,229.1 s（4 h 47 min 09 s）**，端到端 **292.53 cases/s**。
+  真机整体 **3,602.29 cases/s**（B1 3,056.66，+17.85%），QEMU **4,652.45 cases/s**（B1 4,352.16，+6.90%）；
+  端到端低于 B1 的 347.83，原因是生成占 54.2%、Round 10 主机 I/O/内存尖峰（单批生成 664 s vs 常态 56–64 s）及 A520 故障空档。
+  剔除主机尖峰（约 10 min）和故障空档（约 5 min）约 4 h 32 min。阶段合计：生成 9,332.7 s、真机墙钟 7,044.8 s
+  （机秒执行 9,002.6 s）、QEMU 1,083.3 s、对拍+回放 1,518.5 s、清理 71.9 s。
+- **W=2**：本次 `max_in_flight=1`，378 次 `BATCH_QUEUED` 的在途数全为 1，`BACKPRESSURE_PAUSE/RESUME` **0 次**；W2 路径仍由离线测试强制验证。
+- **故障恢复**：20:08:28 A520 在 `r0043_b_e7526744` 遇到取回 gzip 失败和 DNS 瞬断，2 次 `REAL_RETRY` 后 20:08:35 `REAL_FAILED`（退出码 1）；
+  排查目标机可登录、磁盘 20 GiB、A720 已 `REMOTE_CLEANED` 后，20:13:15 用 `--repair-batch r0043_b_e7526744` 仅补 A520，
+  10 秒完成；20:13:32 `--resume` 从 Round 43 跑到 62。未删除任何已完成轮次，无 `pending_remote_cleanups`、无 QEMU 重试/失败。
+  `--resume` 重走了已完成轮次的历史磁盘检查（只读、全部 ok）；这是后续可优化的点。
+- **体积**：最终 `state.json` **916,011 B（<1 MB）**、`coverage_state.json` **13,169 B（<50 KB）**、`coverage_pairs.bin` **147,968 B**；
+  `batch_log` 396,738 B、`events` 276,625 B、`tier2_ledger` 10,028 B、`progress_milestones` 5,988 B；`batches/` 为空；
+  `diffs/` 21 个 (20 Tier 2 + 1 Tier 3) 约 6.2 MB。
+
+### 16.4 覆盖曲线
+
+- 模板在 Round 0 已到 **1,088 / 1,088（100%）**；之后没有新模板。唯一相邻模板对 **1,056,585**（B1 42,722）。
+- 每 5 轮累计对：r4 273,813 → r9 455,616 → r14 589,500 → r19 692,614 → r24 773,750 → r29 838,502 →
+  r34 891,031 → r39 934,163 → r44 969,806 → r49 999,365 → r54 1,024,443 → r59 1,045,455 → r62 1,056,585。
+  近 5 轮新对/链从 5.4763 单调降到 0.3813（r62 的 19,063 对/50,000 链）。
+- 模式累计：general 315,000 / stlf 157,500 / flag 78,750 / cross 78,750；STLF 重叠 exact 62,999 / sub 47,253 / partial 47,248；
+  双基址 110,248 / 同基址 47,252。
+
+### 16.5 全量分歧与新的 Tier 3
+
+- **Tier 1**：210 链 / 210 用例，全部 `b_d1f70ac4`（62/63 批，每批 1–11 条；r0031 为 0），仅 `out_nzcv`；不回放、不熔断。
+- **Tier 2**：41 链 / 41 用例，全部 `b_d1f70ac4`（34 批，7 批各 2 条）；全量入 ledger；实际回放 **20 链**，
+  20/20 **DETERMINISTIC**；`r0038_b_d1f70ac4` 19:46:19 触达全局 cap 20（`TIER2_REPLAY_CAP_REACHED` 一次），其余 21 链仅入账未回放。
+- **Tier 3**：**1 链 / 8 用例**，`r0020_b_ea0a20ce`、`seq_id=62749`、`mode=general_dep`、`contains_kp920_watch=false`，
+  **不含 FJCVTZS**。7 台真机为多数派、QEMU 9.2.1 单独为少数派；差异字段 `mem / x20 / v3 / v29`；8 个用例各 5 遍全部
+  **DETERMINISTIC**。回放报告：`cross_campaigns/m2_chain_3b2/diffs/r0020_b_ea0a20ce/replay_report.md`
+  （证据同名路径）。定位线索显示 QEMU 的 `v29` 全 1，而 7 台真机与按初始 `v1` 手算的 `BIT` 结果一致；该差异已原样留档，
+  **未写白名单、未称已确认 bug，交用户定性**。无 Tier 3 硬熔断（单批/累计均 1）。
+
+### 16.6 收尾与复现
+
+- `cross/` 冻结清单 **116 / 116 OK**；8 台目标机 `~/el0_mvp/m2_chain_3b_work/` 与 `/tmp/el0*` 均无残留；`df -h /home` 全部正常，
+  pi-4b-4 为 **5.3 GiB 可用 / 81%**（全程最低 5.253 GiB，未触低盘）；本地 `batches/` 为空；临时 ssh-agent 已关闭，未碰系统 agent。
+- 证据：`m2_chain_3b/evidence_3b2/`（8.0 MB，8 个文件 + 全部 21 个 `diffs/`）；原始输出 `cross_campaigns/m2_chain_3b2/` 不入库。
+- 正式命令（在项目根执行；本次实际使用任务书 3.1 的写死参数，`--min-bucket-share`/`--milestone-every` 走默认 0.02/5）：
+
+```bash
+python3 el0_mvp/gen/run_chain_3b.py --out-dir el0_mvp/cross_campaigns/m2_chain_3b2 \
+  --quota-profile auto_sqrt_v1 --round-chains 10000 --max-batch-cases 40000 --target-rounds 63 --seed 20261230 \
+  --fuse-batch-limit 20 --fuse-total-limit 50 --tier2-batch-replay-cap 1 --tier2-global-replay-cap 20 \
+  --min-remote-free-gib 1.0 --min-local-free-gib 10.0 --disk-check-interval-rounds 5
+```
+
+- 故障补跑/续跑（本次实际用过）：
+
+```bash
+python3 el0_mvp/gen/run_chain_3b.py --out-dir el0_mvp/cross_campaigns/m2_chain_3b2 \
+  --quota-profile auto_sqrt_v1 --round-chains 10000 --max-batch-cases 40000 --target-rounds 63 --seed 20261230 \
+  --fuse-batch-limit 20 --fuse-total-limit 50 --tier2-batch-replay-cap 1 --tier2-global-replay-cap 20 \
+  --min-remote-free-gib 1.0 --min-local-free-gib 10.0 --disk-check-interval-rounds 5 \
+  --repair-batch r0043_b_e7526744
+python3 el0_mvp/gen/run_chain_3b.py --out-dir el0_mvp/cross_campaigns/m2_chain_3b2 \
+  --quota-profile auto_sqrt_v1 --round-chains 10000 --max-batch-cases 40000 --target-rounds 63 --seed 20261230 \
+  --fuse-batch-limit 20 --fuse-total-limit 50 --tier2-batch-replay-cap 1 --tier2-global-replay-cap 20 \
+  --min-remote-free-gib 1.0 --min-local-free-gib 10.0 --disk-check-interval-rounds 5 --resume
+```
+
+完整结果、七节汇报与 Tier 3 的逐用例明细见 `m2_chain_3b/report_3b2.md`。

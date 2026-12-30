@@ -1,0 +1,130 @@
+{
+ "cases_dir": "cross_campaigns/m2_chain_3b2/batches/r0019_b_d1f70ac4",
+ "out_dir": "cross_campaigns/m2_chain_3b2/diffs/r0019_b_d1f70ac4",
+ "reps": 5,
+ "mem": "sparse",
+ "machines": {
+  "kunpeng920": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.011371835,
+   "wall_seconds": 0.643
+  },
+  "firefly-9078": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.014695314,
+   "wall_seconds": 0.658
+  },
+  "cortex-a720-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.023831234,
+   "wall_seconds": 0.648
+  },
+  "cortex-a520-9247": {
+   "kind": "machine",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.03083261,
+   "wall_seconds": 0.638
+  },
+  "qemu-aarch64": {
+   "kind": "emulator",
+   "cpu": "max",
+   "status": "ok",
+   "problems": [],
+   "seconds": 0.06
+  }
+ },
+ "verdicts": {
+  "DETERMINISTIC": 1
+ },
+ "cases": [
+  {
+   "case": 3139,
+   "asm": "fjcvtzs w12, d20 ; ccmn x27, x12, #10, ne ; sbc w25, w12, w0 ; ccmp x25, #31, #15, nv ; adc w12, w25, w27",
+   "uid": "A64/simd_dp/float2int/FJCVTZS_32D_float2int ; A64/dpreg/condcmp_reg/CCMN_64_condcmp_reg ; A64/dpreg/addsub_carry/SBC_32_addsub_carry ; A64/dpreg/condcmp_imm/CCMP_64_condcmp_imm ; A64/dpreg/addsub_carry/ADC_32_addsub_carry",
+   "verdict": "DETERMINISTIC",
+   "flaky": [],
+   "orig_mismatch": [],
+   "groups": [
+    [
+     "kunpeng920",
+     "firefly-9078"
+    ],
+    [
+     "cortex-a720-9247",
+     "cortex-a520-9247",
+     "qemu-aarch64"
+    ]
+   ],
+   "per_machine": {
+    "kunpeng920": {
+     "sigs": [
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "firefly-9078": {
+     "sigs": [
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72",
+      "6f4d3d72"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a720-9247": {
+     "sigs": [
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "cortex-a520-9247": {
+     "sigs": [
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    },
+    "qemu-aarch64": {
+     "sigs": [
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276",
+      "3f1cc276"
+     ],
+     "stable": true,
+     "same_as_original": true,
+     "cat": "ok"
+    }
+   }
+  }
+ ],
+ "elapsed_seconds": 1.373
+}

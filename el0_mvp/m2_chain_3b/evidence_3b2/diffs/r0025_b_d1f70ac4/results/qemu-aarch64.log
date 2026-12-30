@@ -1,0 +1,28 @@
+cpu: max
+qemu: qemu-aarch64 version 9.2.1 (Debian 1:9.2.1+ds-1ubuntu5.2)
+cmdline: qemu-aarch64-static -cpu max cross/qemu/runner_el0.static --in cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/mini_cases.bin --out cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r1.bin --machine qemu-aarch64 --mem sparse
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r1.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r1_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r2.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r2_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r3.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r3_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r4.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r4_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
+已执行 1 / 1
+共执行 1 条用例：SIGTRAP 1
+结果文件 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r5.bin：文件头（机器 qemu-aarch64，内核 6.14.0-37-generic）+ 1 条记录
+内存记录 /home/asus/桌面/毕设——ARM模糊测试/el0_mvp/cross_campaigns/m2_chain_3b2/diffs/r0025_b_d1f70ac4/results/.part/qemu-aarch64/qemu-aarch64.r5_mem.bin（sparse）
+异常：找不到 FPSIMD 记录 0 次，PC 跑出测试区 0 次，内存记录被截断 0 条
