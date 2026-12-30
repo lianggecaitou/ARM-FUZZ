@@ -11,10 +11,10 @@ M2-b1 的 48,000 条真实机队试跑与 58 项故障注入测试已全部通�
 ### 0.2 已拍板锁定的生产配置（严禁擅自更改）
 - **环境数**：保持每条依赖链固定 **8 组环境**（与 M2-a / M2-b1 完全一致，不做 4 组轮换）。
 - **QEMU 策略**：保持 **异步全量 QEMU**（每批独立子进程 `qemu-aarch64-static -cpu max --mem none`，有界队列 `W = 2` 背压）。
-- **A720 / A520 同板策略**：**保持并行执行 + 远端路径 `<machine_id>/<batch_id>` 隔离**，不做同板串行错峰（B1 实测 A520 是同板墙钟瓶颈，并行总耗时反而短于串行）。
+- **A720 / A520 同板策略**：**保持并行执行 + 远端路径 `<machine_id>/<batch_id>` 隔离**，不做同板串行错峰（B1 推测 A520 是同板墙钟瓶颈，并行总耗时反而短于串行）。
 - **规模与轮次**：固定按数量推进，**不设时间上限、不做自动早停**。每轮固定 **`round_chains = 10,000`** 条链（**`80,000`** 条用例），跑满 **`63` 整轮 = `630,000` 条独立链 = `5,040,000` 条用例**（单批硬上限 `max_batch_cases = 40,000`，超限自动切分）。
 - **新种子与输出目录**：`--seed 20261230`；输出目录固定为 **`el0_mvp/cross_campaigns/m2_chain_3b2/`**（位于本地 607 GB 根分区，严禁使用 6.1 GB 的 `/tmp`；已被 `.gitignore` 的 `el0_mvp/cross_campaigns/m2_chain_3b*/` 忽略）。
-- **SSH 凭据前提**：仓库不含私钥；本地改造、单测与回归可先行完成，启动 63 轮真机长跑前需用户解锁 `ssh-agent`（且**不可设短超时**，确保覆盖起码约 3.5–4.5 小时无人值守运行）。
+- **SSH 凭据前提**：仓库不含私钥；本地改造、单测与回归可先行完成，启动 63 轮真机长跑前需用户解锁 `ssh-agent`（且**不可设短超时**，确保覆盖起码约 3.5–4.5 小时（估计）无人值守运行）。
 - **冻结区（零改动）**：`template_builder/`、`runner/`、`common/`、`cross/b01`–`b05`、`cross/faults`（开跑前与收尾均用 `machines/cross_frozen.sha256` 复核 116/116）、`cross/whitelist.jsonl`、`cross_campaigns/all7_smoke/`、`cross_campaigns/m2_chain_3a/`、`s2_boundary/`（只读复用骨架池）。
 - **本轮不做**：不引入 `P/Q` 屏障自差分（留 M2-c）、不做 M3 结构化变异与覆盖率反馈种子池、不放行 `UDF`/`exclusive`/`pauth`/`mte`/SVE/SME、不恢复旧单指令白名单（继续使用空 `empty_whitelist.jsonl`）。
 
@@ -143,7 +143,7 @@ M2-b1 的 48,000 条真实机队试跑与 58 项故障注入测试已全部通�
 
 ## 2. 任务 2：新增离线自证测试与全量回归（扩展 `tests/test_chain_3b.py`）
 
-**必须全部通过后，方可启动任务 3 的 504 万条真实长跑。** 在 `tests/test_chain_3b.py` 中补充以下 5 组离线测试（均无 SSH 依赖）：
+**必须全部通过后，方可启动任务 3 的 504 万条真实长跑。** 在 `tests/test_chain_3b.py` 中补充以下 4 组离线测试（均无 SSH 依赖）和一个全量回归，验证前面的新增能力：
 
 1. **自动配额与子批切分测试**：
 * 验证当前 6 桶算例 `(683, 338, 37, 17, 9, 4)` 在 `round_chains=10000` 下精确得出 `4376 / 3078 / 1019 / 690 / 502 / 335`（总和 10,000）及对应 4 模式之和 100% 精确；
@@ -162,8 +162,11 @@ M2-b1 的 48,000 条真实机队试跑与 58 项故障注入测试已全部通�
 
 
 4. **低盘保护与恢复测试**：
-* 在 mock 后端中模拟第 1 轮前远端某机剩余 `0.8 GiB`（`< 1.0 GiB`）：断言编排器等待在途批 `CLEANED`、写入 `stop_reason == "LOW_DISK_GUARD"`、以退出码 `2` 退出；随后将 mock 剩余空间调回 `5.0 GiB` 执行 `--resume`，断言从断点无遗漏跑完剩余轮次。
-
+* 在 mock 后端中设 --target-rounds 3 --disk-check-interval-rounds 2：
+    Round 0 启动前 mock 远端剩余 5.0 GiB：正常记录启动 DISK_CHECK 并跑完 Round 0；
+    Round 1 不命中检查间隔（1 % 2 != 0）：不触发 DISK_CHECK，正常跑完 Round 1；
+    Round 2 启动前（命中间隔 2 % 2 == 0）将 mock 某目标机剩余空间调为 0.8 GiB（< 1.0 GiB）：断言触发 DISK_CHECK 与 LOW_DISK_PAUSE，等待在途批全部 CLEANED、写入 stop_reason == "LOW_DISK_GUARD" 并以退出码 2 退出；
+    随后将 mock 剩余空间调回 5.0 GiB 执行 --resume：断言 --resume 入口再次记录 DISK_CHECK，且无遗漏跑完 Round 2 收尾。
 
 5. **全量回归必过**：
 * `python3 tests/test_chain_3b.py`（原 58 项 + 新增项全部通过，0 失败）；
