@@ -1,23 +1,25 @@
 # el0_mvp：单机 EL0 最小执行与采集通路
 
-> **现状（2026-12-29）与接手时先读什么**
+> **现状（2026-12-30）与接手时先读什么**
 >
 > - **已做完**：任务一、二（模板库，封板）；任务三（单机通路，第 2–9 节）；阶段 0 / 1（按支持集合分桶的多机对拍，第 10 节）、
 >   阶段 2 / 3（参考模型 `qemu-aarch64`，第 11 节）——这一版是已封板的 **M1** 基线（`cross/`，指纹清单 `machines/cross_frozen.sha256`）；
 >   任务四“步骤一”“步骤 1.5”；任务六（M2 阶段 2）的全部子任务 0–6——子任务 0–2 的改动散在第 4、6、7、9–12 节和
 >   `s2_boundary/report.md` 第 1–3 节，任务 3–6 在第 13 节和报告第 5 节；**任务七（M2-a：多指令依赖链生成器、序列级检查、Stage 3A）在第 14 节，
->   数字在 `m2_chain/report_3a.md`。**
-> - **最新一轮**是第 14 节：2,000 条链 × 8 组环境 = 16,000 条多指令用例，8 台真机 + QEMU 全部完整执行，不带白名单对拍 15,999 条一致、
->   1 条分歧（已知的两台鲲鹏 920 上 `FJCVTZS` 的 Z 标志差异在链末级联，回放 DETERMINISTIC 5/5）。
+>   数字在 `m2_chain/report_3a.md`；**M2-b1（元数据拆表、长跑编排器、三级分流与 48,000 条真机试跑）在第 15 节，
+>   完整报告在 `m2_chain_3b/report_3b1.md`。**
+> - **最新一轮**是第 15 节 M2-b1：12 批、6,000 条链 × 8 组环境 = 48,000 条多指令用例，8 台真机 + QEMU 全部完整执行；
+>   两次实弹 `--resume` 已跑通；Tier 1 / Tier 2 / Tier 3 独立链为 3 / 1 / 0，唯一 Tier 2 抽样回放 DETERMINISTIC；40,000 条 QEMU TCG 基准吞吐没有随批大小退化。
 > - **挂着的**在第 12 节的问题队列。其中鲲鹏 920 的 `FJCVTZS` 在现行 Arm ARM 下 Z 标志不符，但 2017-12 版 Arm ARM 的伪代码与它一致；用户 2026-12-25 定不写进白名单，保留为待核实差异（不称“厂商已确认的 bug”）。
-> - **下一步**：没有新的任务书，等用户发话。路线规划在桌面的 `M1_12-23遗留问题和下一步计划.md`；任务书在上一级目录。
-> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 14 节 → `m2_chain/report_3a.md` → 需要单指令阶段 2 的细节再看第 13 节与 `s2_boundary/report.md`。
-> - 项目现在是 Git 仓库（远端 `origin/main`）；改代码前先看 `git status`，不要重写历史或强推。`cross_campaigns/m2_chain_3a/` 有 212 MB，要提交的话先想好要不要走 LFS。
+> - **下一步**：M2-b1 已完成；M2-b2、P/Q、M3 都还没有任务书，等用户发话。路线规划在桌面的 `M1_12-23遗留问题和下一步计划.md`；任务书在上一级目录。
+> - **接手时先读**：本块 → 第 9 节（注意事项与已知局限）→ 第 12 节 → 第 14 节 → 第 15 节 → `m2_chain_3b/report_3b1.md` → 需要单指令阶段 2 的细节再看第 13 节与 `s2_boundary/report.md`。
+> - **维护约定**：每次执行完任务，先更新本 README 的现状块、目录树和本次章节，再收尾或提交。
+> - 项目现在是 Git 仓库（远端 `origin/main`）；改代码前先看 `git status`，不要重写历史或强推。`cross_campaigns/m2_chain_3a/` 有 212 MB，要提交的话先想好要不要走 LFS；M2-b1 的默认输出 `cross_campaigns/m2_chain_3b1/` 已由 `.gitignore` 忽略，原始试跑数据不入库，摘要和回放证据在 `m2_chain_3b/`。
 
 对应任务三的第 1–3 步：**硬件能力探测 → 执行器自检 → 单指令全量生成、执行与采集**。
 
 - 输入是封板的 `../template_builder/output/a64_templates_v1.jsonl`，只读；`template_builder/` 里的文件一律不改。
-- 单指令用例（`insn_count = 1`）见第 10、11、13 节；多指令依赖链（任务七，`insn_count` 1–16）见第 14 节。差分对比有两层：多台真机之间对拍（第 10 节），
+- 单指令用例（`insn_count = 1`）见第 10、11、13 节；多指令依赖链（任务七，`insn_count` 1–16）见第 14、15 节。差分对比有两层：多台真机之间对拍（第 10 节），
   以及与参考模型 `qemu-aarch64` 对拍（第 11 节）。还没有变异引擎（M3）；SVE / SME 的状态只留了扩展位。
 - 首次跑通的机器：`zgc-9079`（树莓派 5，Cortex-A76 r4p1，Linux 6.6.51，16KB 页）。
 
@@ -60,6 +62,8 @@ el0_mvp/
 │   ├── run_s2_stages.py   *      两阶段单指令边界压测的调度（第 13.6 节）：生成、分发、执行、对拍、回放、删盘；产物在 cross_campaigns/s2_boundary/
 │   ├── gen_chain.py       *      多指令依赖链生成器（第 14 节）：零 llvm-mc，4 种模式 × 8 组环境，桶锚点轮询与覆盖率；热路径只读骨架池与 sidecar
 │   ├── run_chain_3a.py    *      Stage 3A 的编排（第 14 节）：8 台真机 + QEMU 各跑 1 遍（--mem none）、不带白名单对拍、分歧两分类与回放、吞吐表 → m2_chain/
+│   ├── meta_tables.py     *      M2-b1 双表元数据读取（第 15 节）：seqs_meta + 薄 cases_meta 按 seq_id 关联；旧单文件元数据原样返回
+│   ├── run_chain_3b.py    *      M2-b1 长跑编排器（第 15 节）：7 阶段状态机、分批生成、两段清理、异步 QEMU/W=2、单机重试与补跑、三级分流与熔断
 │   ├── inspect_results.py        用例 + 结果 → summary.md
 │   ├── show_case.py       *      把某一条用例翻译成人能读的文本：指令、代码页、执行前、执行后（多指令序列逐步打印并标出锚点）
 │   ├── gen_buckets.py     *      动态分桶出包：每条模板看它被哪些成员支持，支持集合相同的合成一个桶，桶名是成员集合的哈希
@@ -71,8 +75,9 @@ el0_mvp/
 │   ├── test_insn_utils.py *      gen/insn_utils.py 的回归测试（46 项）：全库编码回环、约束求值器交叉核对、已有样本的合规性、中间表示与打包、拆位规则、
 │   │                              多指令序列（S 组 11 项：必填的 code_base_offset、8 条不变量的反例、由元数据重建、本机 QEMU 真跑）
 │   ├── test_gen_chain.py  *      gen/gen_chain.py 的回归测试（12 项；含 2,000 条链的足量生成与本机 QEMU 真跑，GEN_CHAIN_FAST=1 跳过足量那几项）
+│   ├── test_chain_3b.py   *      M2-b1 编排器的离线/故障注入测试（58 项）：R1–R5、W=2、单机重试、按机补跑、同板隔离、QEMU 重试、三级分流与 BATCH/TOTAL 熔断
 │   ├── test_insn_operands.py *    gen/insn_utils.py 的操作数与寻址解析（41 项）
-│   ├── test_skeleton_pool.py *    gen/build_skeleton_pool.py 的回归测试（24 项；加 --pool-dir s2_boundary/skeleton_pool 再核对带在目录里的逐字节相同）
+│   ├── test_skeleton_pool.py *    gen/build_skeleton_pool.py 的回归测试（23 项；加 --pool-dir s2_boundary/skeleton_pool 再核对带在目录里的逐字节相同）
 │   ├── test_env_profiles.py *     gen/env_profiles.py 的回归测试（34 项）
 │   ├── test_replay_selfproof.py * 差异回放的 1-bit 篡改自证（13 项；加 --machines <逗号分隔的真机> 让真机也参与回放）
 │   └── test_decode_gates.py *     gen/decode_gates.py 与它在骨架池、调度脚本里的用法（36 项；含 QEMU 浓缩子集按去掉编号的哈希对回 Stage 2A）
@@ -115,6 +120,14 @@ el0_mvp/
 │   └── b_<8 位十六进制>/          桶目录：bucket.json（成员、模式配额、独占 / 公共池大小）、cases.bin、cases_meta.jsonl（任务书 4.2 的字段 + 兼容键 + steps[]）、
 │       ├── results/<machine_id>.bin / .log / .run.json   结果、执行器输出、运行情况（用时、吞吐、内核）
 │       └── diff_3a.md / diff_3a.json                     不带白名单的对拍报告与逐条 JSON
+├── cross_campaigns/m2_chain_3b1/    M2-b1 默认试跑输出（第 15 节；已由 `.gitignore` 的 `m2_chain_3b*/` 忽略）
+│   ├── state.json                  当前状态：7 阶段批次、桶序号/锚点/STLF、QEMU 尝试、Tier 3 全局计数、重试与清理状态；原子写
+│   ├── batch_log.jsonl             12 批各 1 行：阶段耗时、吞吐、元数据/结果字节、Tier 1/2/3、新模板与模板对、回放结论
+│   ├── coverage_state.json         唯一模板、唯一相邻模板对、模式计数、STLF 重叠/基址模式
+│   ├── events.jsonl                计划/生成/真机/QEMU/背压/熔断/清理事件（本次实跑无 BACKPRESSURE 事件）
+│   ├── batches/<batch_id>/         临时批次工作区：生成与真机取回期间存在，进入 CLEANED 后删除；跑完后为空
+│   ├── diffs/<batch_id>/           Tier 2 抽样 / Tier 3 全量的存档子集：mini_cases.bin、mini_seqs_meta.jsonl、mini_cases_meta.jsonl、diff.json、replay_report.md
+│   └── round*.log / *.start / *.end / *.rc   三次实弹调用的运行日志与边界时间
 ├── m2_chain/             *      任务七的报告与汇总（第 14 节）
 │   ├── report_3a.md      *      任务七的报告：任务 0、生成器、吞吐、分歧台账、收尾、偏离与决定
 │   ├── gen_stats.json           生成统计：分桶配额、覆盖率、锚点使用、依赖密度、各类计数器
@@ -122,6 +135,12 @@ el0_mvp/
 │   ├── run_3a_exec_pass.log     真机执行那一轮的屏幕输出
 │   ├── empty_whitelist.jsonl    空文件：3A 对拍用的“白名单”（不带白名单 = 指向它）
 │   └── replay_3a_kp920/<桶>/    (a) 类（鲲鹏 FJCVTZS 级联）分歧的回放现场：mini_cases.bin、results/、replay_report.md、replay.json；(b) 类为 0，没有 replay_3a/
+├── m2_chain_3b/          *      M2-b1 的报告与小体积证据（第 15 节）
+│   ├── report_3b1.md            任务七 M2-b1 的完整报告：7 项交付、代码/测试、体积、48k 总表、吞吐、QEMU 基准、三级台账、收尾
+│   ├── qemu_tcg_benchmark_3b1.json   40,000 条 QEMU TCG 基准原始 JSON
+│   ├── round1_dryrun_verify.json     离线连续两轮对 Round 1 六个 cases.bin 的哈希核对
+│   ├── empty_whitelist.jsonl         0 字节：M2-b1 对拍不带旧白名单
+│   └── evidence/                  final_state / final_batch_log / coverage_state / 事件与运行日志 / Tier 2 回放子集（小体积留档）
 ├── s2_boundary/
 │   ├── report.md          *      阶段 2 的汇报（任务六第 8 节要求的各项数字：骨架池摘要、回放自证、Stage 2A / 2B 实验总表）
 │   ├── whitelist_proposals.jsonl          白名单提案（调度脚本发现它存在且非空时，对拍把它当追加白名单用）；现在没有这个文件
@@ -1301,3 +1320,158 @@ python3 -I -B gen/run_chain_3a.py                           # 8 台真机 + QEMU
 python3 -I -B gen/run_chain_3a.py --diff-only               # 结果都在 results/ 里了：只重新对拍、分类、回放
 python3 -I -B gen/show_case.py --run cross_campaigns/m2_chain_3a/b_d1f70ac4 --case 19   # 看那一条分歧用例本身；执行后的差异看 diff_3a.md 与回放报告
 ```
+
+## 15. 任务七（M2-b1）：元数据拆表、长跑编排器与 48,000 条真机试跑（2026-12-30）
+
+对应《ARM功能性模糊测试，任务七（M2-b1）.md》。完整数据、表格、测试逐项结果和收尾核对在 `m2_chain_3b/report_3b1.md`；
+本节写实现口径、关键数字和复现命令。冻结区（`template_builder/`、`runner/`、`common/`、`cross/b01`–`b05`、`cross/faults`、`cross/whitelist.jsonl`、
+`cross_campaigns/all7_smoke/`、`s2_boundary/`）仍是一个字节没动。
+
+### 15.1 元数据拆表和生成侧入口
+
+`gen/gen_chain.py` 新增 `generate_batch()`，显式接收 `seq_id_start`、4 个整数 `mode_quotas`、累计 `start_anchor_uses` 和累计 `start_stlf_ordinal`，
+只生成桶的一段连续流；一代文件写出 `cases.bin`、`seqs_meta.jsonl`、薄 `cases_meta.jsonl`。旧整桶 `--emit` CLI 和 M2-a 的单文件元数据路径保留。
+`plan_stlf_chain` 的 STLF 分层序号改为读取累计 `stlf_ordinal`，不再用 `seq_id - quota[0]` 推算，批次边界不会重置分层。
+
+- `seqs_meta.jsonl` 每条链一行，字段为任务书规定的链级字段；**不写 `asm`**，生成热路径不调用 `llvm-mc`。
+- `cases_meta.jsonl` 每条用例一行：`case_id, seq_id, env_idx, env_profile, fpcr, seed, ea_anchor, tc_key`；实测最大单行 **176 字节**。
+- `tc_key` 是 `(bucket_id, words, init_x, init_v, sp, nzcv, fpcr, mem_seed)` 的 canonical JSON 的 SHA-256 前 16 hex，不含 `case_id/seq_id`；
+  每条用例都能从 `cases.bin` 重算通过。`ea_anchor` 取该用例第一条非 literal 访存的有效地址（literal 记代码页落点，无访存为 `null`）。
+- `seqs_meta` 新增 `has_nzcv_reader_after_kp920`：链内含 `FJCVTZS` 且其后的步骤带 `flag_use` 标签时为真。
+- `gen/meta_tables.py` 自动识别双表；`diff_results.py` 与 `replay_diffs.py` 通过它按 `seq_id` 合并。回放报告需要反汇编时才按 `words` 现场调用
+  `llvm-mc`。旧单文件元数据原样读取，单指令和 M2-a 流程不受影响。
+
+实测 48,000 条（6,000 条链）的元数据为：`seqs_meta` 6,169,266 B（5.88 MiB）+ 薄 `cases_meta` 8,396,874 B（8.01 MiB）= **13.89 MiB**；
+3A 的 16,000 条厚元数据为 107.855 MiB。按每个用例的元数据字节数比，3B1 约为 3A 的 **1/23.3**；48,000 条按 3A 方式等比例外推约 323.6 MiB。
+最大批 `r0001_b_c3deb2a3` 的本地原始峰值约 **89.41 MiB**（含 8 台真机 + QEMU 的 9 份结果），单机远端峰值 **17.72 MiB**。
+
+### 15.2 `gen/run_chain_3b.py`：状态机、远端协议和测试钩子
+
+默认输出 `cross_campaigns/m2_chain_3b1/`（已被 `.gitignore` 的 `el0_mvp/cross_campaigns/m2_chain_3b*/` 忽略），文件为 `state.json`（tmp → fsync →
+`os.replace`）、`batch_log.jsonl`（每批只追加 1 行）、`batches/<batch_id>/`、`diffs/<batch_id>/`。默认 profile `provisional_3b1`、seed `20261229`、
+2 轮 × 6 桶；每桶显式配额为：
+
+| 桶 | 每轮链数 | 每轮模式配额（general / stlf / flag / cross） |
+|---|---:|---|
+| b_c3deb2a3 | 1,350 | 675 / 338 / 169 / 168 |
+| b_ea0a20ce | 900 | 450 / 225 / 113 / 112 |
+| b_e7526744 | 300 | 150 / 75 / 38 / 37 |
+| b_01a18228 | 210 | 105 / 53 / 26 / 26 |
+| b_d1f70ac4 | 120 | 60 / 30 / 15 / 15 |
+| b_e7d9a61e | 120 | 60 / 30 / 15 / 15 |
+
+批次号 `r{round:04d}_{bucket_id}`，7 个阶段为 `PLANNED → GENERATED → REAL_RUNNING → REAL_DONE → QEMU_QUEUED → QEMU_RUNNING →
+QEMU_DONE / QEMU_FAILED → DIFFED → CLEANED`。`PLANNED` 保存 seq_id、配额、锚点/STLF 起点；`GENERATED` 保存 `cases_sha256`、`tc_keys_sha256`、
+`cases_fnv1a64`、结束状态，并在同一个 state 写盘推进 `next_seq_id / anchor_uses / stlf_ordinal`。`--resume` 校验源码、模板库、语义 sidecar、特性档案、
+骨架池 manifest 六个哈希；不一致时拒绝，除非显式 `--allow-hash-mismatch`。
+
+- 远端严格使用 `<remote_base>/m2_chain_3b_work/<machine_id>/<batch_id>/`，A720/A520 同板各自隔离；取回并验头成功后立即清理远端，
+  只删本机本批，空父目录才 `rmdir`。清理失败进入 `pending_remote_cleanups`，下一次循环或 `--cleanup-pending` 补清。
+- 单机自动重试 2 次（共 3 次，间隔 3 秒）；最终失败置 `FAILED`、保留本批现场，`--resume` 不整批重跑，使用 `--repair-batch <id>` 只补故障/未完成机器。
+- 本地批次清理是在对拍、分流和证据落盘之后删除 `batches/<batch_id>/`；`batch_log` 的 `elapsed_clean_s` 在原行内补写，不增加第二行。
+- QEMU 由一个异步工作线程处理，`in_flight_qemu` 包含 REAL_DONE、QEMU_QUEUED/RUNNING/DONE/FAILED、DIFFED；上限 W=2。主线程在派发下一批真机前
+  若 `len(in_flight) >= 2` 记录 `BACKPRESSURE_PAUSE`，等至少 1 批进入 CLEANED 后记录 `BACKPRESSURE_RESUME`。QEMU 失败重试共 3 次；用尽置
+  `QEMU_FAILED`、不进行对拍/清理，`--resume` 可重试。
+- `--stop-after <batch>:<checkpoint>` 支持 `after_gen`、`partial_real:<k>`、`before_diff`、`before_cleanup`；`--qemu-delay-sec`、`--mock-transport` 供测试。
+  实际 48k 试跑另用了 `--stop-after-round 0` 在 Round 0 边界停机，新增 `--qemu-bench` 做独立 40k TCG 基准；`mock_small`、`mock_fuse`、`mock_total`
+  是仅测试用 profile，不能用于生产配额。
+
+### 15.3 三级分流、熔断与 `FJCVTZS` 口径
+
+对拍用 9 方（全部真机 + QEMU）且不带旧白名单（`m2_chain_3b/empty_whitelist.jsonl` 为 0 字节）。差异先按 `(bucket_id, seq_id)` 聚合成独立链，
+同一链的 8 个环境不重复计数：
+
+- Tier 1：`contains_kp920_watch` 且少数派严格为该桶实际参测的鲲鹏 920 子集且差异字段严格只有 `{"out_nzcv"}`；只计数，不触发全量回放、不熔断。
+- Tier 2：Tier 1 之外，链条含 FJCVTZS、少数派仍只有鲲鹏 920、差异扩散到 X/V/mem/FPSR、且 `has_nzcv_reader_after_kp920` 为真；每批最多抽 2 条独立链回放；
+  不占主熔断，但单批超过 50 条独立链会停机。
+- Tier 3：其余全部；全量抽取并回放，按唯一链同时维护单批和全局计数；默认 `--fuse-batch-limit 20`、`--fuse-total-limit 50`，严格大于才熔断。
+  熔断后保留当前批本地目录和证据，状态记 `BATCH_LIMIT` / `TOTAL_LIMIT`，停止派发并返回非 0。
+
+本次 48k 实跑：Tier 1 = **3 链 / 3 用例**（`r0000_b_d1f70ac4` 1 链、`r0001_b_d1f70ac4` 2 链）；Tier 2 = **1 链 / 1 用例**
+（`r0001_b_d1f70ac4` case 771、`seq_id=216`，`FJCVTZS → CSEL → FCCMP → CSEL` flag 链）；Tier 3 = **0**。Tier 2 在 5 台机器上各回放 5 遍，
+结果稳定且与原始结果一致，结论 **DETERMINISTIC**。没有触发熔断，`total_tier3_chains=0`；所有分歧仍按“现行 Arm ARM 与 2017-12 版差异”口径记录，
+不称已确认厂商 bug，不恢复旧白名单，也没有新增指令族或 M3 反馈。
+
+### 15.4 测试与 `W=2` 自证
+
+新增 `tests/test_chain_3b.py` 共 **58 项**，全部通过；旧 8 套件合计 **274 项（273 通过、1 跳过）** 也全部通过。具体：
+
+- R1 `partial_real:2`：中断时前 2 台 `REMOTE_CLEANED`、其余 `PENDING`，批次未完成；`--resume` 后前 2 台 `attempts` 仍为 1，其余补齐并 `CLEANED`。
+- R2 `before_diff`：中断时 QEMU 和真机均已完成、无对拍日志；`--resume` 不重跑，`batch_log` 1 行，最终清理完成。
+- R3 `before_cleanup`：中断时 `DIFFED`、日志 1 行、批次目录保留；`--resume` 后 `qemu_attempts` 与 `diffed_at` 不变，仍只有 1 行日志，仅补本地清理。
+- R4 轮次边界：Round 0 停后 `--resume` Round 1，对照无中断连续两轮，Round 1 全部 6 桶 `cases.bin` SHA-256、最终 `anchor_uses` 与 `stlf_ordinal` 一致。
+- R5 切片：同一桶同一 `seq_id` 区间，连续流切片与独立批次生成逐字节一致；`stlf_ordinal` 不重置；薄 `cases_meta` 最大行 176 B。
+- W=2：4 个连续小批次 + `--qemu-delay-sec 0.6` + mock 真机 0.05 s，真实出现 `BACKPRESSURE_PAUSE/RESUME`，max in-flight = 2，4 批全部 CLEANED，
+  `tc_key` 校验全通过。单机重试、按机补跑、同板路径隔离、清理失败 pending/补清、QEMU 第 1/2/3 次失败和 `--resume` 重试也逐项通过。
+- 三级分流测试：25 Tier1 + 5 Tier2 + 20 Tier3 计数正确；单链 8 环境只算 1 链；单批 21 Tier3 进入 `BATCH_LIMIT`（保留现场、非 0），
+  3 批各 10 条 Tier3 用 `--fuse-total-limit 25` 在第 3 批进入 `TOTAL_LIMIT`。
+
+### 15.5 48,000 条真实试跑
+
+正式运行使用 8 台真机 + 本地 QEMU，`--mem none`；主运行和 QEMU 全量都不使用回放/内存记录，Tier 2 回放使用 `--mem sparse`，5 遍。结果：
+
+- 12 批、6,000 条链、48,000 条用例，全部 `CLEANED`，`finished=true`，无机器 `FAILED`、无 `QEMU_FAILED`、无硬熔断；每个用例在参测机器上产生
+  358,560 份结果记录，完整执行率 **100.00%**，各批 `full_exec_rate=1.0`。
+- 两次实弹 `--resume`：Round 0 用 `--stop-after-round 0` 跑完 6 批并检查 8 台远端清空；第一次 `--resume --stop-after
+  r0001_b_e7d9a61e:partial_real:2` 启动 Round 1，最后一批前 2 台（`zgc-9079`、`firefly-9057`）为 `REMOTE_CLEANED`、其余 3 台 `PENDING`；
+  去掉 stop-after 再 `--resume` 跑完剩余机器、QEMU、对拍和清理。离线连续生成两轮的 12 个 `cases.bin` 哈希和最终 `anchor_uses/stlf_ordinal` 全部一致。
+- 阶段耗时合计：生成 77.678 s、推送 66.463 s、真机墙钟 52.026 s（机秒执行 101.601 s）、取回 33.239 s、QEMU 11.029 s、对拍+分流 21.661 s、
+  清理 0.677 s；三次实弹调用墙钟合计 **138 s**（Round 0 66 s + 首次 resume 67 s + 收尾 5 s），端到端 347.83 条/秒。
+- 正式运行 **没有触发 W=2 背压**：QEMU 全量总耗时 11.03 s，快于真机阶段 52.03 s，12 次 `BATCH_QUEUED` 的在途数都是 1，`max_in_flight=1`；
+  W=2 路径由 15.4 的测试用人工延迟验证。
+- A720/A520 在最大桶 `b_c3deb2a3` 上：Round 0 A720 5,756.9、A520 2,059.1 cases/s；Round 1 A720 5,535.6、A520 2,133.5；
+  相对任务书给的 3A 基线 8,433 / 2,322，A720 下降约 32–34%，A520 约 8–11%。远端目录已证明隔离；建议 M2-b2 放大前保留同板错峰传输能力，
+  先做同负载的同开/错开受控 A/B，再决定是否把错峰设为默认。
+
+### 15.6 覆盖、配额与目标规模外推
+
+- 最终唯一模板 **1,088 / 1,088（100%）**；唯一相邻模板对 **42,722**；模式累计 general 3,000 / stlf 1,502 / flag 752 / cross 746；
+  STLF 重叠 exact 601 / sub 452 / partial 449，双基址 1,051 / 同基址 451。
+- 模板覆盖在 Round 0 的 `b_d1f70ac4` 结束时已经到顶；Round 0 新增 22,092 对，Round 1 新增 20,630 对（-6.6%）。逐桶 Round 1 仍每链约 6.8–6.9 个新对，
+  `b_c3` / `b_ea` 的对/秒最高，`b_d1` / `b_e7` 较低但小桶承担 FJCVTZS 采样和稀疏模式覆盖；当前数据不支持大幅改写 45/30/10/7/4/4 临时配额。
+- 以 48k / 138 s 线性外推：200 万条约 1.60 h，500 万条约 3.99 h；累计磁盘周转量（GB）分别为 2.38 / 12.43 / 22.26（控制机生成 / 控制机结果 / 8 台真机远端）
+  与 5.96 / 31.08 / 55.64。当前控制机根分区约 607 GB 可用，`/tmp` tmpfs 约 6.1 GB；500 万级试跑应把结果放本地磁盘，不要全部压在 `/tmp`。
+
+### 15.7 40,000 条 QEMU TCG 基准
+
+在 `/tmp/el0_qemu_tcg_bench/` 生成 5,000 条 `b_c3deb2a3` 链 × 8 环境 = 40,000 条，单进程 `qemu-aarch64-static -cpu max`、`--mem none`、
+`/usr/bin/time -v`，测完临时目录删除：
+
+| 单批大小 | 用时 s | cases/s | 相对 10k | 峰值 RSS |
+|---:|---:|---:|---:|---:|
+| 10,000 | 2.151 | 4,649.0 | — | 28,724 KB |
+| 20,000 | 4.252 | 4,703.7 | +1.18% | 48,228 KB |
+| 40,000 | 8.332 | 4,800.8 | +3.27% | 79,012 KB |
+
+吞吐没有随批大小退化，40k 峰值 RSS 约 77.2 MiB。建议 M2-b2 单批上限可先按 40,000 条设计；结论只覆盖 `b_c3` 的 TCG，不外推到其他桶或真机阶段。
+
+### 15.8 收尾与复现命令
+
+`machines/cross_frozen.sha256` 复核 **116 / 116**；8 台目标机 `m2_chain_3b_work/` 与回放临时目录均无残留，`/tmp` 无 `el0*`，本地
+`/tmp/el0_qemu_tcg_bench/` 已删。最终状态、日志和回放证据在 `m2_chain_3b/evidence/`；原始 `cases.bin`、批次元数据和各机结果 `.bin` 均已从试跑输出删除。
+本次没有启动 M2-b2、P/Q 或 M3。
+
+在 `el0_mvp/` 下：
+
+```bash
+python3 -I -B tests/test_chain_3b.py                       # 58 项离线/故障注入，无 SSH
+python3 -I -B tests/test_whitelist.py                      # 69 项（68 通过 / 1 跳过）
+python3 -I -B tests/test_insn_utils.py                     # 46 项
+python3 -I -B tests/test_gen_chain.py                      # 12 项，含 16,000 条本机 QEMU
+python3 -I -B tests/test_replay_selfproof.py               # 13 项
+
+# 真实 48k（需要 ssh-agent / 连接表；默认输出 cross_campaigns/m2_chain_3b1/）
+python3 -I -B gen/run_chain_3b.py --profile provisional_3b1 --seed 20261229 --stop-after-round 0
+python3 -I -B gen/run_chain_3b.py --resume --stop-after r0001_b_e7d9a61e:partial_real:2
+python3 -I -B gen/run_chain_3b.py --resume
+
+# 独立 40,000 条 QEMU TCG 基准（临时目录测完删除）
+python3 -I -B gen/run_chain_3b.py --qemu-bench
+
+# 无 SSH 的小规模状态机试跑：profile mock_small 只用于测试
+python3 -I -B gen/run_chain_3b.py --out-dir /tmp/m2b1_smoke --profile mock_small \
+  --buckets b_d1f70ac4 --rounds 1 --mock-transport --retry-delay 0
+```
+
+完整结果和每批明细见 `m2_chain_3b/report_3b1.md`、`m2_chain_3b/evidence/final_batch_log_3b1.jsonl`、`final_state_3b1.json` 与
+`m2_chain_3b/evidence/replay_3b1_r0001_b_d1f70ac4/replay_report.md`。
