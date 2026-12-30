@@ -89,7 +89,7 @@
 - **远端清理补救**：若某机远端 `rm -rf` 因断线失败，将 `(machine_id, remote_dir)` 写入 `state.json["pending_remote_cleanups"]`（不阻塞本地对拍），并在后续批次或 `--cleanup-pending` 时自动补清直至成功移除。
 - **QEMU 失败重试**：本地 QEMU 进程异常退出、超时或结果截断/校验失败，自动重试最多 **`2` 次**（共 3 次尝试，间隔 3 秒），每次记录 `qemu_attempts`；重试用尽仍失败，置 `QEMU_FAILED`、写清错误与当前批号，暂停该批的后续对拍/清理并允许 `--resume` 重试。不得把缺失 QEMU 结果当成 9 方对拍的“已完整”状态。
 
-### 2.4 `FJCVTZS` 三级自动分流与 20 条硬熔断（按独立链计数）
+### 2.4 FJCVTZS 三级自动分流与双阈值硬熔断
 对拍继续采用 **无旧单指令白名单** 口径；对每批出现的全部跨机分歧，先按 `(bucket_id, seq_id)` 聚合（避免同一条链的 8 组环境被重复计成 8 次发现），并按以下三级精确分类：
 
 1. **Tier 1（已知纯 `out_nzcv` 差异 — 不进熔断）**：
@@ -138,7 +138,7 @@
    - **按机补跑 `--repair-batch`**：模拟单台机器连续 3 次失败（结果截断/超时） → 其余机器已 `REMOTE_CLEANED` 且不重跑；执行 `--repair-batch` 并恢复该机后，断言**仅该故障机重新执行**、全批顺利闭环。
    - **同板双核路径隔离 & 清理补救**：验证 `cortex-a720-9247` 与 `cortex-a520-9247` 的远端路径位于不同 `<machine_id>/<batch_id>` 子目录，A720 清理后 A520 路径完好无损；模拟某机清理失败写入 `pending_remote_cleanups` 后，下一轮自动补清成功。
    - **QEMU 失败重试**：模拟 QEMU 进程第 1 次退出失败、第 2 次成功，断言自动重试过关、`qemu_attempts == 2`、批次不被误标为 `QEMU_DONE`；再模拟连续 3 次失败，断言进入 `QEMU_FAILED`、不进行 9 方对拍、`state.json` 保留错误，`--resume` 可重试。
-4. **`FJCVTZS` 三级分流与 20 条熔断验证**：
+4. **FJCVTZS 三级分流与双阈值硬熔断验证**：
    - 构造包含 Tier 1（仅 `out_nzcv`）、Tier 2（有下游 `flag_use` 扩散至 `out_x`）、Tier 3（无 `FJCVTZS` / 第三机参与 / 无下游 `flag_use` 却 `out_x` 不同）的模拟分歧批次，断言三类归属 100% 准确；
    - 构造单批 25 条 Tier 1 + 5 条 Tier 2 + 20 条 Tier 3（断言不熔断）与单批 21 条 Tier 3（断言触发 BATCH_LIMIT 硬熔断、保留现场并返非 0）；另用 --fuse-total-limit 25 连续构造 3 批、每批 10 条 Tier 3（单批均未超 20），断言第 3 批累计达 30 时触发TOTAL_LIMIT 硬熔断。
 ---
